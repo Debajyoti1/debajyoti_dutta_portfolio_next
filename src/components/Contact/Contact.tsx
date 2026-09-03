@@ -107,7 +107,7 @@ const Contact: React.FC<ContactProps> = ({ address, socials }) => {
           transition={{ duration: 0.7, delay: 0.2 }}
         >
           <div className={styles.infoBlock}>
-            <h3 className={styles.infoTitle}>My Address</h3>
+            <h3 className={styles.infoTitle}>My Address — Debajyoti Dutta, Full Stack Developer</h3>
             <p className={styles.infoText}>{address}</p>
           </div>
           
@@ -119,7 +119,7 @@ const Contact: React.FC<ContactProps> = ({ address, socials }) => {
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className={styles.socialIcon}
-                aria-label="Connect with Debajyoti Dutta on GitHub"
+                aria-label="Connect with Debajyoti Dutta, Full Stack Developer on GitHub"
               >
                 GitHub
               </a>
@@ -128,7 +128,7 @@ const Contact: React.FC<ContactProps> = ({ address, socials }) => {
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className={styles.socialIcon}
-                aria-label="Connect with Debajyoti Dutta on LinkedIn"
+                aria-label="Connect with Debajyoti Dutta, Full Stack Developer on LinkedIn"
               >
                 LinkedIn
               </a>
@@ -137,7 +137,7 @@ const Contact: React.FC<ContactProps> = ({ address, socials }) => {
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className={styles.socialIcon}
-                aria-label="Connect with Debajyoti Dutta on Facebook"
+                aria-label="Connect with Debajyoti Dutta, Full Stack Developer on Facebook"
               >
                 Facebook
               </a>

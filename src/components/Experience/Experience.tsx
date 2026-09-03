@@ -18,14 +18,14 @@ interface ExperienceProps {
 const Experience: React.FC<ExperienceProps> = ({ experience }) => {
   return (
     <section id="experience" className={`section container`}>
-      <motion.h2 
+      <motion.h2
         className="heading"
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.6 }}
       >
-        Experience
+        Professional Experience — Full Stack Developer & Software Engineer
       </motion.h2>
       <div className={styles.timeline}>
         {experience.map((item, index) => (
@@ -40,7 +40,7 @@ const Experience: React.FC<ExperienceProps> = ({ experience }) => {
             <div className={styles.timelineDot}></div>
             <div className={`glass-panel ${styles.timelineContent}`}>
               <h3 className={styles.role}>{item.role}</h3>
-              <h4 className={styles.company}>{item.company}</h4>
+              <h4 className={styles.company}>{item.company} — Debajyoti Dutta</h4>
               <span className={styles.duration}>{item.duration}</span>
               <p className={styles.description}>{item.description}</p>
             </div>

@@ -1,29 +1,54 @@
-import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import SpotlightAndScroll from "@/components/SpotlightAndScroll/SpotlightAndScroll";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-});
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#0284c7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+};
 
 export const metadata: Metadata = {
-  title: "Debajyoti Dutta | Full Stack Developer",
+  title: {
+    default: "Debajyoti Dutta | Full Stack Developer & Software Engineer",
+    template: "%s | Debajyoti Dutta - Full Stack Developer",
+  },
   description:
-    "Debajyoti Dutta is a Full Stack Developer & Software Engineer expert in the MERN stack (React, Node, Express, MongoDB), React Native, TypeScript, Python, and cloud deployments.",
+    "Debajyoti Dutta is a Full Stack Developer and Software Engineer with 5+ years of experience building scalable MERN Stack applications. Expert in React, Node.js, Python, Docker, Azure DevOps, and Cloud Architecture. Based in Bangalore, India. Certified Azure DevOps Engineer Expert (AZ-400) and Azure Developer Associate (AZ-204).",
   keywords: [
     "Debajyoti Dutta",
     "Full Stack Developer",
-    "MERN Stack Developer Bangalore",
+    "Software Engineer",
+    "Full Stack Software Engineer",
+    "Debajyoti Dutta Full Stack Developer",
+    "MERN Stack Developer",
+    "React Developer",
+    "Node.js Developer",
+    "Full Stack Developer Bangalore",
+    "Software Engineer Bangalore",
     "React Developer Bangalore",
     "NodeJS Developer Bangalore",
-    "Software Engineer Bangalore",
-    "Web Developer Kolkata",
+    "MERN Stack Developer Bangalore",
+    "Full Stack Web Developer India",
     "React Native Developer",
-    "Full Stack Web Developer",
-    "Docker",
     "Python Developer",
+    "Azure DevOps Engineer",
+    "Cloud Architect",
+    "Full Stack JavaScript Developer",
+    "Backend Developer",
+    "Frontend Developer",
+    "DevOps Engineer",
+    "Microservices Developer",
+    "Docker Developer",
+    "MongoDB Developer",
+    "PostgreSQL Developer",
+    "TypeScript Developer",
+    "REST API Developer",
+    "Full Stack Engineer India",
   ],
   authors: [{ name: "Debajyoti Dutta", url: "https://debajyotidutta.com" }],
   creator: "Debajyoti Dutta",
@@ -34,10 +59,12 @@ export const metadata: Metadata = {
     username: "debajyoti1",
     gender: "male",
     url: "https://debajyotidutta.com/",
-    title: "Debajyoti Dutta | Full Stack Developer",
+    title: "Debajyoti Dutta | Full Stack Developer & Software Engineer",
     description:
       "Explore the software engineering portfolio of Debajyoti Dutta, specializing in scalable React/Node web apps, mobile development, and modern cloud deployment architectures.",
     siteName: "Debajyoti Dutta Portfolio",
+    locale: "en_US",
+    alternateLocale: "en_IN",
     images: [
       {
         url: "https://debajyotidutta.com/images/debajyoti-dutta.webp",
@@ -49,13 +76,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Debajyoti Dutta | Full Stack Developer",
-    description: "Explore the developer portfolio, projects, and full stack web solutions of Debajyoti Dutta.",
+    title: "Debajyoti Dutta | Full Stack Developer & Software Engineer",
+    description: "Explore the professional portfolio of Debajyoti Dutta — Full Stack Developer and Software Engineer. MERN Stack, React Native, Python, DevOps, and Cloud Architecture projects and experience.",
     images: ["https://debajyotidutta.com/images/debajyoti-dutta.webp"],
   },
   alternates: {
     canonical: "https://debajyotidutta.com/",
   },
+  category: "Portfolio",
   robots: {
     index: true,
     follow: true,
@@ -67,6 +95,22 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  // verification: {
+  //   google: "YOUR_GSC_VERIFICATION_CODE", // Replace with your Google Search Console verification code
+  //   bing: "YOUR_BING_VERIFICATION_CODE", // Replace with your Bing Webmaster verification code
+  // },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+  metadataBase: "https://debajyotidutta.com",
 };
 
 export default function RootLayout({
@@ -78,6 +122,36 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "BreadcrumbList",
+        "@id": "https://debajyotidutta.com/#breadcrumb",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://debajyotidutta.com/"
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "About",
+            item: "https://debajyotidutta.com/#about"
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "Experience",
+            item: "https://debajyotidutta.com/#experience"
+          },
+          {
+            "@type": "ListItem",
+            position: 4,
+            name: "Projects",
+            item: "https://debajyotidutta.com/#projects"
+          }
+        ]
+      },
+      {
         "@type": "WebSite",
         "@id": "https://debajyotidutta.com/#website",
         url: "https://debajyotidutta.com/",
@@ -88,6 +162,14 @@ export default function RootLayout({
           "@id": "https://debajyotidutta.com/#person",
         },
         inLanguage: "en-US",
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            "url-template": "https://debajyotidutta.com/?s={search_term_string}",
+          },
+          "query-input": "required name=search_term_string",
+        },
       },
       {
         "@type": "ProfilePage",
@@ -113,7 +195,7 @@ export default function RootLayout({
         name: "Debajyoti Dutta",
         url: "https://debajyotidutta.com/",
         image: "https://debajyotidutta.com/images/debajyoti-dutta.webp",
-        jobTitle: "Full Stack Developer",
+        jobTitle: "Full Stack Developer & Software Engineer",
         worksFor: {
           "@type": "Organization",
           name: "Kibbcom India Pvt. Ltd.",
@@ -245,12 +327,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+        <link rel="dns-prefetch" href="https://en.wikipedia.org" />
+        <link rel="dns-prefetch" href="https://learn.microsoft.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={outfit.className}>
+      <body>
         <SpotlightAndScroll />
         {children}
       </body>

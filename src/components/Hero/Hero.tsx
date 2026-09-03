@@ -43,9 +43,9 @@ const Hero: React.FC<HeroProps> = ({ name, title, subtitle, resumeUrl }) => {
           <motion.p variants={itemVariants} className={styles.greeting}>Hello, I'm</motion.p>
           <motion.h1 variants={itemVariants} className={styles.name}>{name}</motion.h1>
           <motion.h2 variants={itemVariants} className={styles.title}>{title}</motion.h2>
-          <motion.p variants={itemVariants} className={styles.subtitle}>
+          <motion.h3 variants={itemVariants} className={styles.subtitle} style={{ fontSize: '1.25rem', fontWeight: '400', opacity: 0.8 }}>
             {subtitle}
-          </motion.p>
+          </motion.h3>
           <motion.div variants={itemVariants} className={styles.cta}>
             <a 
               href={resumeUrl} 

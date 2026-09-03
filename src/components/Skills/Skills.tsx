@@ -52,14 +52,14 @@ const getSkillIcon = (name: string, color: string) => {
 const Skills: React.FC<SkillsProps> = ({ skills }) => {
   return (
     <section id="skills" className={`section container`}>
-      <motion.h2 
+      <motion.h2
         className="heading"
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.6 }}
       >
-        Skills
+        Full Stack Developer Skills & Technical Expertise
       </motion.h2>
       <motion.div 
         className={styles.skillsGrid}

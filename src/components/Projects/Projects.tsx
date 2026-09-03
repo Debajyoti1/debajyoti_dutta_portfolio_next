@@ -18,14 +18,14 @@ interface ProjectsProps {
 const Projects: React.FC<ProjectsProps> = ({ projects }) => {
   return (
     <section id="projects" className={`section container`}>
-      <motion.h2 
+      <motion.h2
         className="heading"
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.6 }}
       >
-        Projects
+        Full Stack Projects by Debajyoti Dutta — Software Engineer
       </motion.h2>
       <motion.div 
         className={styles.projectsGrid}

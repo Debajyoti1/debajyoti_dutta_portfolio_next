@@ -58,7 +58,7 @@ const Navbar = () => {
   return (
     <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.logo}>
-        <a href="#">Debajyoti Dutta</a>
+        <a href="#" aria-label="Debajyoti Dutta - Full Stack Developer Home" rel="home">Debajyoti Dutta</a>
       </div>
 
       <div className={styles.navActions}>
@@ -87,7 +87,7 @@ const Navbar = () => {
       <ul className={`${styles.navLinks} ${menuOpen ? styles.showMenu : ''}`}>
         {navLinks.map((link) => (
           <li key={link.name}>
-            <a href={link.href} onClick={() => setMenuOpen(false)}>
+            <a href={link.href} onClick={() => setMenuOpen(false)} aria-label={`Navigate to ${link.name} section`}>
               {link.name}
             </a>
           </li>

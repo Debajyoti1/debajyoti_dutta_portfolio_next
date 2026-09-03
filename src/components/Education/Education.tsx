@@ -18,14 +18,14 @@ interface EducationProps {
 const Education: React.FC<EducationProps> = ({ education }) => {
   return (
     <section id="education" className={`section container`}>
-      <motion.h2 
+      <motion.h2
         className="heading"
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.6 }}
       >
-        Education
+        Education — Computer Science Background
       </motion.h2>
       <motion.div 
         className={styles.educationGrid}
@@ -48,7 +48,7 @@ const Education: React.FC<EducationProps> = ({ education }) => {
           >
             <div className={styles.eduIcon}>🎓</div>
             <h3 className={styles.degree}>{item.degree}</h3>
-            <h4 className={styles.institution}>{item.institution}</h4>
+            <h4 className={styles.institution}>{item.institution} — Academic Foundation of Debajyoti Dutta</h4>
             <span className={styles.duration}>{item.duration}</span>
             <p className={styles.description}>{item.description}</p>
           </motion.div>
