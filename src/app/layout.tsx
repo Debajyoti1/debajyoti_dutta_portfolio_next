@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Outfit, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import SpotlightAndScroll from "@/components/SpotlightAndScroll/SpotlightAndScroll";
@@ -265,6 +266,16 @@ export default function RootLayout({
       <body>
         <SpotlightAndScroll />
         <SiteShell>{children}</SiteShell>
+
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NGL372MV"
+          strategy="afterInteractive"
+        />
+        <Script id="google-gtag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
       </body>
     </html>
   );
