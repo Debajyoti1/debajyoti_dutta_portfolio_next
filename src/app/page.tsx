@@ -1,49 +1,111 @@
-'use client';
-
-import dynamic from 'next/dynamic';
-import Navbar from "@/components/NavBar/Navbar";
+import dynamic from "next/dynamic";
 import Hero from "@/components/Hero/Hero";
+import About from "@/components/About/About";
+import Impact from "@/components/Impact/Impact";
+import Skills from "@/components/Skills/Skills";
+import Experience from "@/components/Experience/Experience";
+import Education from "@/components/Education/Education";
+import Projects from "@/components/Projects/Projects";
 import { portfolioData } from "@/data/data";
 
-// For static export, dynamic imports with ssr: true pre-render everything to HTML
-// This creates a single-page app with hash navigation (#about, #skills, etc.)
-// All content is bundled into the output HTML, CSS, and JS files
-const About = dynamic(() => import('@/components/About/About'), { ssr: true });
-const Skills = dynamic(() => import('@/components/Skills/Skills'), { ssr: true });
-const Experience = dynamic(() => import('@/components/Experience/Experience'), { ssr: true });
-const Education = dynamic(() => import('@/components/Education/Education'), { ssr: true });
-const Projects = dynamic(() => import('@/components/Projects/Projects'), { ssr: true });
-const Certifications = dynamic(() => import('@/components/Certifications/Certifications'), { ssr: true });
-const Contact = dynamic(() => import('@/components/Contact/Contact'), { ssr: true });
-
-// These exports are not needed in client components for static export
-// The page is pre-rendered to HTML during build time
-// All SEO metadata is in layout.tsx
+const ArchitectureSandbox = dynamic(() => import("@/components/Sandbox/ArchitectureSandbox"), { ssr: true });
+const Certifications = dynamic(() => import("@/components/Certifications/Certifications"), { ssr: true });
+const Contact = dynamic(() => import("@/components/Contact/Contact"), { ssr: true });
 
 export default function Home() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://debajyotidutta.com/#profilepage",
+        url: "https://debajyotidutta.com/",
+        name: "Debajyoti Dutta — Senior Full Stack & Cloud Engineer",
+        dateCreated: "2024-01-01",
+        dateModified: "2026-12-01",
+        isPartOf: { "@id": "https://debajyotidutta.com/#website" },
+        mainEntity: { "@id": "https://debajyotidutta.com/#person" },
+        about: { "@id": "https://debajyotidutta.com/#person" },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: "https://debajyotidutta.com/images/debajyoti-dutta.webp",
+          width: 960,
+          height: 1050,
+        },
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://debajyotidutta.com/#achievements",
+        name: "Debajyoti Dutta — Key Engineering Achievements",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Reduced API latency by ~50% through caching strategies and database indexing" },
+          { "@type": "ListItem", position: 2, name: "Led end-to-end OTT streaming platform serving 20K–50K users with ~30% less buffering" },
+          { "@type": "ListItem", position: 3, name: "Engineered prescription order routing handling ~5M orders for 20K+ daily users" },
+          { "@type": "ListItem", position: 4, name: "Achieved 99.9% notification delivery reliability using AWS SES and SNS retry workflows" },
+          { "@type": "ListItem", position: 5, name: "3x Microsoft Azure Certified (AZ-400 Expert, AZ-204 Associate, AZ-900)" },
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://debajyotidutta.com/" },
+        ],
+      },
+    ],
+  };
+
   return (
-    <main>
-      <Navbar />
+    <>
       <Hero
-        name={portfolioData.about.name}
-        title={portfolioData.about.title}
-        subtitle={portfolioData.about.subtitle}
+        availability={portfolioData.about.availability}
+        headlineLead={portfolioData.about.headlineLead}
+        headlineAccent={portfolioData.about.headlineAccent}
+        headlineTail={portfolioData.about.headlineTail}
+        summary={portfolioData.about.heroSummary}
         resumeUrl={portfolioData.about.resumeUrl}
       />
-      {/* Below-fold components lazy loaded for better TTI */}
+
       <About
         description={portfolioData.about.description}
+        descriptionSecondary={portfolioData.about.descriptionSecondary}
         image={portfolioData.about.image}
+        highlights={portfolioData.about.highlights}
       />
-      <Skills skills={portfolioData.skills} />
+
+      <Impact
+        metrics={portfolioData.metrics}
+        caseStudies={portfolioData.caseStudies}
+      />
+
+      <ArchitectureSandbox />
+
+      <Skills
+        expertise={portfolioData.expertise}
+        skills={portfolioData.skills}
+        subjectProficiencies={portfolioData.subjectProficiencies}
+      />
+
       <Experience experience={portfolioData.experience} />
+
       <Education education={portfolioData.education} />
-      <Certifications certifications={portfolioData.certifications} />
+
       <Projects projects={portfolioData.projects} />
+
+      <Certifications />
+
       <Contact
         address={portfolioData.contact.address}
+        availabilityNote={portfolioData.contact.availabilityNote}
+        email={portfolioData.contact.email}
+        phone={portfolioData.contact.phone}
         socials={portfolioData.contact.socials}
       />
-    </main>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+    </>
   );
 }

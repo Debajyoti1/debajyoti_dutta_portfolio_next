@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
   generateEtags: true,
 
   experimental: {
+    inlineCss: true,
     optimizePackageImports: ["react-icons"],
   },
 };

@@ -1,4 +1,22 @@
 User-Agent: *
 Allow: /
+Disallow: /docs/DebajyotiDuttaResume.pdf
 
+User-Agent: Googlebot
+User-Agent: Google-Extended
+User-Agent: GPTBot
+User-Agent: ClaudeBot
+User-Agent: PerplexityBot
+Allow: /
+Allow: /about/
+Allow: /impact/
+Allow: /projects/
+Allow: /experience/
+Allow: /links/
+Allow: /contact/
+Allow: /llms.txt
+Allow: /docs/DebajyotiDutta_MERN_React_Node.pdf
+Disallow: /docs/DebajyotiDuttaResume.pdf
+
+Host: https://debajyotidutta.com
 Sitemap: https://debajyotidutta.com/sitemap.xml

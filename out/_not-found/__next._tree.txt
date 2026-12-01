@@ -1,3 +1,3 @@
-:HL["/_next/static/chunks/23odu7voq8qg3.css","style"]
-:HL["https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":4160,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"4wXG2Wf2k9zrMFeB-Ux2N"}
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
+0:{"b":"UrdUiGimXY12D6xNxbOAI","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

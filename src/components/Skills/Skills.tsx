@@ -1,113 +1,160 @@
 "use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaNodeJs, FaReact, FaPython, FaLinux, FaDocker } from 'react-icons/fa';
-import { SiExpress, SiMongodb } from 'react-icons/si';
-import { IoLogoJavascript } from 'react-icons/io5';
-import { BiLogoPostgresql } from 'react-icons/bi';
-import { TbBrandReactNative, TbBrandAzure } from 'react-icons/tb';
-import styles from './Skills.module.css';
+import React from "react";
+import Link from "next/link";
+import {
+  FiArrowRight,
+  FiAward,
+  FiCloud,
+  FiCode,
+  FiCpu,
+  FiDatabase,
+  FiLayers,
+  FiPlayCircle,
+  FiShield,
+  FiUsers,
+} from "react-icons/fi";
+import type { ExpertiseCard } from "@/data/data";
+import styles from "./Skills.module.css";
 
-interface Skill {
+interface SkillBar {
   name: string;
   progress: number;
   color: string;
 }
 
-interface SkillsProps {
-  skills: Skill[];
+interface ProficiencyGroup {
+  group: string;
+  items: string[];
 }
 
-const getSkillIcon = (name: string, color: string) => {
-  const props = { size: 28, style: { color } };
-  switch (name.toLowerCase()) {
-    case 'javascript':
-      return <IoLogoJavascript {...props} />;
-    case 'nodejs':
-      return <FaNodeJs {...props} />;
-    case 'express.js':
-      return <SiExpress {...props} />;
-    case 'react':
-      return <FaReact {...props} />;
-    case 'mongodb':
-      return <SiMongodb {...props} />;
-    case 'postgresql':
-      return <BiLogoPostgresql {...props} />;
-    case 'react native':
-      return <TbBrandReactNative {...props} />;
-    case 'python':
-      return <FaPython {...props} />;
-    case 'linux':
-      return <FaLinux {...props} />;
-    case 'docker':
-      return <FaDocker {...props} />;
-    case 'azure':
-      return <TbBrandAzure {...props} />;
-    default:
-      return null;
-  }
+interface SkillsProps {
+  expertise: ExpertiseCard[];
+  skills: SkillBar[];
+  subjectProficiencies?: ProficiencyGroup[];
+}
+
+const ICON_MAP: Record<string, React.ReactNode> = {
+  frontend: <FiLayers size={24} />,
+  backend: <FiCode size={24} />,
+  databases: <FiDatabase size={24} />,
+  cloud: <FiCloud size={24} />,
+  security: <FiShield size={24} />,
+  dsa: <FiAward size={24} />,
+  streaming: <FiPlayCircle size={24} />,
+  architecture: <FiCpu size={24} />,
+  leadership: <FiUsers size={24} />,
 };
 
-const Skills: React.FC<SkillsProps> = ({ skills }) => {
+const Skills: React.FC<SkillsProps> = ({ expertise, skills, subjectProficiencies }) => {
   return (
-    <section id="skills" className={`section container`}>
-      <motion.h2
-        className="heading"
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-      >
-        Full Stack Developer Skills & Technical Expertise
-      </motion.h2>
-      <motion.div 
-        className={styles.skillsGrid}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-50px" }}
-        variants={{
-          hidden: {},
-          visible: {
-            transition: { staggerChildren: 0.1 }
-          }
-        }}
-      >
-        {skills.map((skill, index) => (
-          <motion.div 
-            key={index} 
-            className={`glass-panel ${styles.skillCard}`}
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-            }}
-            whileHover={{ scale: 1.05, borderColor: skill.color }}
-          >
-            <div className={styles.skillHeader}>
-              <div className={styles.skillTitleGroup}>
-                {getSkillIcon(skill.name, skill.color)}
-                <h3 className={styles.skillName}>{skill.name}</h3>
+    <section id="skills" className="section-alt below-fold-section">
+      <div className="site-container">
+        <div className="section-header-center fade-up">
+          <span className="section-kicker">What I Do</span>
+          <h2 className="section-title">
+            Core <span className="gradient-text">Expertise</span>
+          </h2>
+          <p className="section-subtitle">
+            Full-stack engineering, cloud infrastructure, streaming pipelines, system architecture, and leadership — the stack I ship with every day.
+          </p>
+        </div>
+
+        <div className={`${styles.expertiseGrid} fade-up`}>
+          {expertise.map((item) => {
+            const isExternal = item.link?.url.startsWith("http");
+            return (
+              <article key={item.id} className="ref-card tilt3d">
+                <div className="ref-card-accent-bar" aria-hidden="true" />
+                <div className={styles.iconBox} aria-hidden="true">
+                  {ICON_MAP[item.id] ?? <FiCode size={24} />}
+                </div>
+                <h3 className={styles.cardTitle}>{item.title}</h3>
+                <p className={styles.cardDesc}>{item.description}</p>
+                <div className={styles.tagsRow}>
+                  {item.tags.map((tag) => (
+                    <span key={tag} className="pill-tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                {item.link &&
+                  (isExternal ? (
+                    <a
+                      href={item.link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.cardLink}
+                    >
+                      <span>{item.link.label}</span>
+                      <FiArrowRight size={14} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <Link href={item.link.url} className={styles.cardLink}>
+                      <span>{item.link.label}</span>
+                      <FiArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                  ))}
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="fade-up">
+          <div className={styles.barsHeading}>
+            <span>Core Technology Proficiency</span>
+            <Link href="/links/" style={{ fontSize: "0.84rem", color: "var(--accent)", fontWeight: 600 }}>
+              View Verified Credentials &amp; Links →
+            </Link>
+          </div>
+          <div className={styles.barsGrid}>
+            {skills.map((skill) => (
+              <div key={skill.name} className={styles.skillBarCard}>
+                <div className={styles.skillBarTop}>
+                  <span>{skill.name}</span>
+                  <span className={styles.skillPct}>{skill.progress}%</span>
+                </div>
+                <div className={styles.track}>
+                  <div
+                    className={styles.fill}
+                    style={{
+                      width: `${skill.progress}%`,
+                      background: `linear-gradient(90deg, ${skill.color}, var(--primary))`,
+                    }}
+                  />
+                </div>
               </div>
-              <span className={styles.skillPercentage} style={{ color: skill.color }}>
-                {skill.progress}%
-              </span>
+            ))}
+          </div>
+        </div>
+
+        {subjectProficiencies && subjectProficiencies.length > 0 && (
+          <div className="fade-up" style={{ marginTop: "3.5rem" }}>
+            <div className={styles.barsHeading}>
+              <span>Full Technical &amp; CS Fundamentals Matrix</span>
+              <Link href="/projects/" style={{ fontSize: "0.84rem", color: "var(--primary-light)", fontWeight: 600 }}>
+                See Stack In Production Projects →
+              </Link>
             </div>
-            <div className={styles.progressBarBg}>
-              <motion.div 
-                className={styles.progressBarFill} 
-                initial={{ width: 0 }}
-                whileInView={{ width: `${skill.progress}%` }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, delay: 0.2 }}
-                style={{ 
-                  background: skill.color,
-                  boxShadow: `0 0 10px ${skill.color}80`
-                }}
-              ></motion.div>
+            <div className={styles.barsGrid}>
+              {subjectProficiencies.map((grp) => (
+                <div key={grp.group} className={styles.skillBarCard}>
+                  <h3 style={{ fontFamily: "var(--font-heading)", fontSize: "0.95rem", fontWeight: 700, color: "#fff", marginBottom: "0.75rem" }}>
+                    {grp.group}
+                  </h3>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+                    {grp.items.map((tech) => (
+                      <span key={tech} className="pill-tag">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
-          </motion.div>
-        ))}
-      </motion.div>
+          </div>
+        )}
+      </div>
     </section>
   );
 };

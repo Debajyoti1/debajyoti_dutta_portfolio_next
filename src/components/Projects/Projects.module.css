@@ -1,65 +1,116 @@
-.projectsGrid {
+.grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
 }
 
-.projectCard {
-  display: flex;
-  flex-direction: column;
-  padding: 2rem;
-  transition: var(--transition);
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.projectCard:hover {
-  transform: translateY(-10px);
-  border-color: var(--accent-blue);
+.category {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
 }
 
 .title {
-  font-size: 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
   font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 1rem;
+  color: #fff;
+  margin-top: 0.45rem;
+  margin-bottom: 0.75rem;
 }
 
-.description {
-  font-size: 1rem;
+.desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  margin-bottom: 1.15rem;
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.bulletItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.86rem;
   color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-  flex-grow: 1;
 }
 
-.tags {
+.bulletIcon {
+  color: var(--accent);
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.tagsRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
+  gap: 0.45rem;
+  margin-bottom: 1.35rem;
 }
 
-.tag {
-  font-size: 0.8rem;
-  background: rgba(58, 123, 213, 0.2);
-  color: var(--accent-blue);
-  padding: 0.25rem 0.75rem;
-  border-radius: 20px;
-  border: 1px solid rgba(58, 123, 213, 0.3);
+.linksFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
 }
 
-.projectLink {
-  align-self: flex-start;
-  font-weight: 600;
-  color: var(--accent-blue);
-  text-decoration: none;
-  transition: var(--transition);
+.linkBtnLive {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 9999px;
+  background: rgba(255, 190, 11, 0.14);
+  border: 1px solid rgba(255, 190, 11, 0.38);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.projectLink:hover {
+.linkBtnLive:hover {
+  background: rgba(255, 190, 11, 0.24);
+  transform: translateY(-1px);
+}
+
+.linkBtnRepo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 9999px;
+  background: rgba(58, 134, 255, 0.14);
+  border: 1px solid rgba(58, 134, 255, 0.36);
+  color: var(--azure-light);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.linkBtnRepo:hover {
+  background: rgba(58, 134, 255, 0.26);
   color: #fff;
-  transform: translateX(5px);
+  transform: translateY(-1px);
+}
+
+.moreReposBanner {
+  margin-top: 2.5rem;
+  text-align: center;
 }

@@ -1,59 +1,64 @@
-.educationGrid {
+.grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: 1fr;
   gap: 1.5rem;
-  margin-top: 2rem;
 }
 
-.eduCard {
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  background: rgba(251, 86, 7, 0.16);
+  color: #FF8547;
   display: flex;
-  flex-direction: column;
-  padding: 2rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.eduCard::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 100%;
-  background: linear-gradient(to bottom, var(--accent-purple), var(--accent-blue));
-}
-
-.eduIcon {
-  font-size: 2.5rem;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 1rem;
 }
 
 .degree {
-  font-size: 1.25rem;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
   font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 0.5rem;
+  color: #fff;
+  margin-bottom: 0.35rem;
 }
 
 .institution {
-  font-size: 1rem;
-  color: var(--accent-purple);
-  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--primary-light);
+  font-weight: 500;
+  margin-bottom: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.institutionLink:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 .duration {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin-bottom: 1rem;
   display: inline-block;
-  background: var(--badge-bg);
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 0.22rem 0.68rem;
+  margin-bottom: 0.85rem;
 }
 
-.description {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
+.desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
   line-height: 1.6;
-  margin-top: auto;
 }

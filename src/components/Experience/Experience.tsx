@@ -1,15 +1,9 @@
 "use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import styles from './Experience.module.css';
-
-interface ExperienceItem {
-  role: string;
-  company: string;
-  duration: string;
-  description: string;
-}
+import React from "react";
+import { FiCheckCircle } from "react-icons/fi";
+import type { ExperienceItem } from "@/data/data";
+import styles from "./Experience.module.css";
 
 interface ExperienceProps {
   experience: ExperienceItem[];
@@ -17,35 +11,44 @@ interface ExperienceProps {
 
 const Experience: React.FC<ExperienceProps> = ({ experience }) => {
   return (
-    <section id="experience" className={`section container`}>
-      <motion.h2
-        className="heading"
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-      >
-        Professional Experience — Full Stack Developer & Software Engineer
-      </motion.h2>
-      <div className={styles.timeline}>
-        {experience.map((item, index) => (
-          <motion.div 
-            key={index} 
-            className={styles.timelineItem}
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
-          >
-            <div className={styles.timelineDot}></div>
-            <div className={`glass-panel ${styles.timelineContent}`}>
-              <h3 className={styles.role}>{item.role}</h3>
-              <h4 className={styles.company}>{item.company} — Debajyoti Dutta</h4>
-              <span className={styles.duration}>{item.duration}</span>
-              <p className={styles.description}>{item.description}</p>
-            </div>
-          </motion.div>
-        ))}
+    <section id="experience" className="section-dark below-fold-section">
+      <div className="site-container">
+        <div className="section-header-center fade-up">
+          <span className="section-kicker">Career Timeline</span>
+          <h2 className="section-title">
+            5+ Years of <span className="gradient-text">Experience</span>
+          </h2>
+          <p className="section-subtitle">
+            Progression from Intern to Senior Full Stack Developer — shipping enterprise platforms, mentoring teams, and automating cloud delivery.
+          </p>
+        </div>
+
+        <div className={`${styles.timeline} fade-up`}>
+          {experience.map((item) => (
+            <article key={`${item.company}-${item.duration}`} className={styles.item}>
+              <span className={styles.dot} aria-hidden="true" />
+              <div className="ref-card">
+                <div className="ref-card-accent-bar" aria-hidden="true" />
+                <div className={styles.cardTop}>
+                  <div>
+                    <h3 className={styles.role}>{item.role}</h3>
+                    <p className={styles.company}>{item.company}</p>
+                  </div>
+                  <span className={styles.duration}>{item.duration}</span>
+                </div>
+                <p className={styles.desc}>{item.description}</p>
+                <ul className={styles.highlights}>
+                  {item.highlights.map((hl) => (
+                    <li key={hl} className={styles.highlightRow}>
+                      <FiCheckCircle className={styles.bulletIcon} size={14} aria-hidden="true" />
+                      <span>{hl}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

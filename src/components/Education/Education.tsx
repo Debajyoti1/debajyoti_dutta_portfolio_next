@@ -1,15 +1,9 @@
 "use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import styles from './Education.module.css';
-
-interface EducationItem {
-  degree: string;
-  institution: string;
-  duration: string;
-  description: string;
-}
+import React from "react";
+import { FiBookOpen, FiExternalLink } from "react-icons/fi";
+import type { EducationItem } from "@/data/data";
+import styles from "./Education.module.css";
 
 interface EducationProps {
   education: EducationItem[];
@@ -17,43 +11,42 @@ interface EducationProps {
 
 const Education: React.FC<EducationProps> = ({ education }) => {
   return (
-    <section id="education" className={`section container`}>
-      <motion.h2
-        className="heading"
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-      >
-        Education — Computer Science Background
-      </motion.h2>
-      <motion.div 
-        className={styles.educationGrid}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-50px" }}
-        variants={{
-          hidden: {},
-          visible: { transition: { staggerChildren: 0.2 } }
-        }}
-      >
-        {education.map((item, index) => (
-          <motion.div 
-            key={index} 
-            className={`glass-panel ${styles.eduCard}`}
-            variants={{
-              hidden: { opacity: 0, y: 30 },
-              visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-            }}
-          >
-            <div className={styles.eduIcon}>🎓</div>
-            <h3 className={styles.degree}>{item.degree}</h3>
-            <h4 className={styles.institution}>{item.institution} — Academic Foundation of Debajyoti Dutta</h4>
-            <span className={styles.duration}>{item.duration}</span>
-            <p className={styles.description}>{item.description}</p>
-          </motion.div>
-        ))}
-      </motion.div>
+    <section id="education" className="section-alt below-fold-section">
+      <div className="site-container">
+        <div className="section-header-center fade-up">
+          <span className="section-kicker">Academic Foundation</span>
+          <h2 className="section-title">
+            Computer Science <span className="gradient-text">Education</span>
+          </h2>
+        </div>
+
+        <div className={`${styles.grid} fade-up`}>
+          {education.map((item) => (
+            <article key={item.degree} className="ref-card">
+              <div className="ref-card-accent-bar" aria-hidden="true" />
+              <div className={styles.icon} aria-hidden="true">
+                <FiBookOpen size={20} />
+              </div>
+              <h3 className={styles.degree}>{item.degree}</h3>
+              {item.institutionUrl ? (
+                <a
+                  href={item.institutionUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${styles.institution} ${styles.institutionLink}`}
+                >
+                  <span>{item.institution}</span>
+                  <FiExternalLink size={12} aria-hidden="true" />
+                </a>
+              ) : (
+                <p className={styles.institution}>{item.institution}</p>
+              )}
+              <span className={styles.duration}>{item.duration}</span>
+              <p className={styles.desc}>{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
   );
 };

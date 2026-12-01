@@ -1,59 +1,136 @@
-.skillsGrid {
+.expertiseGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: 1fr;
   gap: 1.5rem;
-  margin-top: 2rem;
+  margin-bottom: 3.5rem;
 }
 
-.skillCard {
-  padding: 1.5rem;
+@media (min-width: 640px) {
+  .expertiseGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.skillHeader {
+@media (min-width: 1024px) {
+  .expertiseGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+.iconBox {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.875rem;
+  background: rgba(58, 134, 255, 0.14);
+  color: var(--azure-light);
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.6rem;
+}
+
+.cardDesc {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  flex: 1;
+  margin-bottom: 1.15rem;
+}
+
+.tagsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
   margin-bottom: 1rem;
 }
 
-.skillName {
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+.cardLink:hover {
+  text-decoration: underline;
+}
+
+.barsHeading {
+  font-family: var(--font-heading);
   font-size: 1.1rem;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.skillPercentage {
   font-weight: 700;
-  font-size: 0.9rem;
+  color: #fff;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.progressBarBg {
-  width: 100%;
-  height: 8px;
-  background-color: var(--progress-track);
-  border-radius: 4px;
+.barsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .barsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .barsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.skillBarCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  padding: 1.1rem 1.25rem;
+}
+
+.skillBarTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.skillPct {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--bg-dark);
   overflow: hidden;
 }
 
-.progressBarFill {
+.fill {
   height: 100%;
-  border-radius: 4px;
-  transition: width 1s ease-in-out;
-}
-
-.skillTitleGroup {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.skillCard svg {
-  transition: transform 0.3s ease, filter 0.3s ease;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
-  flex-shrink: 0;
-}
-
-.skillCard:hover svg {
-  transform: scale(1.12) rotate(2deg);
-  filter: drop-shadow(0 0 8px currentColor);
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
 }

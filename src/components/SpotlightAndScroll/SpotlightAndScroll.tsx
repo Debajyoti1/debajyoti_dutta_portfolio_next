@@ -1,110 +1,125 @@
 "use client";
 
 import React, { useEffect } from "react";
-
-// Type definitions for Web Vitals API
-interface LayoutShift extends PerformanceEntry {
-  value: number;
-  hadRecentInput: boolean;
-}
+import { usePathname } from "next/navigation";
 
 const SpotlightAndScroll: React.FC = () => {
+  const pathname = usePathname();
+
   useEffect(() => {
-    // 1. Spotlight Mouse Glow Tracker - Optimized for performance
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+
     let rafId: number | null = null;
     const handleMouseMove = (e: MouseEvent) => {
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-      }
+      if (rafId !== null) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
         document.documentElement.style.setProperty("--mouse-x", `${e.clientX}px`);
         document.documentElement.style.setProperty("--mouse-y", `${e.clientY}px`);
       });
     };
 
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    if (finePointer && !reduceMotion) {
+      window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    }
 
-    // 2. Scroll Progress Fallback - Optimized with passive listener
     let handleScrollFallback: (() => void) | null = null;
     const progressEl = document.getElementById("scroll-progress");
-
     if (progressEl && !CSS.supports("animation-timeline", "scroll()")) {
       handleScrollFallback = () => {
         const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
         if (scrollHeight <= 0) return;
-        const scrolled = window.scrollY;
-        const ratio = scrolled / scrollHeight;
+        const ratio = Math.min(1, Math.max(0, window.scrollY / scrollHeight));
         progressEl.style.transform = `scaleX(${ratio})`;
       };
-
       window.addEventListener("scroll", handleScrollFallback, { passive: true });
       handleScrollFallback();
     }
 
-    // Report Web Vitals
-    if ("web-vital" in window) {
-      const reportWebVitals = (metric: any) => {
-        console.log(metric);
-      };
-
-      // Measure LCP
-      const lcpObserver = new PerformanceObserver((list) => {
-        const entries = list.getEntries();
-        const lastEntry = entries[entries.length - 1] as PerformanceEntry & { renderTime?: number; loadTime?: number };
-        reportWebVitals({
-          name: "LCP",
-          value: lastEntry.renderTime || lastEntry.loadTime || 0,
-          rating: (lastEntry.renderTime || lastEntry.loadTime || 0) < 2500 ? "good" : "poor"
-        });
-      });
-      lcpObserver.observe({ entryTypes: ["largest-contentful-paint"] });
-
-      // Measure INP
-      const inpObserver = new PerformanceObserver((list) => {
-        const entries = list.getEntries();
-        if (entries.length > 0) {
-          const lastEntry = entries[entries.length - 1];
-          reportWebVitals({
-            name: "INP",
-            value: lastEntry.duration,
-            rating: lastEntry.duration < 200 ? "good" : "poor"
-          });
-        }
-      });
-      inpObserver.observe({ entryTypes: ["event"] });
-
-      // Measure CLS
-      let clsValue = 0;
-      const clsObserver = new PerformanceObserver((list) => {
-        for (const entry of list.getEntries()) {
-          const layoutShiftEntry = entry as LayoutShift;
-          if (!layoutShiftEntry.hadRecentInput) {
-            clsValue += layoutShiftEntry.value;
-          }
-        }
-        reportWebVitals({
-          name: "CLS",
-          value: clsValue,
-          rating: clsValue < 0.1 ? "good" : "poor"
-        });
-      });
-      clsObserver.observe({ type: "layout-shift", buffered: true });
-    }
-
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
-      if (handleScrollFallback) {
-        window.removeEventListener("scroll", handleScrollFallback);
-      }
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-      }
+      if (handleScrollFallback) window.removeEventListener("scroll", handleScrollFallback);
+      if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, []);
 
+  // Reset scroll cleanly to top on route change (when no hash) and re-bind .fade-up / .tilt3d
+  useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      document.documentElement.scrollTop = 0;
+    }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+    const fadeEls = Array.from(document.querySelectorAll<HTMLElement>(".fade-up"));
+    let observer: IntersectionObserver | null = null;
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer?.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.06 }
+      );
+      fadeEls.forEach((el) => observer?.observe(el));
+    } else {
+      fadeEls.forEach((el) => el.classList.add("visible"));
+    }
+
+    const cleanups: (() => void)[] = [];
+    let tiltTimer: ReturnType<typeof setTimeout> | null = null;
+    if (finePointer && !reduceMotion) {
+      tiltTimer = setTimeout(() => {
+        const tiltCards = Array.from(document.querySelectorAll<HTMLElement>(".tilt3d"));
+        tiltCards.forEach((card) => {
+          let cachedRect: DOMRect | null = null;
+          const onEnter = () => {
+            cachedRect = card.getBoundingClientRect();
+          };
+          const onMove = (e: MouseEvent) => {
+            const rect = cachedRect ?? card.getBoundingClientRect();
+            cachedRect = rect;
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            const rx = (0.5 - py) * 7;
+            const ry = (px - 0.5) * 9;
+            card.classList.add("tilt3d-active");
+            card.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
+            card.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
+            card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+          };
+          const onLeave = () => {
+            cachedRect = null;
+            card.classList.remove("tilt3d-active");
+            card.style.transform = "";
+          };
+          card.addEventListener("mouseenter", onEnter);
+          card.addEventListener("mousemove", onMove);
+          card.addEventListener("mouseleave", onLeave);
+          cleanups.push(() => {
+            card.removeEventListener("mouseenter", onEnter);
+            card.removeEventListener("mousemove", onMove);
+            card.removeEventListener("mouseleave", onLeave);
+          });
+        });
+      }, 150);
+    }
+
+    return () => {
+      if (tiltTimer) clearTimeout(tiltTimer);
+      observer?.disconnect();
+      cleanups.forEach((fn) => fn());
+    };
+  }, [pathname]);
+
   return (
     <>
-      {/* Decorative elements. aria-hidden="true" removes them from screen reader flows. */}
       <div id="scroll-progress" aria-hidden="true" />
       <div className="spotlight-glow" aria-hidden="true" />
     </>

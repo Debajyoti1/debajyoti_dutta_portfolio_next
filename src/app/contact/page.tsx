@@ -1,0 +1,99 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
+import PageHero from "@/components/Layout/PageHero";
+import Contact from "@/components/Contact/Contact";
+import { portfolioData } from "@/data/data";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact & Engineering FAQ",
+  description:
+    "Reach Debajyoti Dutta via LinkedIn, GitHub, email or phone in Bangalore. Open to Senior Full Stack, Tech Lead & Cloud/DevOps roles worldwide.",
+  path: "/contact/",
+});
+
+export default function ContactPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": "https://debajyotidutta.com/contact/#webpage",
+        url: "https://debajyotidutta.com/contact/",
+        name: "Contact Debajyoti Dutta",
+        isPartOf: { "@id": "https://debajyotidutta.com/#website" },
+        mainEntity: { "@id": "https://debajyotidutta.com/#person" },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: portfolioData.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://debajyotidutta.com/" },
+          { "@type": "ListItem", position: 2, name: "Contact", item: "https://debajyotidutta.com/contact/" },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <PageHero
+        kicker="Direct Channels"
+        titleLead="Let's Connect &"
+        titleAccent="Build Together."
+        description="Available for Senior Full Stack Engineer, Tech Lead, and Cloud/DevOps opportunities in Bangalore, hybrid, or remote worldwide."
+        currentPage="Contact"
+        actions={[
+          { label: "Message on LinkedIn ↗", href: portfolioData.contact.socials.linkedin, external: true, variant: "primary" },
+          { label: "Email Directly", href: `mailto:${portfolioData.contact.email}`, variant: "accent" },
+          { label: "Browse All Links", href: "/links/", variant: "ghost" },
+        ]}
+      />
+
+      <Contact
+        address={portfolioData.contact.address}
+        availabilityNote={portfolioData.contact.availabilityNote}
+        email={portfolioData.contact.email}
+        phone={portfolioData.contact.phone}
+        socials={portfolioData.contact.socials}
+      />
+
+      <section className="section-alt" aria-labelledby="faq-heading">
+        <div className="site-container">
+          <div className="section-header-center fade-up">
+            <span className="section-kicker">Quick Answers</span>
+            <h2 id="faq-heading" className="section-title">
+              Frequently Asked <span className="gradient-text">Questions</span>
+            </h2>
+            <p className="section-subtitle">
+              Availability, core stack, production metrics, and fastest ways to get in touch.
+            </p>
+          </div>
+
+          <div className="faq-list fade-up">
+            {portfolioData.faqs.map((faq) => (
+              <details key={faq.question} className="faq-item">
+                <summary className="faq-summary">{faq.question}</summary>
+                <p className="faq-answer">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+    </>
+  );
+}

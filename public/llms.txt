@@ -1,0 +1,27 @@
+# Debajyoti Dutta — Senior Full Stack & Cloud Engineer
+
+> Portfolio of Debajyoti Dutta (Bangalore, India), Senior Full Stack Developer with 5+ years of experience in MERN/PERN stacks, React Native, Python, Rust, Microservices, Docker, AWS, GCP, and Microsoft Azure DevOps.
+
+## Portfolio Pages
+- [Home Overview](https://debajyotidutta.com/): Interactive 3D architecture tour, metrics, case studies, skills, projects, and contact channels.
+- [About, Skills & Credentials](https://debajyotidutta.com/about/): Engineering biography, 9 core expertise domains, CS fundamentals matrix, education, and certifications.
+- [Enterprise Impact & Case Studies](https://debajyotidutta.com/impact/): Production results across HRMS, OTT streaming, healthcare order routing, and interactive backend sandbox.
+- [Projects & Live Apps](https://debajyotidutta.com/projects/): Live Dockerized MERN/Python applications, Resume AI microservices, Rust PortScanner, and API benchmarks.
+- [Career Experience & Education](https://debajyotidutta.com/experience/): 5+ years progression across Kibbcom India, DJ Interactive Labs, and Cognizant, plus B.Tech CSE.
+- [Verified Links & Certifications](https://debajyotidutta.com/links/): Complete directory of live apps, GitHub repositories, coding profiles, and Microsoft credentials.
+- [Contact & FAQ](https://debajyotidutta.com/contact/): Direct email, phone, LinkedIn, message form, and engineering FAQ.
+
+## Live Deployed Applications
+- [File Sharing Platform](https://file.debajyotidutta.com/): Full-stack React + Node.js/Express + MongoDB + JWT file sharing app in Docker.
+- [File Sharing Backend API](https://fileudbe.debajyotidutta.com/): Express REST API backend for the file sharing platform.
+- [Habit Tracker](https://ht.debajyotidutta.com/): Weekly habit tracking web app built with Node.js, Express, MongoDB, and Docker.
+- [URL Shortener](https://url.debajyotidutta.com/): Python Flask + SQLite URL shortener deployed in Docker.
+
+## Developer Profiles & Resume
+- [LinkedIn](https://www.linkedin.com/in/debajyoti-dutta/): Professional experience and networking.
+- [GitHub](https://github.com/Debajyoti1): 60+ open-source repositories and backend benchmarks.
+- [LeetCode](https://leetcode.com/u/debajyoti1/): 500+ algorithmic problems solved.
+- [HackerRank](https://www.hackerrank.com/profile/debajyotidutta_2): 5-Star Coder in Python & Java.
+- [CodeChef](https://www.codechef.com/users/debajyotidutta): 3-Star Coder (Max Rating 1630).
+- [GeeksforGeeks](https://auth.geeksforgeeks.org/user/debajyotidutta): Competitive programming & DSA profile.
+- [Official Resume (PDF)](https://debajyotidutta.com/docs/DebajyotiDutta_MERN_React_Node.pdf): Full Stack MERN/PERN & Cloud Engineer resume.

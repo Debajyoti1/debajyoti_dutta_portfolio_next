@@ -1,57 +1,60 @@
 import type { Metadata, Viewport } from "next";
+import { Outfit, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import SpotlightAndScroll from "@/components/SpotlightAndScroll/SpotlightAndScroll";
+import SiteShell from "@/components/Layout/SiteShell";
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-outfit",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#0284c7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  themeColor: "#0D0C12",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
   title: {
-    default: "Debajyoti Dutta | Full Stack Developer & Software Engineer",
-    template: "%s | Debajyoti Dutta - Full Stack Developer",
+    default: "Debajyoti Dutta — Senior Full Stack & Cloud Engineer",
+    template: "%s | Debajyoti Dutta",
   },
   description:
-    "Debajyoti Dutta is a Full Stack Developer and Software Engineer with 5+ years of experience building scalable MERN Stack applications. Expert in React, Node.js, Python, Docker, Azure DevOps, and Cloud Architecture. Based in Bangalore, India. Certified Azure DevOps Engineer Expert (AZ-400) and Azure Developer Associate (AZ-204).",
+    "Senior Full Stack Engineer with 5+ years in MERN, PERN, React Native, Python, AWS, GCP & Azure (AZ-400). ~50% latency cut across 50K+ user systems.",
   keywords: [
     "Debajyoti Dutta",
-    "Full Stack Developer",
-    "Software Engineer",
-    "Full Stack Software Engineer",
-    "Debajyoti Dutta Full Stack Developer",
-    "MERN Stack Developer",
-    "React Developer",
-    "Node.js Developer",
+    "Senior Full Stack Developer",
     "Full Stack Developer Bangalore",
-    "Software Engineer Bangalore",
-    "React Developer Bangalore",
-    "NodeJS Developer Bangalore",
-    "MERN Stack Developer Bangalore",
-    "Full Stack Web Developer India",
+    "MERN Stack Developer",
+    "PERN Stack Developer",
+    "React Developer",
+    "Next.js Developer",
+    "Node.js Developer",
     "React Native Developer",
     "Python Developer",
-    "Azure DevOps Engineer",
-    "Cloud Architect",
-    "Full Stack JavaScript Developer",
-    "Backend Developer",
-    "Frontend Developer",
-    "DevOps Engineer",
-    "Microservices Developer",
-    "Docker Developer",
-    "MongoDB Developer",
-    "PostgreSQL Developer",
-    "TypeScript Developer",
-    "REST API Developer",
-    "Full Stack Engineer India",
+    "Rust Developer",
+    "Azure DevOps Engineer Expert AZ-400",
+    "Azure Developer Associate AZ-204",
+    "AWS",
+    "Google Cloud Platform",
+    "Docker",
+    "Microservices",
   ],
-  authors: [{ name: "Debajyoti Dutta", url: "https://debajyotidutta.com" }],
+  authors: [{ name: "Debajyoti Dutta", url: "https://debajyotidutta.com/" }],
   creator: "Debajyoti Dutta",
+  publisher: "Debajyoti Dutta",
   openGraph: {
     type: "profile",
     firstName: "Debajyoti",
@@ -59,31 +62,32 @@ export const metadata: Metadata = {
     username: "debajyoti1",
     gender: "male",
     url: "https://debajyotidutta.com/",
-    title: "Debajyoti Dutta | Full Stack Developer & Software Engineer",
+    title: "Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer",
     description:
-      "Explore the software engineering portfolio of Debajyoti Dutta, specializing in scalable React/Node web apps, mobile development, and modern cloud deployment architectures.",
+      "5+ years building scalable full-stack web, mobile, and cloud systems serving 50K+ users. Reduced API latency by ~50%. 3x Microsoft Azure Certified.",
     siteName: "Debajyoti Dutta Portfolio",
     locale: "en_US",
     alternateLocale: "en_IN",
     images: [
       {
         url: "https://debajyotidutta.com/images/debajyoti-dutta.webp",
-        alt: "Debajyoti Dutta - Full Stack Developer",
-        width: 1200,
-        height: 630,
+        alt: "Debajyoti Dutta — Senior Full Stack Developer",
+        width: 960,
+        height: 1050,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Debajyoti Dutta | Full Stack Developer & Software Engineer",
-    description: "Explore the professional portfolio of Debajyoti Dutta — Full Stack Developer and Software Engineer. MERN Stack, React Native, Python, DevOps, and Cloud Architecture projects and experience.",
+    title: "Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer",
+    description:
+      "5+ years building full-stack MERN/PERN systems, React Native apps & cloud infrastructure. ~50% API latency reduction. 3x Azure Certified.",
     images: ["https://debajyotidutta.com/images/debajyoti-dutta.webp"],
   },
   alternates: {
     canonical: "https://debajyotidutta.com/",
   },
-  category: "Portfolio",
+  category: "Technology",
   robots: {
     index: true,
     follow: true,
@@ -95,10 +99,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  // verification: {
-  //   google: "YOUR_GSC_VERIFICATION_CODE", // Replace with your Google Search Console verification code
-  //   bing: "YOUR_BING_VERIFICATION_CODE", // Replace with your Bing Webmaster verification code
-  // },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -110,7 +110,8 @@ export const metadata: Metadata = {
       { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
   },
-  metadataBase: "https://debajyotidutta.com",
+  manifest: "/manifest.webmanifest",
+  metadataBase: new URL("https://debajyotidutta.com"),
 };
 
 export default function RootLayout({
@@ -122,80 +123,44 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "BreadcrumbList",
-        "@id": "https://debajyotidutta.com/#breadcrumb",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: "https://debajyotidutta.com/"
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "About",
-            item: "https://debajyotidutta.com/#about"
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: "Experience",
-            item: "https://debajyotidutta.com/#experience"
-          },
-          {
-            "@type": "ListItem",
-            position: 4,
-            name: "Projects",
-            item: "https://debajyotidutta.com/#projects"
-          }
-        ]
-      },
-      {
         "@type": "WebSite",
         "@id": "https://debajyotidutta.com/#website",
         url: "https://debajyotidutta.com/",
-        name: "Debajyoti Dutta Portfolio",
+        name: "Debajyoti Dutta — Senior Full Stack Developer",
         description:
-          "Professional developer portfolio of Debajyoti Dutta, Full Stack Developer and Software Engineer.",
-        publisher: {
-          "@id": "https://debajyotidutta.com/#person",
-        },
-        inLanguage: "en-US",
-        potentialAction: {
-          "@type": "SearchAction",
-          target: {
-            "@type": "EntryPoint",
-            "url-template": "https://debajyotidutta.com/?s={search_term_string}",
-          },
-          "query-input": "required name=search_term_string",
-        },
-      },
-      {
-        "@type": "ProfilePage",
-        "@id": "https://debajyotidutta.com/#profilepage",
-        url: "https://debajyotidutta.com/",
-        name: "Debajyoti Dutta Professional Profile",
-        description:
-          "Full Stack Developer specializing in MERN Stack, Python, Javascript, NodeJS, Express, React, React Native, and DevOps automation.",
-        isPartOf: {
-          "@id": "https://debajyotidutta.com/#website",
-        },
-        mainEntity: {
-          "@id": "https://debajyotidutta.com/#person",
-        },
-        about: {
-          "@id": "https://debajyotidutta.com/#person",
-        },
+          "Portfolio of Debajyoti Dutta, Senior Full Stack Developer & Cloud Engineer specializing in MERN/PERN, React Native, Microservices, AWS, GCP, and Azure DevOps.",
+        publisher: { "@id": "https://debajyotidutta.com/#person" },
         inLanguage: "en-US",
       },
       {
         "@type": "Person",
         "@id": "https://debajyotidutta.com/#person",
         name: "Debajyoti Dutta",
+        givenName: "Debajyoti",
+        familyName: "Dutta",
         url: "https://debajyotidutta.com/",
-        image: "https://debajyotidutta.com/images/debajyoti-dutta.webp",
-        jobTitle: "Full Stack Developer & Software Engineer",
+        image: {
+          "@type": "ImageObject",
+          url: "https://debajyotidutta.com/images/debajyoti-dutta.webp",
+          width: 960,
+          height: 1050,
+          caption: "Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer",
+        },
+        email: "mailto:debajyotidutta.50@gmail.com",
+        telephone: "+91-8617603395",
+        jobTitle: "Senior Full Stack Developer & Software Engineer",
+        hasOccupation: {
+          "@type": "Occupation",
+          name: "Senior Full Stack Developer & Software Engineer",
+          occupationLocation: {
+            "@type": "City",
+            name: "Bangalore",
+          },
+          skills:
+            "MERN Stack, PERN Stack, React, Next.js, React Native, TypeScript, Node.js, Python, Rust, Docker, AWS, GCP, Azure DevOps",
+        },
+        description:
+          "Senior Full Stack Developer & Software Engineer with 5+ years of experience designing, building, and scaling MERN/PERN web applications, React Native mobile apps, microservices, and cloud infrastructure on AWS, GCP, and Azure.",
         worksFor: {
           "@type": "Organization",
           name: "Kibbcom India Pvt. Ltd.",
@@ -204,12 +169,12 @@ export default function RootLayout({
             addressLocality: "Bangalore",
             addressRegion: "Karnataka",
             addressCountry: "IN",
-          }
+          },
         },
         alumniOf: {
           "@type": "CollegeOrUniversity",
           name: "B.P. Poddar Institute of Management & Technology",
-          url: "http://www.bppimt.ac.in/"
+          url: "https://www.bppimt.ac.in/",
         },
         address: {
           "@type": "PostalAddress",
@@ -217,65 +182,55 @@ export default function RootLayout({
           addressRegion: "Karnataka",
           addressCountry: "IN",
         },
+        nationality: {
+          "@type": "Country",
+          name: "India",
+        },
+        knowsLanguage: ["English", "Bengali", "Hindi"],
         knowsAbout: [
-          "https://en.wikipedia.org/wiki/JavaScript",
-          "https://en.wikipedia.org/wiki/TypeScript",
-          "https://en.wikipedia.org/wiki/React_(software)",
-          "https://en.wikipedia.org/wiki/Node.js",
-          "https://en.wikipedia.org/wiki/Express.js",
-          "https://en.wikipedia.org/wiki/MongoDB",
-          "https://en.wikipedia.org/wiki/PostgreSQL",
-          "https://en.wikipedia.org/wiki/Google_Cloud_Platform",
-          "https://en.wikipedia.org/wiki/Python_(programming_language)",
-          "https://en.wikipedia.org/wiki/Docker_(software)",
-          "https://en.wikipedia.org/wiki/Firebase",
-          "https://en.wikipedia.org/wiki/DevOps",
-          "https://en.wikipedia.org/wiki/Representational_state_transfer",
-          "https://en.wikipedia.org/wiki/React_Native",
-          "https://en.wikipedia.org/wiki/Microsoft_Azure",
-          "https://en.wikipedia.org/wiki/Microservices",
+          "Full Stack Web Development",
+          "MERN Stack",
+          "PERN Stack",
           "JavaScript",
           "TypeScript",
           "React",
+          "Next.js",
+          "React Native",
           "Node.js",
           "Express.js",
+          "Fastify",
+          "Python",
+          "Rust",
           "MongoDB",
           "PostgreSQL",
-          "Google Cloud Platform",
-          "Python",
           "Docker",
-          "Firebase",
-          "DevOps",
-          "REST API",
-          "React Native",
-          "Azure",
-          "Microservices",
-          "MERN Stack"
+          "Microsoft Azure",
+          "Amazon Web Services (AWS)",
+          "Google Cloud Platform (GCP)",
+          "Microservices Architecture",
+          "CI/CD Pipelines",
         ],
-        hasOccupation: [
+        hasCredential: [
           {
-            "@type": "Occupation",
-            name: "Full Stack Developer",
-            occupationLocation: {
-              "@type": "City",
-              name: "Bangalore",
-            },
-            skills: [
-              "React Web Development",
-              "React Native Development",
-              "Backend Development",
-              "Node.js Express.js",
-              "REST API Design",
-              "Cloud Architecture",
-              "DevOps Automation",
-              "Microservices",
-              "Python Development",
-              "Docker Containerization",
-              "Firebase Integration",
-              "PostgreSQL Administration",
-              "MongoDB Schema Design",
-              "Azure DevOps CI/CD Pipelines",
-            ],
+            "@type": "EducationalOccupationalCredential",
+            name: "Azure DevOps Engineer Expert (AZ-400)",
+            credentialCategory: "Professional Certification",
+            recognizedBy: { "@type": "Organization", name: "Microsoft", url: "https://www.microsoft.com" },
+            url: "https://learn.microsoft.com/api/credentials/share/en-us/DebajyotiDutta-0691/11BF394A62E6AF17?sharingId=D15F131B26E97A56",
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            name: "Azure Developer Associate (AZ-204)",
+            credentialCategory: "Professional Certification",
+            recognizedBy: { "@type": "Organization", name: "Microsoft", url: "https://www.microsoft.com" },
+            url: "https://learn.microsoft.com/api/credentials/share/en-us/DebajyotiDutta-0691/A09C85D5DABF928B?sharingId=D15F131B26E97A56",
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            name: "Azure Fundamentals (AZ-900)",
+            credentialCategory: "Professional Certification",
+            recognizedBy: { "@type": "Organization", name: "Microsoft", url: "https://www.microsoft.com" },
+            url: "https://learn.microsoft.com/api/credentials/share/en-us/DebajyotiDutta-0691/89FF0026CFC489D6?sharingId=D15F131B26E97A56",
           },
         ],
         sameAs: [
@@ -283,55 +238,25 @@ export default function RootLayout({
           "https://www.linkedin.com/in/debajyoti-dutta/",
           "https://www.facebook.com/debajyoti.dutta.1/",
           "https://www.hackerrank.com/profile/debajyotidutta_2",
-          "https://leetcode.com/u/debajyoti1/"
-        ],
-        hasCredential: [
-          {
-            "@type": "EducationalOccupationalCredential",
-            name: "Azure DevOps Engineer Expert (AZ-400)",
-            recognizedBy: { 
-              "@type": "Organization", 
-              name: "Microsoft",
-              url: "https://www.microsoft.com"
-            },
-            credentialCategory: "Professional Certification",
-            url: "https://learn.microsoft.com/api/credentials/share/en-us/DebajyotiDutta-0691/11BF394A62E6AF17"
-          },
-          {
-            "@type": "EducationalOccupationalCredential",
-            name: "Azure Developer Associate (AZ-204)",
-            recognizedBy: { 
-              "@type": "Organization", 
-              name: "Microsoft",
-              url: "https://www.microsoft.com"
-            },
-            credentialCategory: "Professional Certification",
-            url: "https://learn.microsoft.com/api/credentials/share/en-us/DebajyotiDutta-0691/A09C85D5DABF928B"
-          },
-          {
-            "@type": "EducationalOccupationalCredential",
-            name: "Azure Fundamentals (AZ-900)",
-            recognizedBy: { 
-              "@type": "Organization", 
-              name: "Microsoft",
-              url: "https://www.microsoft.com"
-            },
-            credentialCategory: "Professional Certification",
-            url: "https://learn.microsoft.com/api/credentials/share/en-us/DebajyotiDutta-0691/89FF0026CFC489D6"
-          },
+          "https://leetcode.com/u/debajyoti1/",
+          "https://www.codechef.com/users/debajyotidutta",
+          "https://auth.geeksforgeeks.org/user/debajyotidutta",
+          "https://file.debajyotidutta.com/",
+          "https://ht.debajyotidutta.com/",
+          "https://url.debajyotidutta.com/",
         ],
       },
     ],
   };
 
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${outfit.variable} ${spaceGrotesk.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-        <link rel="dns-prefetch" href="https://en.wikipedia.org" />
-        <link rel="dns-prefetch" href="https://learn.microsoft.com" />
+        <meta name="color-scheme" content="dark" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -339,7 +264,7 @@ export default function RootLayout({
       </head>
       <body>
         <SpotlightAndScroll />
-        {children}
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );
