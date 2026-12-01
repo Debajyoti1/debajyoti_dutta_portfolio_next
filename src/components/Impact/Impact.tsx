@@ -15,7 +15,7 @@ const ICONS = [FiCpu, FiPlayCircle, FiDatabase, FiActivity];
 
 const Impact: React.FC<ImpactProps> = ({ metrics, caseStudies }) => {
   return (
-    <section id="work" className="section-alt">
+    <section id="work" className="section-alt below-fold-section">
       <div className="site-container">
         <div className="section-header-center fade-up">
           <span className="section-kicker">Real-World Impact</span>

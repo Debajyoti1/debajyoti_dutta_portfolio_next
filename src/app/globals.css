@@ -182,6 +182,10 @@ button {
   contain-intrinsic-size: auto none auto 720px;
 }
 
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
 /* Section Headers */
 .section-header-center {
   text-align: center;

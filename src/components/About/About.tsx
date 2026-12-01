@@ -11,6 +11,7 @@ interface AboutProps {
   descriptionSecondary: string;
   image: string;
   highlights: { title: string; sub: string }[];
+  priority?: boolean;
 }
 
 const PROFILE_LINKS = [
@@ -28,9 +29,10 @@ const About: React.FC<AboutProps> = ({
   descriptionSecondary,
   image,
   highlights,
+  priority = false,
 }) => {
   return (
-    <section id="about" className="section-dark">
+    <section id="about" className={`section-dark${priority ? "" : " below-fold-section"}`}>
       <div className="site-container">
         <div className={styles.grid}>
           <div className={`${styles.photoColumn} fade-up`}>
@@ -42,9 +44,9 @@ const About: React.FC<AboutProps> = ({
                 alt="Debajyoti Dutta — Senior Full Stack Developer and Cloud Engineer"
                 width={960}
                 height={1050}
-                fetchPriority="high"
+                fetchPriority={priority ? "high" : undefined}
                 className={styles.photoImg}
-                loading="eager"
+                loading={priority ? "eager" : "lazy"}
                 decoding="async"
               />
               <div className={styles.photoGradient} aria-hidden="true" />

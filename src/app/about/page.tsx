@@ -57,6 +57,7 @@ export default function AboutPage() {
         descriptionSecondary={portfolioData.about.descriptionSecondary}
         image={portfolioData.about.image}
         highlights={portfolioData.about.highlights}
+        priority
       />
 
       <Skills
