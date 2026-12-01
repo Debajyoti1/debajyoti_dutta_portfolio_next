@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   { label: "Impact", href: "/impact/" },
   { label: "Projects", href: "/projects/" },
   { label: "Experience", href: "/experience/" },
+  { label: "Blog", href: "/blog/" },
   { label: "Links", href: "/links/" },
   { label: "Contact", href: "/contact/" },
 ];
@@ -37,10 +38,12 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenTerminal }) => {
 
   const isCurrent = (href: string) => {
     const normalized = pathname.endsWith("/") ? pathname : `${pathname}/`;
+    if (href === "/blog/") return normalized.startsWith("/blog/");
     return normalized === href;
   };
 
   const quickLinks = [
+    { label: "Engineering Blog", href: "/blog/", tag: "NEW", external: false },
     { label: "All Links Hub", href: "/links/", tag: "50+", external: false },
     { label: "Architecture Sandbox", href: "/impact/#sandbox", tag: "LIVE", external: false },
     { label: "File Sharing App", href: "https://file.debajyotidutta.com/", tag: "APP", external: true },

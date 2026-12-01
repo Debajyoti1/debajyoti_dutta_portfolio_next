@@ -572,6 +572,11 @@ export const portfolioData = {
     { label: "Impact — Enterprise Case Studies & Sandbox", url: "/impact/", sub: "debajyotidutta.com/impact/", category: "page", external: false },
     { label: "Projects — Live Apps & Open Source", url: "/projects/", sub: "debajyotidutta.com/projects/", category: "page", external: false },
     { label: "Experience — 5+ Years Career Timeline", url: "/experience/", sub: "debajyotidutta.com/experience/", category: "page", external: false },
+    { label: "Blog — React, Next.js, Node & Express", url: "/blog/", sub: "debajyotidutta.com/blog/", category: "page", external: false },
+    { label: "Article — React Rendering Optimization", url: "/blog/react-performance-rendering-optimization/", sub: "debajyotidutta.com/blog/react-performance...", category: "page", external: false },
+    { label: "Article — Next.js App Router SEO & Export", url: "/blog/nextjs-app-router-seo-static-export-architecture/", sub: "debajyotidutta.com/blog/nextjs-app-router...", category: "page", external: false },
+    { label: "Article — Node.js API Latency Optimization", url: "/blog/nodejs-api-latency-caching-event-loop/", sub: "debajyotidutta.com/blog/nodejs-api-latency...", category: "page", external: false },
+    { label: "Article — Production Express Architecture", url: "/blog/express-production-architecture-rbac-security/", sub: "debajyotidutta.com/blog/express-production...", category: "page", external: false },
     { label: "Links — Complete Directory & Certs", url: "/links/", sub: "debajyotidutta.com/links/", category: "page", external: false },
     { label: "Contact — Email, Profiles & FAQ", url: "/contact/", sub: "debajyotidutta.com/contact/", category: "page", external: false },
 

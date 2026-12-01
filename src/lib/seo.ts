@@ -7,7 +7,11 @@ interface PageSeoOptions {
   title: string;
   description: string;
   path: string;
-  type?: "website" | "profile";
+  type?: "website" | "profile" | "article";
+  keywords?: string[];
+  publishedTime?: string;
+  modifiedTime?: string;
+  tags?: string[];
 }
 
 export function buildPageMetadata({
@@ -15,6 +19,10 @@ export function buildPageMetadata({
   description,
   path,
   type = "website",
+  keywords,
+  publishedTime,
+  modifiedTime,
+  tags,
 }: PageSeoOptions): Metadata {
   const canonicalUrl = `${SITE_URL}${path}`;
   const fullTitle = `${title} | Debajyoti Dutta`;
@@ -22,6 +30,7 @@ export function buildPageMetadata({
   return {
     title,
     description,
+    ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: {
       canonical: canonicalUrl,
     },
@@ -32,6 +41,14 @@ export function buildPageMetadata({
       siteName: "Debajyoti Dutta Portfolio",
       locale: "en_US",
       type,
+      ...(type === "article"
+        ? {
+            publishedTime,
+            modifiedTime,
+            authors: ["Debajyoti Dutta"],
+            tags,
+          }
+        : {}),
       images: [
         {
           url: OG_IMAGE,

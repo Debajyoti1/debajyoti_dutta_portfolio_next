@@ -8,8 +8,15 @@
 - [Enterprise Impact & Case Studies](https://debajyotidutta.com/impact/): Production results across HRMS, OTT streaming, healthcare order routing, and interactive backend sandbox.
 - [Projects & Live Apps](https://debajyotidutta.com/projects/): Live Dockerized MERN/Python applications, Resume AI microservices, Rust PortScanner, and API benchmarks.
 - [Career Experience & Education](https://debajyotidutta.com/experience/): 5+ years progression across Kibbcom India, DJ Interactive Labs, and Cognizant, plus B.Tech CSE.
+- [Engineering Blog](https://debajyotidutta.com/blog/): Deep-dive articles on React, Next.js, Node.js, and Express.js.
 - [Verified Links & Certifications](https://debajyotidutta.com/links/): Complete directory of live apps, GitHub repositories, coding profiles, and Microsoft credentials.
 - [Contact & FAQ](https://debajyotidutta.com/contact/): Direct email, phone, LinkedIn, message form, and engineering FAQ.
+
+## Featured Engineering Articles
+- [React Rendering Optimization](https://debajyotidutta.com/blog/react-performance-rendering-optimization/): Eliminating wasted re-renders and cutting INP lag in production dashboards.
+- [Next.js App Router SEO & Static Export](https://debajyotidutta.com/blog/nextjs-app-router-seo-static-export-architecture/): Configuring canonical hygiene, JSON-LD @graph, inlineCss, and Server/Client splits.
+- [Cutting Node.js API Latency by ~50%](https://debajyotidutta.com/blog/nodejs-api-latency-caching-event-loop/): Event loop safety, compound indexing, lean queries, and cache-aside patterns.
+- [Production Express.js Architecture](https://debajyotidutta.com/blog/express-production-architecture-rbac-security/): Modular routers, RBAC permissions, validation, and graceful SIGTERM shutdown.
 
 ## Live Deployed Applications
 - [File Sharing Platform](https://file.debajyotidutta.com/): Full-stack React + Node.js/Express + MongoDB + JWT file sharing app in Docker.

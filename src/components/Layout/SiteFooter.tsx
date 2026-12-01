@@ -107,6 +107,7 @@ const SiteFooter: React.FC<SiteFooterProps> = ({
                 <li><Link href="/impact/" className={styles.footerLink}>Impact &amp; Case Studies</Link></li>
                 <li><Link href="/projects/" className={styles.footerLink}>Projects &amp; Live Apps</Link></li>
                 <li><Link href="/experience/" className={styles.footerLink}>Experience &amp; Education</Link></li>
+                <li><Link href="/blog/" className={styles.footerLink}>Engineering Blog</Link></li>
                 <li><Link href="/contact/" className={styles.footerLink}>Contact &amp; FAQ</Link></li>
                 <li><Link href="/links/" className={styles.footerLink}>Complete Links Hub</Link></li>
               </ul>

@@ -7,8 +7,10 @@ import Experience from "@/components/Experience/Experience";
 import Education from "@/components/Education/Education";
 import Projects from "@/components/Projects/Projects";
 import { portfolioData } from "@/data/data";
+import { blogSummaries } from "@/data/blogs";
 
 const ArchitectureSandbox = dynamic(() => import("@/components/Sandbox/ArchitectureSandbox"), { ssr: true });
+const BlogSection = dynamic(() => import("@/components/Blog/BlogSection"), { ssr: true });
 const Certifications = dynamic(() => import("@/components/Certifications/Certifications"), { ssr: true });
 const Contact = dynamic(() => import("@/components/Contact/Contact"), { ssr: true });
 
@@ -91,6 +93,8 @@ export default function Home() {
       <Education education={portfolioData.education} />
 
       <Projects projects={portfolioData.projects} />
+
+      <BlogSection posts={blogSummaries} showViewAllCta />
 
       <Certifications />
 

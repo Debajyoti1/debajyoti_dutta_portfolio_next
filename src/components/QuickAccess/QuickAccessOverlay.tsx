@@ -193,6 +193,7 @@ const QuickAccessOverlay: React.FC<QuickAccessOverlayProps> = ({
         { text: "  • Impact     -> /impact/", href: "/impact/" },
         { text: "  • Projects   -> /projects/", href: "/projects/" },
         { text: "  • Experience -> /experience/", href: "/experience/" },
+        { text: "  • Blog       -> /blog/", href: "/blog/" },
         { text: "  • Links      -> /links/", href: "/links/" },
         { text: "  • Contact    -> /contact/", href: "/contact/" },
       ]);
