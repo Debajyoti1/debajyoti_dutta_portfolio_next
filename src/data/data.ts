@@ -577,6 +577,10 @@ export const portfolioData = {
     { label: "Article — Next.js App Router SEO & Export", url: "/blog/nextjs-app-router-seo-static-export-architecture/", sub: "debajyotidutta.com/blog/nextjs-app-router...", category: "page", external: false },
     { label: "Article — Node.js API Latency Optimization", url: "/blog/nodejs-api-latency-caching-event-loop/", sub: "debajyotidutta.com/blog/nodejs-api-latency...", category: "page", external: false },
     { label: "Article — Production Express Architecture", url: "/blog/express-production-architecture-rbac-security/", sub: "debajyotidutta.com/blog/express-production...", category: "page", external: false },
+    { label: "Article — Nginx Reverse Proxy Setup", url: "/blog/nginx-reverse-proxy-production-setup/", sub: "debajyotidutta.com/blog/nginx-reverse-proxy...", category: "page", external: false },
+    { label: "Article — Why Nginx Is Faster Than Apache", url: "/blog/why-nginx-is-faster-than-apache/", sub: "debajyotidutta.com/blog/why-nginx-is-faster...", category: "page", external: false },
+    { label: "Article — Python vs Node.js Speed", url: "/blog/python-vs-nodejs-performance-benchmark-comparison/", sub: "debajyotidutta.com/blog/python-vs-nodejs...", category: "page", external: false },
+    { label: "Article — Rust vs C++ & Linux Kernel", url: "/blog/why-rust-competes-with-cpp-linux-kernel/", sub: "debajyotidutta.com/blog/why-rust-competes...", category: "page", external: false },
     { label: "Links — Complete Directory & Certs", url: "/links/", sub: "debajyotidutta.com/links/", category: "page", external: false },
     { label: "Contact — Email, Profiles & FAQ", url: "/contact/", sub: "debajyotidutta.com/contact/", category: "page", external: false },
 

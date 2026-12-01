@@ -11,7 +11,16 @@ interface BlogSectionProps {
   showViewAllCta?: boolean;
 }
 
-const CATEGORIES: ("All" | BlogCategory)[] = ["All", "React", "Next.js", "Node.js", "Express"];
+const CATEGORIES: ("All" | BlogCategory)[] = [
+  "All",
+  "React",
+  "Next.js",
+  "Node.js",
+  "Express",
+  "Nginx",
+  "Python",
+  "Rust",
+];
 
 function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
@@ -30,7 +39,13 @@ const BlogSection: React.FC<BlogSectionProps> = ({
   const [activeCategory, setActiveCategory] = useState<"All" | BlogCategory>("All");
 
   const visiblePosts =
-    activeCategory === "All" ? posts : posts.filter((post) => post.category === activeCategory);
+    activeCategory === "All"
+      ? posts
+      : posts.filter(
+          (post) =>
+            post.category === activeCategory ||
+            (activeCategory === "Python" && post.slug.includes("python"))
+        );
 
   return (
     <section id="blog" className="section-dark below-fold-section" aria-labelledby="blog-heading">

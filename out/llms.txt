@@ -17,6 +17,10 @@
 - [Next.js App Router SEO & Static Export](https://debajyotidutta.com/blog/nextjs-app-router-seo-static-export-architecture/): Configuring canonical hygiene, JSON-LD @graph, inlineCss, and Server/Client splits.
 - [Cutting Node.js API Latency by ~50%](https://debajyotidutta.com/blog/nodejs-api-latency-caching-event-loop/): Event loop safety, compound indexing, lean queries, and cache-aside patterns.
 - [Production Express.js Architecture](https://debajyotidutta.com/blog/express-production-architecture-rbac-security/): Modular routers, RBAC permissions, validation, and graceful SIGTERM shutdown.
+- [Nginx as a Reverse Proxy](https://debajyotidutta.com/blog/nginx-reverse-proxy-production-setup/): Production reverse proxy config with upstream keepalives, TLS termination, and WebSockets.
+- [Why Nginx Is Faster Than Apache](https://debajyotidutta.com/blog/why-nginx-is-faster-than-apache/): Event-driven epoll/kqueue concurrency vs process/thread MPM and static sendfile I/O.
+- [Python vs Node.js: Which Is Faster?](https://debajyotidutta.com/blog/python-vs-nodejs-performance-benchmark-comparison/): Practical comparison of V8 JIT + libuv vs CPython GIL, Fastify vs FastAPI, and I/O vs CPU trade-offs.
+- [Why Rust Competes With C/C++ & Entered Linux](https://debajyotidutta.com/blog/why-rust-competes-with-cpp-linux-kernel/): Zero-cost abstractions, compile-time ownership memory safety, and Rust-for-Linux kernel driver architecture.
 
 ## Live Deployed Applications
 - [File Sharing Platform](https://file.debajyotidutta.com/): Full-stack React + Node.js/Express + MongoDB + JWT file sharing app in Docker.

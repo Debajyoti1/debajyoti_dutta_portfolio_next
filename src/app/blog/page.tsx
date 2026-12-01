@@ -5,15 +5,19 @@ import BlogSection from "@/components/Blog/BlogSection";
 import { blogSummaries } from "@/data/blogs";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Blog: React, Next.js, Node & Express",
+  title: "Engineering Blog: React, Node & Nginx",
   description:
-    "In-depth engineering articles by Debajyoti Dutta covering React rendering optimization, Next.js App Router SEO, Node.js caching, and Express architecture.",
+    "Engineering articles by Debajyoti Dutta on React, Next.js SEO, Node.js vs Python, Express, Nginx vs Apache & why Rust rivals C/C++ in Linux.",
   path: "/blog/",
   keywords: [
     "React blog",
     "Next.js SEO guide",
     "Node.js performance",
     "Express.js architecture",
+    "Nginx reverse proxy",
+    "Nginx vs Apache",
+    "Python vs Node.js",
+    "Rust Linux kernel vs C++",
     "Debajyoti Dutta blog",
   ],
 });
@@ -60,7 +64,7 @@ export default function BlogIndexPage() {
         kicker="Engineering Writing"
         titleLead="Full Stack"
         titleAccent="Engineering Blog."
-        description="Deep architectural notes from production systems — React rendering optimization, Next.js static SEO & Core Web Vitals, Node.js API latency reduction, and hardened Express.js APIs."
+        description="Deep architectural notes from production systems — React rendering optimization, Next.js static SEO, Node.js vs Python performance, Express.js APIs, and Nginx reverse proxy internals."
         currentPage="Blog"
         actions={[
           { label: "View Live Projects", href: "/projects/", variant: "primary" },
