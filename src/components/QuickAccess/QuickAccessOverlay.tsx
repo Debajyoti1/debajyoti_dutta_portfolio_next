@@ -59,6 +59,8 @@ const QuickAccessOverlay: React.FC<QuickAccessOverlayProps> = ({
   const [copiedPage, setCopiedPage] = useState(false);
   const [connectOpen, setConnectOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [blogSearchItems, setBlogSearchItems] = useState<LinkItem[]>([]);
+  const blogFetchedRef = useRef(false);
   const [termInput, setTermInput] = useState("");
   const [termLines, setTermLines] = useState<TermLine[]>([
     { id: 1, text: "Welcome to Debajyoti's Portfolio Shell. Type `help` or click a command below.", color: "#FFBE0B" },
@@ -110,6 +112,24 @@ const QuickAccessOverlay: React.FC<QuickAccessOverlayProps> = ({
     if (searchOpen && !dialog.open) {
       dialog.showModal();
       setTimeout(() => searchInputRef.current?.focus(), 30);
+      if (!blogFetchedRef.current) {
+        blogFetchedRef.current = true;
+        void fetch("/blog/search-index.json")
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data: { posts?: { slug: string; category: string; title: string }[] } | null) => {
+            if (!data?.posts) return;
+            setBlogSearchItems(
+              data.posts.map((p) => ({
+                label: `Blog — ${p.title}`,
+                url: `/blog/${p.slug}/`,
+                sub: `${p.category} · /blog/${p.slug}/`,
+                category: "page" as const,
+                external: false,
+              }))
+            );
+          })
+          .catch(() => {});
+      }
     } else if (!searchOpen && dialog.open) {
       dialog.close();
     }
@@ -145,7 +165,8 @@ const QuickAccessOverlay: React.FC<QuickAccessOverlayProps> = ({
     }
   };
 
-  const filteredLinks = allLinks.filter((item) => {
+  const combinedLinks = query.trim() ? [...allLinks, ...blogSearchItems] : allLinks;
+  const filteredLinks = combinedLinks.filter((item) => {
     const q = query.trim().toLowerCase();
     if (!q) return true;
     return (
@@ -418,7 +439,7 @@ const QuickAccessOverlay: React.FC<QuickAccessOverlayProps> = ({
             <p className={styles.searchEmpty}>No matching links for &ldquo;{query}&rdquo;.</p>
           ) : (
             filteredLinks.slice(0, 14).map((item) =>
-              item.category === "page" ? (
+              item.category === "page" && !item.external ? (
                 <Link
                   key={`${item.category}-${item.url}-${item.label}`}
                   href={item.url}

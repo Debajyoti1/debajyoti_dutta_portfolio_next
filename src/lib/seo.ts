@@ -33,6 +33,9 @@ export function buildPageMetadata({
     ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: {
       canonical: canonicalUrl,
+      types: {
+        "application/rss+xml": `${SITE_URL}/feed.xml`,
+      },
     },
     openGraph: {
       title: fullTitle,
@@ -55,6 +58,7 @@ export function buildPageMetadata({
           alt: "Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer",
           width: 960,
           height: 1050,
+          type: "image/webp",
         },
       ],
     },

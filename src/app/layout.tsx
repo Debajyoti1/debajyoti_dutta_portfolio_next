@@ -56,6 +56,11 @@ export const metadata: Metadata = {
   authors: [{ name: "Debajyoti Dutta", url: "https://debajyotidutta.com/" }],
   creator: "Debajyoti Dutta",
   publisher: "Debajyoti Dutta",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   openGraph: {
     type: "profile",
     firstName: "Debajyoti",
@@ -75,6 +80,7 @@ export const metadata: Metadata = {
         alt: "Debajyoti Dutta — Senior Full Stack Developer",
         width: 960,
         height: 1050,
+        type: "image/webp",
       },
     ],
   },
@@ -87,6 +93,9 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "https://debajyotidutta.com/",
+    types: {
+      "application/rss+xml": "https://debajyotidutta.com/feed.xml",
+    },
   },
   category: "Technology",
   robots: {

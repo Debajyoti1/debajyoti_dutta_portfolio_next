@@ -1,6 +1,6 @@
 :HL["/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/c0680f1bdb3a2e90-s.p.1gsd1jahc5dg_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
-2:[["children",{"s":{"n":"slug","t":"d","k":"why-nginx-is-faster-than-apache","s":[]},"h":96,"c":"$Q3"}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"why-nginx-is-faster-than-apache","s":["page","search-index.json"]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":64,"c":"$Q2"}]]
-0:{"b":"oT8R8tGbtkW9piyF_bFdk","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"3wq-GyfqB_67Vl9vQhd30","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

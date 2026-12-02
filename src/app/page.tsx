@@ -7,7 +7,7 @@ import Experience from "@/components/Experience/Experience";
 import Education from "@/components/Education/Education";
 import Projects from "@/components/Projects/Projects";
 import { portfolioData } from "@/data/data";
-import { blogSummaries } from "@/data/blogs";
+import { getAllBlogSummaries, getFeaturedBlogSummaries } from "@/lib/blogs";
 
 const ArchitectureSandbox = dynamic(() => import("@/components/Sandbox/ArchitectureSandbox"), { ssr: true });
 const BlogSection = dynamic(() => import("@/components/Blog/BlogSection"), { ssr: true });
@@ -15,6 +15,8 @@ const Certifications = dynamic(() => import("@/components/Certifications/Certifi
 const Contact = dynamic(() => import("@/components/Contact/Contact"), { ssr: true });
 
 export default function Home() {
+  const featuredBlogs = getFeaturedBlogSummaries(6);
+  const totalBlogs = getAllBlogSummaries().length;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -94,7 +96,7 @@ export default function Home() {
 
       <Projects projects={portfolioData.projects} />
 
-      <BlogSection posts={blogSummaries} showViewAllCta />
+      <BlogSection posts={featuredBlogs} totalCount={totalBlogs} showViewAllCta />
 
       <Certifications />
 

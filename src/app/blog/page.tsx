@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import PageHero from "@/components/Layout/PageHero";
 import BlogSection from "@/components/Blog/BlogSection";
-import { blogSummaries } from "@/data/blogs";
+import {
+  BLOG_PAGE_SIZE,
+  getBlogCategoryCounts,
+  getBlogPostsPage,
+} from "@/lib/blogs";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Engineering Blog: React, Node & Nginx",
   description:
-    "Engineering articles by Debajyoti Dutta on React, Next.js SEO, Node.js vs Python, Express, Nginx vs Apache & why Rust rivals C/C++ in Linux.",
+    "Engineering articles by Debajyoti Dutta on React, Next.js SEO, Node.js vs Python speed, Express architecture, Nginx reverse proxy & Apache.",
   path: "/blog/",
   keywords: [
     "React blog",
@@ -23,6 +27,10 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function BlogIndexPage() {
+  const pageData = getBlogPostsPage(1, BLOG_PAGE_SIZE);
+  const categories = getBlogCategoryCounts();
+  const latestModified = pageData.items[0]?.updatedAt ?? "2026-12-02";
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -30,22 +38,34 @@ export default function BlogIndexPage() {
         "@type": "Blog",
         "@id": "https://debajyotidutta.com/blog/#blog",
         url: "https://debajyotidutta.com/blog/",
+        mainEntityOfPage: "https://debajyotidutta.com/blog/",
         name: "Debajyoti Dutta Engineering Blog",
         description:
-          "Technical deep dives on React, Next.js, Node.js, Express.js, API latency optimization, and cloud-native full-stack architecture.",
+          "Technical deep dives on React, Next.js, Node.js, Express.js, Nginx, Python, Rust, API latency optimization, and cloud-native full-stack architecture.",
         author: { "@id": "https://debajyotidutta.com/#person" },
+        publisher: { "@id": "https://debajyotidutta.com/#person" },
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         inLanguage: "en-US",
-        blogPost: blogSummaries.map((post) => ({
+        dateModified: latestModified,
+        blogPost: pageData.items.map((post) => ({
           "@type": "TechArticle",
           headline: post.title,
           description: post.seoDescription,
           url: `https://debajyotidutta.com/blog/${post.slug}/`,
+          mainEntityOfPage: `https://debajyotidutta.com/blog/${post.slug}/`,
           datePublished: post.publishedAt,
           dateModified: post.updatedAt,
+          timeRequired: `PT${post.readingTimeMinutes}M`,
           articleSection: post.category,
           keywords: post.keywords.join(", "),
           author: { "@id": "https://debajyotidutta.com/#person" },
+          publisher: { "@id": "https://debajyotidutta.com/#person" },
+          image: {
+            "@type": "ImageObject",
+            url: "https://debajyotidutta.com/images/debajyoti-dutta.webp",
+            width: 960,
+            height: 1050,
+          },
         })),
       },
       {
@@ -64,16 +84,25 @@ export default function BlogIndexPage() {
         kicker="Engineering Writing"
         titleLead="Full Stack"
         titleAccent="Engineering Blog."
-        description="Deep architectural notes from production systems — React rendering optimization, Next.js static SEO, Node.js vs Python performance, Express.js APIs, and Nginx reverse proxy internals."
+        description="Deep architectural notes from production systems — React rendering optimization, Next.js static SEO, Node.js vs Python performance, Express.js APIs, Nginx reverse proxy internals, and Rust."
         currentPage="Blog"
         actions={[
           { label: "View Live Projects", href: "/projects/", variant: "primary" },
           { label: "Enterprise Case Studies", href: "/impact/", variant: "accent" },
-          { label: "All Verified Links", href: "/links/", variant: "ghost" },
+          { label: "RSS Feed (XML)", href: "/feed.xml", external: true, variant: "ghost" },
         ]}
       />
 
-      <BlogSection posts={blogSummaries} showFilters showViewAllCta={false} />
+      <BlogSection
+        posts={pageData.items}
+        categories={categories}
+        totalCount={pageData.totalCount}
+        currentPage={pageData.page}
+        totalPages={pageData.totalPages}
+        pageSize={BLOG_PAGE_SIZE}
+        showFilters
+        showViewAllCta={false}
+      />
 
       <script
         type="application/ld+json"

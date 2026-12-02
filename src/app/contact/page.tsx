@@ -2,13 +2,20 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import PageHero from "@/components/Layout/PageHero";
 import Contact from "@/components/Contact/Contact";
+import RelatedGuides from "@/components/Layout/RelatedGuides";
 import { portfolioData } from "@/data/data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact & Engineering FAQ",
+  title: "Hire & Contact Full Stack Engineer",
   description:
     "Reach Debajyoti Dutta via LinkedIn, GitHub, email or phone in Bangalore. Open to Senior Full Stack, Tech Lead & Cloud/DevOps roles worldwide.",
   path: "/contact/",
+  keywords: [
+    "Hire Senior Full Stack Developer Bangalore",
+    "Contact Debajyoti Dutta",
+    "MERN Stack Tech Lead Bangalore",
+    "Remote Full Stack Engineer India",
+  ],
 });
 
 export default function ContactPage() {
@@ -19,7 +26,12 @@ export default function ContactPage() {
         "@type": "ContactPage",
         "@id": "https://debajyotidutta.com/contact/#webpage",
         url: "https://debajyotidutta.com/contact/",
-        name: "Contact Debajyoti Dutta",
+        mainEntityOfPage: "https://debajyotidutta.com/contact/",
+        name: "Hire & Contact Debajyoti Dutta",
+        description:
+          "Direct email, phone, LinkedIn, GitHub, and FAQ for Senior Full Stack Developer & Cloud Engineer roles.",
+        dateModified: "2026-12-02",
+        inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         mainEntity: { "@id": "https://debajyotidutta.com/#person" },
       },
@@ -89,6 +101,14 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <RelatedGuides
+        heading="Explore Architecture & Technical Writing"
+        slugs={[
+          "express-nodejs-single-process-event-loop-choking",
+          "nodejs-api-latency-caching-event-loop",
+        ]}
+      />
 
       <script
         type="application/ld+json"

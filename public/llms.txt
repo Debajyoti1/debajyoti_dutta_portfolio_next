@@ -8,7 +8,8 @@
 - [Enterprise Impact & Case Studies](https://debajyotidutta.com/impact/): Production results across HRMS, OTT streaming, healthcare order routing, and interactive backend sandbox.
 - [Projects & Live Apps](https://debajyotidutta.com/projects/): Live Dockerized MERN/Python applications, Resume AI microservices, Rust PortScanner, and API benchmarks.
 - [Career Experience & Education](https://debajyotidutta.com/experience/): 5+ years progression across Kibbcom India, DJ Interactive Labs, and Cognizant, plus B.Tech CSE.
-- [Engineering Blog](https://debajyotidutta.com/blog/): Deep-dive articles on React, Next.js, Node.js, and Express.js.
+- [Engineering Blog](https://debajyotidutta.com/blog/): Deep-dive articles on React, Next.js, Node.js, Express, Nginx, Python, and Rust.
+- [Blog RSS Feed](https://debajyotidutta.com/feed.xml): RSS 2.0 XML feed of all engineering articles.
 - [Verified Links & Certifications](https://debajyotidutta.com/links/): Complete directory of live apps, GitHub repositories, coding profiles, and Microsoft credentials.
 - [Contact & FAQ](https://debajyotidutta.com/contact/): Direct email, phone, LinkedIn, message form, and engineering FAQ.
 
@@ -21,6 +22,7 @@
 - [Why Nginx Is Faster Than Apache](https://debajyotidutta.com/blog/why-nginx-is-faster-than-apache/): Event-driven epoll/kqueue concurrency vs process/thread MPM and static sendfile I/O.
 - [Python vs Node.js: Which Is Faster?](https://debajyotidutta.com/blog/python-vs-nodejs-performance-benchmark-comparison/): Practical comparison of V8 JIT + libuv vs CPython GIL, Fastify vs FastAPI, and I/O vs CPU trade-offs.
 - [Why Rust Competes With C/C++ & Entered Linux](https://debajyotidutta.com/blog/why-rust-competes-with-cpp-linux-kernel/): Zero-cost abstractions, compile-time ownership memory safety, and Rust-for-Linux kernel driver architecture.
+- [How a Single Node/Express Process Chokes & How to Fix It](https://debajyotidutta.com/blog/express-nodejs-single-process-event-loop-choking/): Main-thread blocking causes, monitorEventLoopDelay load shedding, cluster mode vs containers, Worker Threads, and background queues.
 
 ## Live Deployed Applications
 - [File Sharing Platform](https://file.debajyotidutta.com/): Full-stack React + Node.js/Express + MongoDB + JWT file sharing app in Docker.

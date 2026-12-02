@@ -4,13 +4,21 @@ import { buildPageMetadata } from "@/lib/seo";
 import PageHero from "@/components/Layout/PageHero";
 import Impact from "@/components/Impact/Impact";
 import ArchitectureSandbox from "@/components/Sandbox/ArchitectureSandbox";
+import RelatedGuides from "@/components/Layout/RelatedGuides";
 import { portfolioData } from "@/data/data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Enterprise Impact & Case Studies",
+  title: "Enterprise Impact & Latency Case Studies",
   description:
     "Production engineering results: ~50% lower API latency, 20K–50K user OTT streaming with MUX & BigQuery, ~5M order routing & 99.9% AWS SES/SNS delivery.",
   path: "/impact/",
+  keywords: [
+    "reduce API latency Node.js",
+    "OTT streaming architecture BigQuery MUX",
+    "enterprise MERN PERN case study",
+    "AWS SES SNS notification reliability",
+    "high concurrency backend scaling",
+  ],
 });
 
 const PLAYBOOKS = [
@@ -44,13 +52,23 @@ export default function ImpactPage() {
         "@type": "CollectionPage",
         "@id": "https://debajyotidutta.com/impact/#webpage",
         url: "https://debajyotidutta.com/impact/",
+        mainEntityOfPage: "https://debajyotidutta.com/impact/",
         name: "Enterprise Impact & Case Studies — Debajyoti Dutta",
+        description:
+          "Production backend optimization case studies achieving ~50% lower API latency, 20K–50K streaming concurrency, and ~5M routed orders.",
+        dateModified: "2026-12-02",
+        inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         about: { "@id": "https://debajyotidutta.com/#person" },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".page-hero-desc"],
+        },
       },
       {
         "@type": "ItemList",
         name: "Production Case Studies",
+        numberOfItems: portfolioData.caseStudies.length,
         itemListElement: portfolioData.caseStudies.map((cs, idx) => ({
           "@type": "ListItem",
           position: idx + 1,
@@ -135,6 +153,15 @@ export default function ImpactPage() {
       </section>
 
       <ArchitectureSandbox />
+
+      <RelatedGuides
+        heading="Deep Dives Behind These Metrics"
+        slugs={[
+          "nodejs-api-latency-caching-event-loop",
+          "express-nodejs-single-process-event-loop-choking",
+          "nginx-reverse-proxy-production-setup",
+        ]}
+      />
 
       <script
         type="application/ld+json"

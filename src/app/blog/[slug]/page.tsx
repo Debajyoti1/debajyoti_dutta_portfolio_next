@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buildPageMetadata } from "@/lib/seo";
-import { blogPosts } from "@/data/blogs";
+import {
+  getAdjacentBlogSummaries,
+  getBlogPostBySlug,
+  getBlogSlugs,
+  getRelatedBlogSummaries,
+} from "@/lib/blogs";
+import type { BlogPost } from "@/types/blog";
 import styles from "@/components/Blog/BlogSection.module.css";
 
 interface BlogPostPageProps {
@@ -10,12 +16,12 @@ interface BlogPostPageProps {
 }
 
 export function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }));
+  return getBlogSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = getBlogPostBySlug(slug);
   if (!post) {
     return buildPageMetadata({
       title: "Article Not Found",
@@ -45,23 +51,25 @@ function formatDate(iso: string) {
   });
 }
 
-function countWords(sections: (typeof blogPosts)[number]["sections"], excerpt: string) {
+function countWords(post: BlogPost) {
   const raw = [
-    excerpt,
-    ...sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]),
+    post.title,
+    post.excerpt,
+    ...post.takeaways,
+    ...post.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.bullets ?? [])]),
+    ...post.faqs.flatMap((f) => [f.question, f.answer]),
   ].join(" ");
   return raw.trim().split(/\s+/).length;
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const idx = blogPosts.findIndex((p) => p.slug === slug);
-  if (idx === -1) notFound();
+  const post = getBlogPostBySlug(slug);
+  if (!post) notFound();
 
-  const post = blogPosts[idx];
-  const prevPost = idx > 0 ? blogPosts[idx - 1] : null;
-  const nextPost = idx < blogPosts.length - 1 ? blogPosts[idx + 1] : null;
-  const wordCount = countWords(post.sections, post.excerpt);
+  const { prev: prevPost, next: nextPost } = getAdjacentBlogSummaries(slug);
+  const relatedPosts = getRelatedBlogSummaries(post, 2);
+  const wordCount = countWords(post);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -72,12 +80,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         headline: post.title,
         alternativeHeadline: post.seoTitle,
         description: post.seoDescription,
+        proficiencyLevel: "Intermediate to Advanced",
         datePublished: post.publishedAt,
         dateModified: post.updatedAt,
         wordCount,
         timeRequired: `PT${post.readingTimeMinutes}M`,
         articleSection: post.category,
         keywords: post.keywords.join(", "),
+        about: post.keywords.map((kw) => ({ "@type": "Thing", name: kw })),
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".takeaways-speakable"],
+        },
         inLanguage: "en-US",
         mainEntityOfPage: {
           "@type": "WebPage",
@@ -86,6 +100,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         author: { "@id": "https://debajyotidutta.com/#person" },
         publisher: { "@id": "https://debajyotidutta.com/#person" },
+        copyrightHolder: { "@id": "https://debajyotidutta.com/#person" },
         image: {
           "@type": "ImageObject",
           url: "https://debajyotidutta.com/images/debajyoti-dutta.webp",
@@ -112,7 +127,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {
             "@type": "ListItem",
             position: 3,
-            name: post.category,
+            name: post.seoTitle,
             item: `https://debajyotidutta.com/blog/${post.slug}/`,
           },
         ],
@@ -138,7 +153,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <li aria-hidden="true">/</li>
                 <li>
                   <span className="breadcrumb-current" aria-current="page">
-                    {post.category}
+                    {post.seoTitle}
                   </span>
                 </li>
               </ol>
@@ -154,6 +169,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <span className={styles.readMeta}>
                 <span>
                   Published <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  Updated <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>{post.readingTimeMinutes} min read</span>
@@ -173,7 +192,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <article className="section-dark" style={{ paddingTop: "2.5rem" }}>
         <div className="site-container">
           <div className={styles.articleShell}>
-            <div className={styles.articleHeaderCard}>
+            <div className={`${styles.articleHeaderCard} takeaways-speakable`}>
               <h2 className={styles.takeawaysHeading}>Key Engineering Takeaways</h2>
               <ul className={styles.takeawaysList}>
                 {post.takeaways.map((point) => (
@@ -251,11 +270,27 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </section>
 
             <aside className={styles.authorBox} aria-label="About the author">
-              <div>
-                <p className={styles.authorName}>Written by Debajyoti Dutta</p>
-                <p className={styles.authorBio}>
-                  Senior Full Stack Developer &amp; Cloud Engineer (5+ years · MERN/PERN · React Native · AWS/GCP/Azure AZ-400).
-                </p>
+              <div className={styles.authorIdentity}>
+                <img
+                  src="/images/debajyoti-dutta-560.webp"
+                  alt="Debajyoti Dutta — Senior Full Stack Developer and Cloud Engineer"
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  decoding="async"
+                  className={styles.authorAvatar}
+                />
+                <div>
+                  <p className={styles.authorName}>
+                    Written by{" "}
+                    <Link href="/about/" rel="author">
+                      Debajyoti Dutta
+                    </Link>
+                  </p>
+                  <p className={styles.authorBio}>
+                    Senior Full Stack Developer &amp; Cloud Engineer (5+ years · MERN/PERN · React Native · AWS/GCP/Azure AZ-400).
+                  </p>
+                </div>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem", flexShrink: 0 }}>
                 <Link href={post.relatedPage.href} className="btn-pill-accent">
@@ -266,6 +301,22 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </Link>
               </div>
             </aside>
+
+            <section className={styles.relatedSection} aria-labelledby="related-articles-heading">
+              <h2 id="related-articles-heading" className={styles.tocTitle}>
+                Related Engineering Deep Dives
+              </h2>
+              <div className={styles.relatedGrid}>
+                {relatedPosts.map((rel) => (
+                  <Link key={rel.slug} href={`/blog/${rel.slug}/`} className={styles.pagerCard}>
+                    <span className={styles.pagerDir}>
+                      {rel.category} · {rel.readingTimeMinutes} min read
+                    </span>
+                    <p className={styles.pagerTitle}>{rel.title}</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
 
             <nav className={styles.pagerGrid} aria-label="Article navigation">
               {prevPost ? (

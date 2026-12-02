@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { FaCode, FaFacebookF, FaFilePdf, FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { FiCheckCircle, FiMail } from "react-icons/fi";
+import { FiMail } from "react-icons/fi";
 import styles from "@/components/Contact/Contact.module.css";
 
 interface SiteFooterProps {
@@ -30,7 +30,7 @@ const SiteFooter: React.FC<SiteFooterProps> = ({
   return (
     <>
       {showCtaBanner && (
-        <section className={styles.ctaBanner}>
+        <section className={`${styles.ctaBanner} below-fold-section`}>
           <div className={styles.ctaGlowLeft} aria-hidden="true" />
           <div className={styles.ctaGlowRight} aria-hidden="true" />
           <div className="site-container">
@@ -70,7 +70,7 @@ const SiteFooter: React.FC<SiteFooterProps> = ({
         </section>
       )}
 
-      <footer className={styles.footer}>
+      <footer className={`${styles.footer} below-fold-section`}>
         <div className="site-container">
           <div className={styles.footerGrid}>
             <div>
@@ -85,15 +85,21 @@ const SiteFooter: React.FC<SiteFooterProps> = ({
               </p>
               <div className={styles.footerBadges}>
                 <span className="pill-tag">
-                  <FiCheckCircle size={12} style={{ color: "var(--accent)" }} aria-hidden="true" />
+                  <svg width={12} height={12} style={{ color: "var(--accent)" }} aria-hidden="true">
+                    <use href="#ic-check-circle" />
+                  </svg>
                   AZ-400 Expert
                 </span>
                 <span className="pill-tag">
-                  <FiCheckCircle size={12} style={{ color: "var(--accent)" }} aria-hidden="true" />
+                  <svg width={12} height={12} style={{ color: "var(--accent)" }} aria-hidden="true">
+                    <use href="#ic-check-circle" />
+                  </svg>
                   MERN / PERN
                 </span>
                 <span className="pill-tag">
-                  <FiCheckCircle size={12} style={{ color: "var(--accent)" }} aria-hidden="true" />
+                  <svg width={12} height={12} style={{ color: "var(--accent)" }} aria-hidden="true">
+                    <use href="#ic-check-circle" />
+                  </svg>
                   500+ DSA
                 </span>
               </div>

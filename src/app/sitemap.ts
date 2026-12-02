@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
-import { blogSummaries } from "@/data/blogs";
+import { BLOG_PAGE_SIZE, getAllBlogSummaries } from "@/lib/blogs";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://debajyotidutta.com";
-  const lastModified = new Date("2026-12-01");
+  const lastModified = new Date("2026-12-02");
+  const allBlogs = getAllBlogSummaries();
+  const totalPages = Math.max(1, Math.ceil(allBlogs.length / BLOG_PAGE_SIZE));
 
   return [
     {
@@ -50,7 +52,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...blogSummaries.map((post) => ({
+    ...Array.from({ length: Math.max(0, totalPages - 1) }, (_, idx) => ({
+      url: `${baseUrl}/blog/page/${idx + 2}/`,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.75,
+    })),
+    ...allBlogs.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}/`,
       lastModified: new Date(post.updatedAt),
       changeFrequency: "monthly" as const,

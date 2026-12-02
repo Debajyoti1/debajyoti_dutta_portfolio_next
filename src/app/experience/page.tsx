@@ -4,14 +4,22 @@ import { buildPageMetadata } from "@/lib/seo";
 import PageHero from "@/components/Layout/PageHero";
 import Experience from "@/components/Experience/Experience";
 import Education from "@/components/Education/Education";
+import RelatedGuides from "@/components/Layout/RelatedGuides";
 import { portfolioData } from "@/data/data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Career Experience & Education",
+  title: "5+ Years Experience & B.Tech Education",
   description:
     "5+ years software engineering timeline across Kibbcom India (Bangalore), DJ Interactive Labs (Pune) & Cognizant (Kolkata), plus B.Tech CSE.",
   path: "/experience/",
   type: "profile",
+  keywords: [
+    "Debajyoti Dutta experience",
+    "Senior Full Stack Developer Kibbcom",
+    "DJ Interactive Labs software engineer",
+    "Cognizant programmer analyst trainee",
+    "B.Tech CSE engineering resume",
+  ],
 });
 
 const LEADERSHIP_MILESTONES = [
@@ -29,13 +37,19 @@ export default function ExperiencePage() {
         "@type": "ProfilePage",
         "@id": "https://debajyotidutta.com/experience/#webpage",
         url: "https://debajyotidutta.com/experience/",
-        name: "Experience & Education — Debajyoti Dutta",
+        mainEntityOfPage: "https://debajyotidutta.com/experience/",
+        name: "5+ Years Experience & B.Tech Education — Debajyoti Dutta",
+        description:
+          "Career timeline across Kibbcom India Pvt. Ltd., DJ Interactive Labs, and Cognizant plus B.Tech Computer Science & Engineering.",
+        dateModified: "2026-12-02",
+        inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         mainEntity: { "@id": "https://debajyotidutta.com/#person" },
       },
       {
         "@type": "ItemList",
         name: "Career Roles",
+        numberOfItems: portfolioData.experience.length,
         itemListElement: portfolioData.experience.map((exp, idx) => ({
           "@type": "ListItem",
           position: idx + 1,
@@ -111,6 +125,15 @@ export default function ExperiencePage() {
       <Experience experience={portfolioData.experience} />
 
       <Education education={portfolioData.education} />
+
+      <RelatedGuides
+        heading="Backend Lessons From Experience"
+        slugs={[
+          "express-production-architecture-rbac-security",
+          "express-nodejs-single-process-event-loop-choking",
+          "nodejs-api-latency-caching-event-loop",
+        ]}
+      />
 
       <section className="section-dark" style={{ paddingTop: "1rem", paddingBottom: "4rem" }}>
         <div className="site-container" style={{ textAlign: "center" }}>

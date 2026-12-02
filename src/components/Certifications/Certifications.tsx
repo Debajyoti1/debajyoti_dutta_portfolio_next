@@ -8,6 +8,7 @@ import styles from "./Certifications.module.css";
 interface CertificationsProps {
   certifications?: CertificationItem[];
   allLinks?: LinkItem[];
+  showLinksDirectory?: boolean;
 }
 
 const CATEGORIES: { id: "all" | LinkItem["category"]; label: string }[] = [
@@ -44,6 +45,7 @@ const CATEGORY_ICON_ID: Record<LinkItem["category"], string> = {
 const Certifications: React.FC<CertificationsProps> = ({
   certifications = portfolioData.certifications,
   allLinks = portfolioData.allLinks,
+  showLinksDirectory = true,
 }) => {
   const [filter, setFilter] = useState<"all" | LinkItem["category"]>("all");
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
@@ -116,6 +118,7 @@ const Certifications: React.FC<CertificationsProps> = ({
         </div>
 
         {/* Complete Links Hub */}
+        {showLinksDirectory ? (
         <div id="links" className={`${styles.linksHubWrap} fade-up`}>
           <div className="section-header-center" style={{ marginBottom: "2rem" }}>
             <span className="section-kicker">Complete Directory</span>
@@ -210,7 +213,7 @@ const Certifications: React.FC<CertificationsProps> = ({
                         style={copiedUrl === item.url ? { color: "var(--accent)" } : undefined}
                       />
                     </button>
-                    {item.category === "page" ? (
+                    {item.category === "page" && !item.external ? (
                       <Link href={item.url} className={styles.copyBtn} aria-label={`Go to ${item.label}`}>
                         <IconUse id="ic-ext" size={11} />
                       </Link>
@@ -231,6 +234,13 @@ const Certifications: React.FC<CertificationsProps> = ({
             })}
           </div>
         </div>
+        ) : (
+          <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
+            <Link href="/links/" className="btn-pill-ghost">
+              Explore All {allLinks.length}+ Verified Links &amp; Profiles →
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

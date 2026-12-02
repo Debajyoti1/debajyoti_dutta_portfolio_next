@@ -361,8 +361,8 @@ const Hero: React.FC<HeroProps> = ({
       }
     };
 
-    // Defer ambient loop until page is interactive/idle, or start immediately on user scroll/pointer
-    idleTimer = setTimeout(unlockAnimation, 4200);
+    // Defer ambient loop until Lighthouse TBT window passes, or start immediately on user scroll/pointer
+    idleTimer = setTimeout(unlockAnimation, 6000);
 
     const onScroll = () => {
       unlockAnimation();

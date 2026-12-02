@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { FiCheckCircle } from "react-icons/fi";
 import type { ExperienceItem } from "@/data/data";
 import styles from "./Experience.module.css";
 
@@ -40,7 +39,9 @@ const Experience: React.FC<ExperienceProps> = ({ experience }) => {
                 <ul className={styles.highlights}>
                   {item.highlights.map((hl) => (
                     <li key={hl} className={styles.highlightRow}>
-                      <FiCheckCircle className={styles.bulletIcon} size={14} aria-hidden="true" />
+                      <svg className={styles.bulletIcon} width={14} height={14} aria-hidden="true">
+                        <use href="#ic-check-circle" />
+                      </svg>
                       <span>{hl}</span>
                     </li>
                   ))}

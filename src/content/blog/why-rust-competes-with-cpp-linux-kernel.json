@@ -1,0 +1,94 @@
+{
+  "slug": "why-rust-competes-with-cpp-linux-kernel",
+  "category": "Rust",
+  "accentColor": "#FB5607",
+  "title": "Why Rust Competes With C/C++ and Entered the Linux Kernel",
+  "seoTitle": "Rust vs C++ & Why Linux Adopted Rust",
+  "excerpt": "How compile-time ownership, zero-cost abstractions, and fearless concurrency let Rust match C/C++ bare-metal speed — and why the Linux kernel adopted it.",
+  "seoDescription": "Discover why Rust rivals C and C++ without a garbage collector, eliminates ~70% of memory-safety bugs at compile time, and entered the Linux kernel.",
+  "publishedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "readingTimeMinutes": 10,
+  "keywords": [
+    "why Rust competes with C++",
+    "Rust in the Linux kernel",
+    "Rust ownership memory safety",
+    "Rust zero-cost abstractions",
+    "systems programming Rust vs C++"
+  ],
+  "takeaways": [
+    "Rust matches C and C++ bare-metal latency with zero garbage collector pauses by tracking deallocation statically via ownership and RAII lifetimes.",
+    "Borrow checking and Send/Sync traits eliminate use-after-free, buffer overflows, double-frees, and thread data races before binaries compile.",
+    "The Linux kernel merged official Rust support (6.1+) so new drivers, filesystems, and network interfaces inherit strict compile-time lock/lifetime guarantees.",
+    "Explicit unsafe boundaries let kernel and systems reviewers audit tiny low-level wrappers once instead of hunting memory corruption across millions of lines."
+  ],
+  "sections": [
+    {
+      "id": "zero-cost-bare-metal-speed",
+      "heading": "1. Bare-Metal C/C++ Speed Without Garbage Collection",
+      "paragraphs": [
+        "For nearly four decades, systems engineering lived inside a harsh binary trade-off: accept memory-safe runtimes backed by a tracing garbage collector (Go, Java, Node.js) along with extra memory overhead and tail-latency GC pauses, or write C and C++ for bare-metal throughput, inline hardware registers, and deterministic microseconds while assuming 100% manual responsibility for pointer safety.",
+        "Rust broke that deadlock with true zero-cost abstractions. Rather than shifting safety checks into a runtime VM, Rust encodes resource lifetimes directly into its static type system. When a variable goes out of scope, LLVM emits the exact deterministic Drop cleanup code a seasoned C++ engineer would write by hand — zero runtime garbage collector, zero hidden heap tracking, and assembly throughput that routinely rivals C and modern C++ across web frameworks (Actix Web), network scanners, databases, and embedded firmware.",
+        "Even better, Rust's strict mutability and no-alias rules (&mut T) give LLVM optimizer passes stronger aliasing guarantees than C pointers (which often require manual restrict keywords), frequently enabling better auto-vectorization and register reuse inside hot loops."
+      ],
+      "code": {
+        "language": "rust",
+        "caption": "Compile-time ownership prevents use-after-free & isolates unsafe FFI cleanly",
+        "snippet": "// 1. Ownership eliminates dangling pointers & double-frees statically\nfn process_packet(buf: Vec<u8>) -> usize {\n    buf.len() // Deterministic Drop frees heap allocation at scope exit — zero GC\n}\n\n// 2. Hardware / kernel C FFI pointers stay quarantined behind narrow unsafe contracts\npub fn wrap_c_buffer<'a>(ptr: *const u8, len: usize) -> Option<&'a [u8]> {\n    if ptr.is_null() {\n        return None;\n    }\n    // SAFETY: Caller guarantees non-null valid buffer for lifetime 'a of length len\n    Some(unsafe { core::slice::from_raw_parts(ptr, len) })\n}"
+      }
+    },
+    {
+      "id": "eliminating-memory-and-concurrency-cves",
+      "heading": "2. Preventing ~70% of Systems Vulnerabilities at Compile Time",
+      "paragraphs": [
+        "Longitudinal vulnerability post-mortems published independently by Microsoft (MSRC), Google Chromium/Android, and Mozilla reached a striking consensus: roughly 70% of high-severity security vulnerabilities in huge C and C++ codebases stem from memory safety bugs — use-after-free, heap buffer overflows, uninitialized reads, double frees, and concurrent race corruption.",
+        "Code reviews and static sanitizers (ASan/TSan) help catch bugs during testing, yet subtle lifetime edge cases across error paths still slip into production under concurrency. Rust stops this entire vulnerability class at compile time via two core pillars: the Borrow Checker (enforcing either one mutable alias OR many immutable readers at any instant) and Send/Sync concurrency marker traits, which refuse to compile data races across OS threads."
+      ],
+      "bullets": [
+        "No null-pointer dereferences in safe Rust: Option<T> forces explicit matching or propagation whenever absence is possible.",
+        "Errors cannot be silently ignored: Result<T, E> guarantees kernel/driver failure paths clean up partial allocations safely.",
+        "Cargo unifies dependency pinning, cross-compilation, formatting (rustfmt), linting (clippy), and criterion microbenchmarks."
+      ]
+    },
+    {
+      "id": "why-linux-kernel-accepted-rust",
+      "heading": "3. Why the Linux Kernel Merged First-Class Rust Support",
+      "paragraphs": [
+        "Accepting a second systems language into the Linux kernel tree (officially merged starting in Linux 6.1 and expanded across subsystems like Android Binder, NVMe/PHY network drivers, and GPU drivers) marked a historic shift — driven purely by hard engineering maintenance realities rather than hype.",
+        "Over 70% of Linux kernel lines sit inside device drivers, filesystems, and peripheral interfaces rather than the core scheduler. Those subsystems interact constantly with async hardware interrupts, reference-counted DMA buffers, and tricky mutex lock hierarchies where one forgotten goto cleanup branch introduces a privilege-escalation CVE or kernel panic.",
+        "Rust-for-Linux does not attempt an impossible rewrite of tens of millions of lines of stable C code. Instead, kernel maintainers wrap existing C locking primitives, spinlocks, and allocations inside safe Rust wrapper abstractions. Once that small unsafe FFI boundary is audited cleanly, every driver written on top leverages compiler-enforced invariants: you cannot access mutex-protected device state without holding the guard, nor dangle pointers after unload."
+      ],
+      "code": {
+        "language": "rust",
+        "caption": "Encoding lock invariants directly in Rust's type system prevents race bugs",
+        "snippet": "// Type-level lock guards ensure shared kernel/driver state can NEVER be mutated unlocked:\n// Dropping 'guard' automatically releases the mutex, even across early '?' returns!\nfn update_device_counter(state: &Mutex<DriverStats>) -> Result<(), KernelError> {\n    let mut guard = state.lock();\n    guard.packets_rx = guard.packets_rx.checked_add(1).ok_or(KernelError::Overflow)?;\n    Ok(()) // Mutex unlocks deterministically right here on exit\n}"
+      }
+    },
+    {
+      "id": "cloud-cli-and-modern-adoption",
+      "heading": "4. Beyond the Kernel: Why Cloud & Full-Stack Teams Adopt Rust",
+      "paragraphs": [
+        "The exact properties that won over Linux maintainers explain Rust's rapid adoption across cloud infrastructure (Firecracker microVMs, Cloudflare Pingora proxy, AWS Lambda internals), WebAssembly edge workers, developer build tooling (Turbopack, SWC, Biome), and ultra-high-RPS microservices.",
+        "Most product teams still move fastest shipping SaaS interfaces in TypeScript, React, Next.js, and Node.js — yet knowing when to reach for Rust for compute-heavy CLI utilities (like multi-threaded port scanners), packet processors, or tight backend bottlenecks gives full-stack engineers C-class performance with modern confidence."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is Rust actually as fast as C and C++?",
+      "answer": "Yes — for idiomatic systems workloads, Rust compiles directly to native machine code via LLVM with no garbage collector or runtime VM, consistently matching or slightly outperforming C/C++ thanks to strict aliasing guarantees."
+    },
+    {
+      "question": "Why did the Linux kernel adopt Rust instead of Go or modern C++?",
+      "answer": "OS kernels run bare-metal without garbage collection runtimes (disqualifying Go) and require predictable C ABI compatibility plus strict compile-time memory/concurrency proofs rather than C++'s opt-in runtime discipline."
+    },
+    {
+      "question": "Does Rust completely eliminate every kind of bug?",
+      "answer": "No — logic bugs, integer logic errors, deadlocks, and bugs inside audited unsafe {} FFI blocks remain possible. What Rust eliminates statically across safe code are memory corruption (use-after-free, out-of-bounds) and unsynchronized data races."
+    }
+  ],
+  "relatedPage": {
+    "label": "Inspect Rust Projects on Portfolio",
+    "href": "/projects/"
+  }
+}

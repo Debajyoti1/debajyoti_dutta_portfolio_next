@@ -3,13 +3,21 @@ import { buildPageMetadata } from "@/lib/seo";
 import PageHero from "@/components/Layout/PageHero";
 import Projects from "@/components/Projects/Projects";
 import Certifications from "@/components/Certifications/Certifications";
+import RelatedGuides from "@/components/Layout/RelatedGuides";
 import { portfolioData } from "@/data/data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Projects, Live Apps & GitHub",
+  title: "Full Stack Projects, Live Apps & GitHub",
   description:
     "Live Dockerized MERN & Python web apps, Resume AI microservices, Rust PortScanner, and multi-runtime API benchmarks built by Debajyoti Dutta.",
   path: "/projects/",
+  keywords: [
+    "Debajyoti Dutta projects",
+    "Docker MERN projects",
+    "Rust PortScanner GitHub",
+    "Fastify vs FastAPI Actix benchmark",
+    "Resume AI microservices",
+  ],
 });
 
 export default function ProjectsPage() {
@@ -20,13 +28,19 @@ export default function ProjectsPage() {
         "@type": "CollectionPage",
         "@id": "https://debajyotidutta.com/projects/#webpage",
         url: "https://debajyotidutta.com/projects/",
-        name: "Projects & Live Apps — Debajyoti Dutta",
+        mainEntityOfPage: "https://debajyotidutta.com/projects/",
+        name: "Full Stack Projects & Live Apps — Debajyoti Dutta",
+        description:
+          "Dockerized production web apps, Resume AI microservices, Rust CLI utilities, and Fastify/FastAPI/Actix benchmarks by Debajyoti Dutta.",
+        dateModified: "2026-12-02",
+        inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         author: { "@id": "https://debajyotidutta.com/#person" },
       },
       {
         "@type": "ItemList",
         name: "Software Projects & Live Applications",
+        numberOfItems: portfolioData.projects.length,
         itemListElement: portfolioData.projects.map((p, idx) => ({
           "@type": "ListItem",
           position: idx + 1,
@@ -35,6 +49,7 @@ export default function ProjectsPage() {
             name: p.title,
             description: p.description,
             keywords: p.tags.join(", "),
+            runtimePlatform: p.category,
             codeRepository: p.links.find((l) => l.kind === "github")?.url ?? p.links[0]?.url,
             url: p.links.find((l) => l.kind === "live")?.url ?? p.links[0]?.url,
             author: { "@id": "https://debajyotidutta.com/#person" },
@@ -68,7 +83,16 @@ export default function ProjectsPage() {
 
       <Projects projects={portfolioData.projects} />
 
-      <Certifications />
+      <Certifications showLinksDirectory={false} />
+
+      <RelatedGuides
+        heading="Guides Behind These Builds"
+        slugs={[
+          "python-vs-nodejs-performance-benchmark-comparison",
+          "why-rust-competes-with-cpp-linux-kernel",
+          "nginx-reverse-proxy-production-setup",
+        ]}
+      />
 
       <script
         type="application/ld+json"

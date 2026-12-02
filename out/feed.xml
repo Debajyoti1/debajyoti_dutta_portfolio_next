@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Debajyoti Dutta — Full Stack &amp; Systems Engineering Blog</title>
+    <link>https://debajyotidutta.com/blog/</link>
+    <description>Production engineering guides on React, Next.js, Node.js, Express, Nginx, Python, Rust, API latency, and cloud architecture.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://debajyotidutta.com/feed.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://debajyotidutta.com/images/debajyoti-dutta.webp</url>
+      <title>Debajyoti Dutta — Engineering Blog</title>
+      <link>https://debajyotidutta.com/blog/</link>
+    </image>
+    <item>
+      <title>How a Single Node/Express Process Chokes Under Load — And How to Fix It</title>
+      <link>https://debajyotidutta.com/blog/express-nodejs-single-process-event-loop-choking/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/express-nodejs-single-process-event-loop-choking/</guid>
+      <description>Understand how synchronous CPU work, ReDoS, sync crypto, and large JSON stall a single unclustered Express/Node.js process — and how to scale cleanly.</description>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <category>Express</category>
+      <category>Node.js single thread blocking</category>
+      <category>Express event loop blocked</category>
+      <category>Node.js cluster mode vs single process</category>
+      <category>monitorEventLoopDelay Express</category>
+      <category>Node.js Worker Threads scaling</category>
+    </item>
+    <item>
+      <title>Nginx as a Reverse Proxy: Production Architecture for Node &amp; Docker</title>
+      <link>https://debajyotidutta.com/blog/nginx-reverse-proxy-production-setup/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/nginx-reverse-proxy-production-setup/</guid>
+      <description>Configure Nginx as a production reverse proxy: upstream keepalive pools, SSL/TLS termination, WebSockets, X-Forwarded-For headers, and caching.</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <category>Nginx</category>
+      <category>Nginx reverse proxy</category>
+      <category>Nginx Node.js production config</category>
+      <category>Nginx upstream keepalive</category>
+      <category>Nginx WebSocket proxy</category>
+      <category>Nginx Docker SSL termination</category>
+    </item>
+    <item>
+      <title>Python vs Node.js: Which One Is Faster for Real Backend Workloads?</title>
+      <link>https://debajyotidutta.com/blog/python-vs-nodejs-performance-benchmark-comparison/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/python-vs-nodejs-performance-benchmark-comparison/</guid>
+      <description>Compare Python vs Node.js speed honestly: V8 JIT vs CPython GIL, Fastify vs FastAPI/Flask concurrency, JSON serialization throughput, and when to pick each.</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <category>Node.js</category>
+      <category>Python vs Node.js performance</category>
+      <category>which is faster Python or Node.js</category>
+      <category>Fastify vs FastAPI benchmark</category>
+      <category>Node.js V8 vs Python GIL</category>
+      <category>backend runtime comparison</category>
+    </item>
+    <item>
+      <title>Why Nginx Is Faster Than Apache: Event-Driven vs Process Architecture</title>
+      <link>https://debajyotidutta.com/blog/why-nginx-is-faster-than-apache/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/why-nginx-is-faster-than-apache/</guid>
+      <description>Why Nginx beats Apache under high concurrency: non-blocking epoll event loops vs process/thread MPM, memory efficiency, and sendfile static I/O.</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <category>Nginx</category>
+      <category>why Nginx is faster than Apache</category>
+      <category>Nginx vs Apache architecture</category>
+      <category>Nginx epoll C10K problem</category>
+      <category>Apache prefork vs Nginx</category>
+      <category>high concurrency web server</category>
+    </item>
+    <item>
+      <title>Why Rust Competes With C/C++ and Entered the Linux Kernel</title>
+      <link>https://debajyotidutta.com/blog/why-rust-competes-with-cpp-linux-kernel/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/why-rust-competes-with-cpp-linux-kernel/</guid>
+      <description>Discover why Rust rivals C and C++ without a garbage collector, eliminates ~70% of memory-safety bugs at compile time, and entered the Linux kernel.</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <category>Rust</category>
+      <category>why Rust competes with C++</category>
+      <category>Rust in the Linux kernel</category>
+      <category>Rust ownership memory safety</category>
+      <category>Rust zero-cost abstractions</category>
+      <category>systems programming Rust vs C++</category>
+    </item>
+    <item>
+      <title>Production Express.js Architecture: RBAC, Validation &amp; Zero-Downtime</title>
+      <link>https://debajyotidutta.com/blog/express-production-architecture-rbac-security/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/express-production-architecture-rbac-security/</guid>
+      <description>Build production-ready Express.js REST APIs with modular layering, Zod schema validation, JWT RBAC middleware, rate limiting, and graceful SIGTERM handling.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <category>Express</category>
+      <category>Express.js architecture</category>
+      <category>Express RBAC middleware</category>
+      <category>Express TypeScript REST API</category>
+      <category>Express error handling</category>
+      <category>Express Docker graceful shutdown</category>
+    </item>
+    <item>
+      <title>Cutting Node.js API Latency by ~50%: Event Loop, Caching &amp; Queries</title>
+      <link>https://debajyotidutta.com/blog/nodejs-api-latency-caching-event-loop/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/nodejs-api-latency-caching-event-loop/</guid>
+      <description>Cut Node.js API p95 latency by ~50%: event loop safety, DB indexing and lean projections, cache-aside patterns, and resilient async retry queues.</description>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <category>Node.js</category>
+      <category>Node.js API latency</category>
+      <category>Node.js performance tuning</category>
+      <category>Node.js caching strategies</category>
+      <category>Node.js event loop blocking</category>
+      <category>MongoDB PostgreSQL indexing</category>
+    </item>
+    <item>
+      <title>Next.js App Router SEO &amp; Static Export for Sub-Second PageSpeed</title>
+      <link>https://debajyotidutta.com/blog/nextjs-app-router-seo-static-export-architecture/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/nextjs-app-router-seo-static-export-architecture/</guid>
+      <description>Master Next.js App Router SEO and static export: canonical links, JSON-LD @graph, inlineCss, Server Component splits, sitemap.ts, and Core Web Vitals.</description>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <category>Next.js</category>
+      <category>Next.js App Router SEO</category>
+      <category>Next.js static export</category>
+      <category>Next.js Core Web Vitals</category>
+      <category>Next.js JSON-LD schema</category>
+      <category>Next.js inlineCss performance</category>
+    </item>
+    <item>
+      <title>React Rendering Optimization: Eliminating Wasted Re-Renders at Scale</title>
+      <link>https://debajyotidutta.com/blog/react-performance-rendering-optimization/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/react-performance-rendering-optimization/</guid>
+      <description>Learn practical React performance optimization: state colocation, Context splitting, transitions, memoization discipline, and reducing INP in production apps.</description>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <category>React</category>
+      <category>React performance optimization</category>
+      <category>React rendering patterns</category>
+      <category>React state colocation</category>
+      <category>React Context performance</category>
+      <category>React INP optimization</category>
+    </item>
+  </channel>
+</rss>
