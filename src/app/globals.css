@@ -417,13 +417,23 @@ section[id] {
 @media (prefers-reduced-motion: no-preference) {
   .fade-up {
     opacity: 0;
-    transform: perspective(1200px) translateY(32px) rotateX(8deg);
+    transform: perspective(1200px) translateY(24px) rotateX(5deg);
     transform-origin: 50% 100%;
-    transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .fade-up.visible {
     opacity: 1;
     transform: perspective(1200px) translateY(0) rotateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  .fade-up {
+    transform: translateY(16px);
+    transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .fade-up.visible {
+    transform: translateY(0);
   }
 }
 

@@ -55,19 +55,49 @@ const SpotlightAndScroll: React.FC = () => {
 
     const fadeEls = Array.from(document.querySelectorAll<HTMLElement>(".fade-up"));
     let observer: IntersectionObserver | null = null;
+    let scrollSweep: (() => void) | null = null;
+
     if ("IntersectionObserver" in window && !reduceMotion) {
+      const pending = new Set<HTMLElement>(fadeEls);
+
+      const reveal = (el: HTMLElement) => {
+        if (!pending.has(el)) return;
+        el.classList.add("visible");
+        pending.delete(el);
+        observer?.unobserve(el);
+        if (pending.size === 0 && scrollSweep) {
+          window.removeEventListener("scroll", scrollSweep);
+          scrollSweep = null;
+        }
+      };
+
       observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer?.unobserve(entry.target);
+              reveal(entry.target as HTMLElement);
             }
           });
         },
-        { threshold: 0.06 }
+        { threshold: 0, rootMargin: "40px 0px 60px 0px" }
       );
+
+      // Immediately reveal elements already near/above viewport and guard against fast mobile flicks
+      const checkVisible = () => {
+        const triggerY = window.innerHeight + 60;
+        pending.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= triggerY && rect.bottom >= -40) {
+            reveal(el);
+          }
+        });
+      };
+
       fadeEls.forEach((el) => observer?.observe(el));
+      requestAnimationFrame(checkVisible);
+
+      scrollSweep = checkVisible;
+      window.addEventListener("scroll", scrollSweep, { passive: true });
     } else {
       fadeEls.forEach((el) => el.classList.add("visible"));
     }
@@ -113,6 +143,7 @@ const SpotlightAndScroll: React.FC = () => {
 
     return () => {
       if (tiltTimer) clearTimeout(tiltTimer);
+      if (scrollSweep) window.removeEventListener("scroll", scrollSweep);
       observer?.disconnect();
       cleanups.forEach((fn) => fn());
     };
