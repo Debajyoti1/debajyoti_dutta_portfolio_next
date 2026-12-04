@@ -126,12 +126,64 @@ export default function ExperiencePage() {
 
       <Education education={portfolioData.education} />
 
+      <section className="section-dark below-fold-section" aria-labelledby="leadership-heading">
+        <div className="site-container">
+          <div className="section-header-center">
+            <span className="section-kicker">Team Impact</span>
+            <h2 id="leadership-heading" className="section-title">
+              Engineering Leadership &amp; <span className="gradient-text">Delivery Culture</span>
+            </h2>
+            <p className="section-subtitle">
+              How architectural rigor, mentoring, and structured reviews raise quality across distributed teams.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gap: "1.25rem",
+            }}
+          >
+            <article className="ref-card">
+              <div className="ref-card-accent-bar" aria-hidden="true" />
+              <h3 style={{ fontFamily: "var(--font-heading)", color: "#fff", fontSize: "1.12rem", marginBottom: "0.55rem" }}>
+                Mentorship &amp; Sprint Predictability (+25%)
+              </h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.65 }}>
+                Supervised a 3-developer squad through weekly architecture breakdowns, unambiguous API contracts, and task decomposition — lifting sprint throughput by 25% while keeping onboarding smooth for junior engineers.
+              </p>
+            </article>
+
+            <article className="ref-card">
+              <div className="ref-card-accent-bar" aria-hidden="true" />
+              <h3 style={{ fontFamily: "var(--font-heading)", color: "#fff", fontSize: "1.12rem", marginBottom: "0.55rem" }}>
+                Code Review Rigor (-20% Production Defects)
+              </h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.65 }}>
+                Conducted 50+ structured peer code reviews focused on database index usage, async error boundaries, RBAC authorization leaks, and React re-render traps before changes ever reached staging.
+              </p>
+            </article>
+
+            <article className="ref-card">
+              <div className="ref-card-accent-bar" aria-hidden="true" />
+              <h3 style={{ fontFamily: "var(--font-heading)", color: "#fff", fontSize: "1.12rem", marginBottom: "0.55rem" }}>
+                100+ Production Bugs &amp; Root-Cause Fixes
+              </h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.65 }}>
+                Diagnosed race conditions, event-loop stalls, slow BigQuery ETL joins, and mobile RN WebView glitches end-to-end across frontend clients, API pods, and cloud telemetry logs.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <RelatedGuides
         heading="Backend Lessons From Experience"
         slugs={[
           "express-production-architecture-rbac-security",
           "express-nodejs-single-process-event-loop-choking",
-          "nodejs-api-latency-caching-event-loop",
+          "redux-toolkit-state-management-production-guide",
         ]}
       />
 

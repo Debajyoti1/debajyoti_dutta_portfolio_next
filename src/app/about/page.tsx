@@ -93,12 +93,64 @@ export default function AboutPage() {
 
       <Certifications showLinksDirectory={false} />
 
+      <section className="section-alt below-fold-section" aria-labelledby="principles-heading">
+        <div className="site-container">
+          <div className="section-header-center">
+            <span className="section-kicker">How I Build Software</span>
+            <h2 id="principles-heading" className="section-title">
+              Engineering <span className="gradient-text">Principles &amp; Architecture</span>
+            </h2>
+            <p className="section-subtitle">
+              Practical habits refined across 5+ years delivering multi-tenant SaaS products, mobile apps, and cloud APIs.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gap: "1.25rem",
+            }}
+          >
+            <article className="ref-card">
+              <div className="ref-card-accent-bar" aria-hidden="true" />
+              <h3 style={{ fontFamily: "var(--font-heading)", color: "#fff", fontSize: "1.12rem", marginBottom: "0.55rem" }}>
+                Measure Bottlenecks Before Scaling Hardware
+              </h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.65 }}>
+                Before provisioning bigger cloud instances, I inspect query execution plans, eliminate N+1 loops, enforce narrow projections, and layer targeted caching — repeatedly cutting p95 latency by ~50% while lowering AWS and GCP spend by 18–25%.
+              </p>
+            </article>
+
+            <article className="ref-card">
+              <div className="ref-card-accent-bar" aria-hidden="true" />
+              <h3 style={{ fontFamily: "var(--font-heading)", color: "#fff", fontSize: "1.12rem", marginBottom: "0.55rem" }}>
+                Bridge Product Engineering &amp; DevOps Ownership
+              </h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.65 }}>
+                Having earned Microsoft Azure AZ-400 (DevOps Engineer Expert) and AZ-204 credentials alongside daily full-stack delivery, I design APIs alongside their Dockerfiles, Nginx reverse-proxy routes, RBAC boundaries, and CI/CD rollbacks from day one.
+              </p>
+            </article>
+
+            <article className="ref-card">
+              <div className="ref-card-accent-bar" aria-hidden="true" />
+              <h3 style={{ fontFamily: "var(--font-heading)", color: "#fff", fontSize: "1.12rem", marginBottom: "0.55rem" }}>
+                Maintainable Full-Stack Type Safety
+              </h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.65 }}>
+                Across React, Next.js, React Native, and Node.js/Express codebases, clean domain boundaries, strict TypeScript contracts, and peer code reviews (50+ PR reviews lowering defects by ~20%) keep release cadence fast as teams scale.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <RelatedGuides
         heading="Engineering Philosophy & Deep Dives"
         slugs={[
+          "redux-toolkit-state-management-production-guide",
           "react-performance-rendering-optimization",
-          "nextjs-app-router-seo-static-export-architecture",
-          "why-rust-competes-with-cpp-linux-kernel",
+          "chrome-vs-ladybird-browser-architecture-comparison",
         ]}
       />
 

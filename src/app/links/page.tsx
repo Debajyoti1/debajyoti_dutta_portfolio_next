@@ -73,12 +73,51 @@ export default function LinksPage() {
 
       <Certifications />
 
+      <section className="section-dark below-fold-section" aria-labelledby="links-guide-heading">
+        <div className="site-container">
+          <div className="section-header-center">
+            <span className="section-kicker">Directory Guide</span>
+            <h2 id="links-guide-heading" className="section-title">
+              Where to Start <span className="gradient-text">For Your Review</span>
+            </h2>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+              gap: "1.25rem",
+            }}
+          >
+            <article className="ref-card">
+              <div className="ref-card-accent-bar" aria-hidden="true" />
+              <h3 style={{ fontFamily: "var(--font-heading)", color: "#fff", fontSize: "1.1rem", marginBottom: "0.5rem" }}>
+                For Engineering Recruiters
+              </h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.65 }}>
+                Download the verified MERN/Full Stack PDF resume, verify Microsoft Azure AZ-400, AZ-204, and AZ-900 credentials on Microsoft Learn, and review career roles cleanly on LinkedIn.
+              </p>
+            </article>
+
+            <article className="ref-card">
+              <div className="ref-card-accent-bar" aria-hidden="true" />
+              <h3 style={{ fontFamily: "var(--font-heading)", color: "#fff", fontSize: "1.1rem", marginBottom: "0.5rem" }}>
+                For Staff &amp; Technical Reviewers
+              </h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.65 }}>
+                Inspect source repositories on GitHub (60+ repos covering Actix Rust, Fastify, FastAPI, Express, and React), competitive programming profiles (500+ LeetCode problems, 5★ HackerRank), and live Dockerized subdomains.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <RelatedGuides
         heading="Featured Engineering Blog Guides"
         slugs={[
+          "chrome-vs-ladybird-browser-architecture-comparison",
           "why-nginx-is-faster-than-apache",
           "nextjs-app-router-seo-static-export-architecture",
-          "react-performance-rendering-optimization",
         ]}
       />
 

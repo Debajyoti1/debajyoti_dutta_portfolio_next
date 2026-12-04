@@ -108,13 +108,15 @@ export function getAdjacentBlogSummaries(slug: string): {
 }
 
 const CLUSTER_AFFINITY: Record<string, string[]> = {
-  React: ["Next.js", "Node.js"],
-  "Next.js": ["React", "Nginx"],
+  React: ["Redux", "Next.js", "Node.js"],
+  Redux: ["React", "Next.js", "Node.js"],
+  "Next.js": ["React", "Redux", "Nginx", "Browsers"],
   "Node.js": ["Express", "Nginx", "Python", "Rust"],
   Express: ["Node.js", "Nginx"],
-  Nginx: ["Express", "Node.js", "Next.js"],
+  Nginx: ["Express", "Node.js", "Next.js", "Browsers"],
   Python: ["Node.js", "Rust"],
-  Rust: ["Node.js", "Nginx"],
+  Rust: ["Node.js", "Nginx", "Browsers"],
+  Browsers: ["Next.js", "React", "Rust"],
 };
 
 export function getRelatedBlogSummaries(current: BlogSummary, limit = 2): BlogSummary[] {

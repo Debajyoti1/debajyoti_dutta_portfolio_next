@@ -106,7 +106,7 @@ const SiteFooter: React.FC<SiteFooterProps> = ({
             </div>
 
             <div>
-              <h2 className={styles.footerHeading}>Pages</h2>
+              <h2 className={styles.footerHeading}>Pages &amp; Guides</h2>
               <ul className={styles.footerList}>
                 <li><Link href="/" className={styles.footerLink}>Home</Link></li>
                 <li><Link href="/about/" className={styles.footerLink}>About &amp; Skills</Link></li>
@@ -114,6 +114,8 @@ const SiteFooter: React.FC<SiteFooterProps> = ({
                 <li><Link href="/projects/" className={styles.footerLink}>Projects &amp; Live Apps</Link></li>
                 <li><Link href="/experience/" className={styles.footerLink}>Experience &amp; Education</Link></li>
                 <li><Link href="/blog/" className={styles.footerLink}>Engineering Blog</Link></li>
+                <li><Link href="/blog/chrome-vs-ladybird-browser-architecture-comparison/" className={styles.footerLink}>Chrome vs Ladybird Guide</Link></li>
+                <li><Link href="/blog/redux-toolkit-state-management-production-guide/" className={styles.footerLink}>Redux &amp; RTK Guide</Link></li>
                 <li><Link href="/contact/" className={styles.footerLink}>Contact &amp; FAQ</Link></li>
                 <li><Link href="/links/" className={styles.footerLink}>Complete Links Hub</Link></li>
               </ul>

@@ -11,16 +11,16 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Engineering Blog: React, Node & Nginx",
   description:
-    "Engineering articles by Debajyoti Dutta on React, Next.js SEO, Node.js vs Python speed, Express architecture, Nginx reverse proxy & Apache.",
+    "Engineering articles by Debajyoti Dutta on React, Redux Toolkit, Next.js SEO, Node.js vs Python, Express, Nginx vs Apache, Rust & Chrome vs Ladybird.",
   path: "/blog/",
   keywords: [
     "React blog",
+    "Redux Toolkit RTK Query",
     "Next.js SEO guide",
     "Node.js performance",
     "Express.js architecture",
     "Nginx reverse proxy",
-    "Nginx vs Apache",
-    "Python vs Node.js",
+    "Chrome vs Ladybird browser",
     "Rust Linux kernel vs C++",
     "Debajyoti Dutta blog",
   ],

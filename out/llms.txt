@@ -23,6 +23,8 @@
 - [Python vs Node.js: Which Is Faster?](https://debajyotidutta.com/blog/python-vs-nodejs-performance-benchmark-comparison/): Practical comparison of V8 JIT + libuv vs CPython GIL, Fastify vs FastAPI, and I/O vs CPU trade-offs.
 - [Why Rust Competes With C/C++ & Entered Linux](https://debajyotidutta.com/blog/why-rust-competes-with-cpp-linux-kernel/): Zero-cost abstractions, compile-time ownership memory safety, and Rust-for-Linux kernel driver architecture.
 - [How a Single Node/Express Process Chokes & How to Fix It](https://debajyotidutta.com/blog/express-nodejs-single-process-event-loop-choking/): Main-thread blocking causes, monitorEventLoopDelay load shedding, cluster mode vs containers, Worker Threads, and background queues.
+- [Chrome vs the New Ladybird Browser](https://debajyotidutta.com/blog/chrome-vs-ladybird-browser-architecture-comparison/): Architectural comparison of Chromium Blink/V8 vs Ladybird LibWeb/LibJS, multi-process isolation, and web standards independence.
+- [Redux & Redux Toolkit Production Guide](https://debajyotidutta.com/blog/redux-toolkit-state-management-production-guide/): Clean configureStore, createSlice with Immer, RTK Query caching tags, and SSR App Router scoping.
 
 ## Live Deployed Applications
 - [File Sharing Platform](https://file.debajyotidutta.com/): Full-stack React + Node.js/Express + MongoDB + JWT file sharing app in Docker.

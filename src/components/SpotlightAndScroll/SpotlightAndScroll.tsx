@@ -61,8 +61,9 @@ const SpotlightAndScroll: React.FC = () => {
       const pending = new Set<HTMLElement>(fadeEls);
 
       const reveal = (el: HTMLElement) => {
-        if (!pending.has(el)) return;
+        el.setAttribute("data-fade", "ready");
         el.classList.add("visible");
+        if (!pending.has(el)) return;
         pending.delete(el);
         observer?.unobserve(el);
         if (pending.size === 0 && scrollSweep) {
@@ -82,7 +83,20 @@ const SpotlightAndScroll: React.FC = () => {
         { threshold: 0, rootMargin: "40px 0px 60px 0px" }
       );
 
-      // Immediately reveal elements already near/above viewport and guard against fast mobile flicks
+      // Arm scroll reveal ONLY for elements currently below the initial viewport so Googlebot/above-fold stays 100% visible
+      const armInitial = () => {
+        const triggerY = window.innerHeight + 60;
+        pending.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= triggerY) {
+            reveal(el);
+          } else {
+            el.setAttribute("data-fade", "pending");
+            observer?.observe(el);
+          }
+        });
+      };
+
       const checkVisible = () => {
         const triggerY = window.innerHeight + 60;
         pending.forEach((el) => {
@@ -93,7 +107,7 @@ const SpotlightAndScroll: React.FC = () => {
         });
       };
 
-      fadeEls.forEach((el) => observer?.observe(el));
+      armInitial();
       requestAnimationFrame(checkVisible);
 
       scrollSweep = checkVisible;

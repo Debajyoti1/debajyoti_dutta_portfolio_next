@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://debajyotidutta.com";
-  const lastModified = new Date("2026-12-02");
+  const lastModified = new Date("2026-12-04");
   const allBlogs = getAllBlogSummaries();
   const totalPages = Math.max(1, Math.ceil(allBlogs.length / BLOG_PAGE_SIZE));
 
@@ -15,12 +15,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
+      images: [`${baseUrl}/images/debajyoti-dutta.webp`],
     },
     {
       url: `${baseUrl}/about/`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.9,
+      images: [`${baseUrl}/images/debajyoti-dutta.webp`, `${baseUrl}/images/debajyoti-dutta-560.webp`],
     },
     {
       url: `${baseUrl}/impact/`,

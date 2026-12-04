@@ -5,13 +5,41 @@
     <link>https://debajyotidutta.com/blog/</link>
     <description>Production engineering guides on React, Next.js, Node.js, Express, Nginx, Python, Rust, API latency, and cloud architecture.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://debajyotidutta.com/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://debajyotidutta.com/images/debajyoti-dutta.webp</url>
       <title>Debajyoti Dutta — Engineering Blog</title>
       <link>https://debajyotidutta.com/blog/</link>
     </image>
+    <item>
+      <title>Chrome vs the New Ladybird Browser: Engine Architecture &amp; The Open Web</title>
+      <link>https://debajyotidutta.com/blog/chrome-vs-ladybird-browser-architecture-comparison/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/chrome-vs-ladybird-browser-architecture-comparison/</guid>
+      <description>Compare Chrome (Chromium Blink + V8) vs the new Ladybird browser: LibWeb &amp; LibJS engines, sandboxing tradeoffs, and why independent browsers matter.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <category>Browsers</category>
+      <category>Chrome vs Ladybird browser</category>
+      <category>Ladybird browser architecture</category>
+      <category>LibWeb LibJS vs Blink V8</category>
+      <category>independent web browser engine</category>
+      <category>Chromium alternatives Linux macOS</category>
+    </item>
+    <item>
+      <title>Redux &amp; Redux Toolkit (RTK) in Production: Clean Slices, RTK Query &amp; Scale</title>
+      <link>https://debajyotidutta.com/blog/redux-toolkit-state-management-production-guide/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/redux-toolkit-state-management-production-guide/</guid>
+      <description>Master Redux &amp; Redux Toolkit (RTK) in React: typed configureStore, createSlice with Immer, RTK Query caching tags, and scalable selectors.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <category>Redux</category>
+      <category>Redux Toolkit tutorial</category>
+      <category>Redux vs Redux Toolkit</category>
+      <category>RTK Query caching tags</category>
+      <category>React Redux state management</category>
+      <category>createSlice TypeScript best practices</category>
+    </item>
     <item>
       <title>How a Single Node/Express Process Chokes Under Load — And How to Fix It</title>
       <link>https://debajyotidutta.com/blog/express-nodejs-single-process-event-loop-choking/</link>

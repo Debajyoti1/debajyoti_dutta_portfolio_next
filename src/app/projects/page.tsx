@@ -85,6 +85,58 @@ export default function ProjectsPage() {
 
       <Certifications showLinksDirectory={false} />
 
+      <section className="section-dark below-fold-section" aria-labelledby="proj-arch-heading">
+        <div className="site-container">
+          <div className="section-header-center">
+            <span className="section-kicker">Architecture Notes</span>
+            <h2 id="proj-arch-heading" className="section-title">
+              How These Open-Source <span className="gradient-text">Systems Are Built</span>
+            </h2>
+            <p className="section-subtitle">
+              Design decisions behind the live subdomains, multi-service repositories, and cross-runtime benchmarks above.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gap: "1.25rem",
+            }}
+          >
+            <article className="ref-card">
+              <div className="ref-card-accent-bar" aria-hidden="true" />
+              <h3 style={{ fontFamily: "var(--font-heading)", color: "#fff", fontSize: "1.12rem", marginBottom: "0.55rem" }}>
+                Multi-Container Docker + Nginx Routing
+              </h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.65 }}>
+                Production subdomains (file., fileudbe., ht., url.) run containerized React/Node/Flask services behind an Nginx reverse proxy terminating HTTPS and forwarding client IP headers cleanly across isolated services.
+              </p>
+            </article>
+
+            <article className="ref-card">
+              <div className="ref-card-accent-bar" aria-hidden="true" />
+              <h3 style={{ fontFamily: "var(--font-heading)", color: "#fff", fontSize: "1.12rem", marginBottom: "0.55rem" }}>
+                Decoupled Queue Workers (Resume AI)
+              </h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.65 }}>
+                Rather than choking the main API thread with document parsing and LLM calls, Resume AI separates frontend, API gateway, and background worker repos so HTTP responses stay fast under concurrent uploads.
+              </p>
+            </article>
+
+            <article className="ref-card">
+              <div className="ref-card-accent-bar" aria-hidden="true" />
+              <h3 style={{ fontFamily: "var(--font-heading)", color: "#fff", fontSize: "1.12rem", marginBottom: "0.55rem" }}>
+                Cross-Runtime Benchmark Discipline
+              </h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.65 }}>
+                The Rust Actix, Node Fastify, Express, and Python FastAPI benchmark repositories isolate identical HTTP contracts inside reproducible Docker builds so latency and memory comparisons rest on real measurements.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <RelatedGuides
         heading="Guides Behind These Builds"
         slugs={[
