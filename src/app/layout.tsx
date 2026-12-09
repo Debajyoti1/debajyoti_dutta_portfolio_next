@@ -29,13 +29,17 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Debajyoti Dutta — Senior Full Stack & Cloud Engineer",
+    default: "Debajyoti Dutta (@debajyotidutta) — Full Stack Engineer",
     template: "%s | Debajyoti Dutta",
   },
   description:
-    "Official portfolio of Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer (5+ yrs) in MERN, PERN, React Native, AWS, GCP & Azure AZ-400.",
+    "Official website of Debajyoti Dutta (@debajyotidutta) — Senior Full Stack & Cloud Engineer (5+ yrs) in MERN, PERN, React Native, AWS & Azure.",
   keywords: [
     "Debajyoti Dutta",
+    "debajyotidutta",
+    "debajyotidutta.com",
+    "Debajyoti Dutta Software Engineer",
+    "Debajyoti Dutta Bangalore",
     "Senior Full Stack Developer",
     "Full Stack Developer Bangalore",
     "MERN Stack Developer",
@@ -68,7 +72,7 @@ export const metadata: Metadata = {
     username: "debajyoti1",
     gender: "male",
     url: "https://debajyotidutta.com/",
-    title: "Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer",
+    title: "Debajyoti Dutta (debajyotidutta) — Senior Full Stack Engineer",
     description:
       "5+ years building scalable full-stack web, mobile, and cloud systems serving 50K+ users. Reduced API latency by ~50%. 3x Microsoft Azure Certified.",
     siteName: "Debajyoti Dutta",
@@ -86,7 +90,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer",
+    title: "Debajyoti Dutta (debajyotidutta) — Senior Full Stack Engineer",
     description:
       "5+ years building full-stack MERN/PERN systems, React Native apps & cloud infrastructure. ~50% API latency reduction. 3x Azure Certified.",
     images: ["https://debajyotidutta.com/images/debajyoti-dutta.webp"],
@@ -137,9 +141,9 @@ export default function RootLayout({
         "@id": "https://debajyotidutta.com/#website",
         url: "https://debajyotidutta.com/",
         name: "Debajyoti Dutta",
-        alternateName: ["Debajyoti Dutta Portfolio", "debajyotidutta.com"],
+        alternateName: ["debajyotidutta", "@debajyotidutta", "Debajyoti Dutta Portfolio", "debajyotidutta.com"],
         description:
-          "Official portfolio of Debajyoti Dutta, Senior Full Stack Developer & Cloud Engineer specializing in MERN/PERN, React Native, Microservices, AWS, GCP, and Azure DevOps.",
+          "Official website of Debajyoti Dutta (debajyotidutta), Senior Full Stack Developer & Cloud Engineer specializing in MERN/PERN, React Native, Microservices, AWS, GCP, and Azure DevOps.",
         publisher: { "@id": "https://debajyotidutta.com/#person" },
         inLanguage: "en-US",
       },
@@ -147,10 +151,16 @@ export default function RootLayout({
         "@type": "Person",
         "@id": "https://debajyotidutta.com/#person",
         name: "Debajyoti Dutta",
-        alternateName: ["Debajyoti Dutta Software Engineer", "Debajyoti1"],
+        alternateName: ["debajyotidutta", "@debajyotidutta", "Debajyoti Dutta Software Engineer", "Debajyoti1"],
         givenName: "Debajyoti",
         familyName: "Dutta",
         url: "https://debajyotidutta.com/",
+        disambiguatingDescription:
+          "Senior Full Stack Developer & Cloud Engineer in Bangalore, India (Kibbcom India Pvt. Ltd.), specializing in MERN/PERN, React Native, AWS, GCP, and Microsoft Azure DevOps (AZ-400) — creator of debajyotidutta.com.",
+        identifier: [
+          { "@type": "PropertyValue", propertyID: "handle", value: "debajyotidutta" },
+          { "@type": "PropertyValue", propertyID: "domain", value: "debajyotidutta.com" },
+        ],
         mainEntityOfPage: { "@id": "https://debajyotidutta.com/#profilepage" },
         image: {
           "@type": "ImageObject",

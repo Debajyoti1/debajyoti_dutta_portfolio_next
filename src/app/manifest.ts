@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Debajyoti Dutta — Senior Full Stack Developer",
-    short_name: "Debajyoti Dutta",
+    short_name: "debajyotidutta",
     description:
       "Senior Full Stack Developer & Cloud Engineer portfolio showcasing enterprise case studies, live MERN/Python/Rust apps, experience, and verified credentials.",
     start_url: "/",
