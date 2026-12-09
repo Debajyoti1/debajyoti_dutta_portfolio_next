@@ -40,13 +40,13 @@ const SiteFooter: React.FC<SiteFooterProps> = ({
                 Great Together.
               </h2>
               <p className={styles.ctaDesc}>
-                Whether you&apos;re scaling full-stack web &amp; mobile products, cutting API latency, or hiring a Senior Full Stack Engineer — I&apos;d love to connect.
+                Whether you&apos;re hiring Debajyoti Dutta as a Senior Full Stack Engineer, scaling web &amp; mobile products, or cutting API latency — I&apos;d love to connect.
               </p>
               <div className={styles.ctaButtons}>
                 <a
                   href={socials.linkedin}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className={styles.btnWhite}
                 >
                   <FaLinkedinIn size={16} aria-hidden="true" />
@@ -161,37 +161,37 @@ const SiteFooter: React.FC<SiteFooterProps> = ({
               <h2 className={styles.footerHeading}>Connect &amp; Profiles</h2>
               <ul className={styles.footerList}>
                 <li>
-                  <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
+                  <a href={socials.linkedin} target="_blank" rel="me noopener noreferrer" className={styles.footerLink}>
                     <FaLinkedinIn size={13} aria-hidden="true" /> LinkedIn
                   </a>
                 </li>
                 <li>
-                  <a href={socials.github} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
+                  <a href={socials.github} target="_blank" rel="me noopener noreferrer" className={styles.footerLink}>
                     <FaGithub size={13} aria-hidden="true" /> GitHub
                   </a>
                 </li>
                 <li>
-                  <a href={socials.leetcode} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
+                  <a href={socials.leetcode} target="_blank" rel="me noopener noreferrer" className={styles.footerLink}>
                     <FaCode size={13} aria-hidden="true" /> LeetCode
                   </a>
                 </li>
                 <li>
-                  <a href={socials.hackerrank} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
+                  <a href={socials.hackerrank} target="_blank" rel="me noopener noreferrer" className={styles.footerLink}>
                     <FaCode size={13} aria-hidden="true" /> HackerRank (5★)
                   </a>
                 </li>
                 <li>
-                  <a href={socials.codechef} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
+                  <a href={socials.codechef} target="_blank" rel="me noopener noreferrer" className={styles.footerLink}>
                     <FaCode size={13} aria-hidden="true" /> CodeChef (3★)
                   </a>
                 </li>
                 <li>
-                  <a href={socials.geeksforgeeks} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
+                  <a href={socials.geeksforgeeks} target="_blank" rel="me noopener noreferrer" className={styles.footerLink}>
                     <FaCode size={13} aria-hidden="true" /> GeeksforGeeks
                   </a>
                 </li>
                 <li>
-                  <a href={socials.facebook} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
+                  <a href={socials.facebook} target="_blank" rel="me noopener noreferrer" className={styles.footerLink}>
                     <FaFacebookF size={13} aria-hidden="true" /> Facebook
                   </a>
                 </li>

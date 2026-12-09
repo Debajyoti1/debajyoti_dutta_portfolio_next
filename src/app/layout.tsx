@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | Debajyoti Dutta",
   },
   description:
-    "Senior Full Stack Engineer with 5+ years in MERN, PERN, React Native, Python, AWS, GCP & Azure (AZ-400). ~50% latency cut across 50K+ user systems.",
+    "Official portfolio of Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer (5+ yrs) in MERN, PERN, React Native, AWS, GCP & Azure AZ-400.",
   keywords: [
     "Debajyoti Dutta",
     "Senior Full Stack Developer",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     title: "Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer",
     description:
       "5+ years building scalable full-stack web, mobile, and cloud systems serving 50K+ users. Reduced API latency by ~50%. 3x Microsoft Azure Certified.",
-    siteName: "Debajyoti Dutta Portfolio",
+    siteName: "Debajyoti Dutta",
     locale: "en_US",
     alternateLocale: "en_IN",
     images: [
@@ -136,9 +136,10 @@ export default function RootLayout({
         "@type": "WebSite",
         "@id": "https://debajyotidutta.com/#website",
         url: "https://debajyotidutta.com/",
-        name: "Debajyoti Dutta — Senior Full Stack Developer",
+        name: "Debajyoti Dutta",
+        alternateName: ["Debajyoti Dutta Portfolio", "debajyotidutta.com"],
         description:
-          "Portfolio of Debajyoti Dutta, Senior Full Stack Developer & Cloud Engineer specializing in MERN/PERN, React Native, Microservices, AWS, GCP, and Azure DevOps.",
+          "Official portfolio of Debajyoti Dutta, Senior Full Stack Developer & Cloud Engineer specializing in MERN/PERN, React Native, Microservices, AWS, GCP, and Azure DevOps.",
         publisher: { "@id": "https://debajyotidutta.com/#person" },
         inLanguage: "en-US",
       },
@@ -146,9 +147,11 @@ export default function RootLayout({
         "@type": "Person",
         "@id": "https://debajyotidutta.com/#person",
         name: "Debajyoti Dutta",
+        alternateName: ["Debajyoti Dutta Software Engineer", "Debajyoti1"],
         givenName: "Debajyoti",
         familyName: "Dutta",
         url: "https://debajyotidutta.com/",
+        mainEntityOfPage: { "@id": "https://debajyotidutta.com/#profilepage" },
         image: {
           "@type": "ImageObject",
           url: "https://debajyotidutta.com/images/debajyoti-dutta.webp",

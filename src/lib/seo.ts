@@ -41,7 +41,7 @@ export function buildPageMetadata({
       title: fullTitle,
       description,
       url: canonicalUrl,
-      siteName: "Debajyoti Dutta Portfolio",
+      siteName: "Debajyoti Dutta",
       locale: "en_US",
       type,
       ...(type === "article"

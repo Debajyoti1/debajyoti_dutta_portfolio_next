@@ -65,12 +65,12 @@ export const portfolioData = {
     initials: "DD",
     title: "Senior Full Stack Developer & Cloud Engineer",
     subtitle: "5+ Years Experience · MERN / PERN · React Native · Microservices · Azure & AWS",
-    availability: "Senior Full Stack Engineer · Open to high-impact roles & collabs",
-    headlineLead: "Building Full Stack",
-    headlineAccent: "Systems & Cloud",
-    headlineTail: "That Scale.",
+    availability: "Debajyoti Dutta · Senior Full Stack Engineer · Open to collabs",
+    headlineLead: "Debajyoti Dutta —",
+    headlineAccent: "Full Stack & Cloud",
+    headlineTail: "Systems That Scale.",
     heroSummary:
-      "Senior Full Stack Developer & Cloud/DevOps Engineer with 5+ years of experience building scalable MERN/PERN web apps, React Native mobile products, and cloud-native backends serving 50K+ users.",
+      "Debajyoti Dutta is a Senior Full Stack Developer & Cloud/DevOps Engineer with 5+ years of experience building scalable MERN/PERN web apps, React Native mobile products, and cloud-native backends serving 50K+ users.",
     description:
       "I'm Debajyoti Dutta — a Senior Full Stack Developer & Software Engineer at Kibbcom India Pvt. Ltd. in Bangalore with 5+ years of experience designing, building, and scaling enterprise web, mobile, and cloud systems.",
     descriptionSecondary:

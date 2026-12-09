@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://debajyotidutta.com";
-  const lastModified = new Date("2026-12-04");
+  const lastModified = new Date("2026-12-09");
   const allBlogs = getAllBlogSummaries();
   const totalPages = Math.max(1, Math.ceil(allBlogs.length / BLOG_PAGE_SIZE));
 

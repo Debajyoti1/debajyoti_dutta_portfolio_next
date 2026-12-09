@@ -73,7 +73,7 @@ export default function ExperiencePage() {
         kicker="5+ Years Career Timeline"
         titleLead="Experience &"
         titleAccent="Academic Foundation."
-        description="From Application Development Intern at Cognizant to Senior Full Stack Developer at Kibbcom India Pvt. Ltd. — leading teams, reducing latency by ~50%, and shipping cloud-native products."
+        description="Debajyoti Dutta's career journey from Application Development Intern at Cognizant to Senior Full Stack Developer at Kibbcom India Pvt. Ltd. — reducing latency by ~50%."
         currentPage="Experience"
         actions={[
           { label: "Download Resume (PDF) ↗", href: portfolioData.about.resumeUrl, external: true, variant: "accent" },

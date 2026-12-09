@@ -454,7 +454,7 @@ const Hero: React.FC<HeroProps> = ({
                 <a
                   href="https://www.linkedin.com/in/debajyoti-dutta/"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="btn-pill-primary"
                 >
                   <FaLinkedinIn size={16} aria-hidden="true" />
@@ -463,7 +463,7 @@ const Hero: React.FC<HeroProps> = ({
                 <a
                   href="https://github.com/Debajyoti1"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="btn-pill-ghost"
                 >
                   <FaGithub size={16} aria-hidden="true" />
@@ -491,7 +491,7 @@ const Hero: React.FC<HeroProps> = ({
                       key={item.label}
                       href={item.href}
                       target={item.href.startsWith("http") ? "_blank" : undefined}
-                      rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      rel={item.href.startsWith("http") ? "me noopener noreferrer" : undefined}
                       className={styles.quickLinkPill}
                     >
                       <span>{item.label}</span>

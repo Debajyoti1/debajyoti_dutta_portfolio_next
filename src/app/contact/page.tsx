@@ -62,7 +62,7 @@ export default function ContactPage() {
         kicker="Direct Channels"
         titleLead="Let's Connect &"
         titleAccent="Build Together."
-        description="Available for Senior Full Stack Engineer, Tech Lead, and Cloud/DevOps opportunities in Bangalore, hybrid, or remote worldwide."
+        description="Reach Debajyoti Dutta directly for Senior Full Stack Engineer, Tech Lead, and Cloud/DevOps roles in Bangalore, hybrid, or remote worldwide."
         currentPage="Contact"
         actions={[
           { label: "Message on LinkedIn ↗", href: portfolioData.contact.socials.linkedin, external: true, variant: "primary" },

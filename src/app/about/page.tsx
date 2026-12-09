@@ -64,9 +64,9 @@ export default function AboutPage() {
     <>
       <PageHero
         kicker="About &amp; Credentials"
-        titleLead="Engineer Behind"
-        titleAccent="Scalable Systems."
-        description="Senior Full Stack Developer & Cloud/DevOps Engineer with 5+ years of hands-on experience shipping enterprise web, mobile, and distributed cloud platforms."
+        titleLead="Debajyoti Dutta —"
+        titleAccent="Full Stack Engineer."
+        description="Senior Full Stack Developer & Cloud/DevOps Engineer in Bangalore with 5+ years of experience shipping enterprise web, mobile, and distributed cloud platforms."
         currentPage="About"
         actions={[
           { label: "Download Resume (PDF) ↗", href: portfolioData.about.resumeUrl, external: true, variant: "accent" },

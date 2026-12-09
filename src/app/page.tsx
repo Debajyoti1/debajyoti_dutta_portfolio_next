@@ -26,7 +26,7 @@ export default function Home() {
         url: "https://debajyotidutta.com/",
         name: "Debajyoti Dutta — Senior Full Stack & Cloud Engineer",
         dateCreated: "2024-01-01",
-        dateModified: "2026-12-01",
+        dateModified: "2026-12-09",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         mainEntity: { "@id": "https://debajyotidutta.com/#person" },
         about: { "@id": "https://debajyotidutta.com/#person" },

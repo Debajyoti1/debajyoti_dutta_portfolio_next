@@ -72,7 +72,7 @@ export default function ProjectsPage() {
         kicker="Live Apps &amp; Open Source"
         titleLead="Full Stack Builds &"
         titleAccent="GitHub Repos."
-        description="Self-hosted Dockerized applications, microservice platforms, multi-threaded Rust tooling, and multi-runtime backend benchmarks — linked to both live deployments and source code."
+        description="Self-hosted Dockerized applications, microservice platforms, multi-threaded Rust tooling, and multi-runtime backend benchmarks built by Debajyoti Dutta."
         currentPage="Projects"
         actions={[
           { label: "Live File Sharing App ↗", href: "https://file.debajyotidutta.com/", external: true, variant: "accent" },

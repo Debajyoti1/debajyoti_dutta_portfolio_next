@@ -68,7 +68,7 @@ const Contact: React.FC<ContactProps> = ({
             <a
               href={socials.linkedin}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               className={styles.channelItem}
             >
               <span className={styles.channelIcon} aria-hidden="true">
@@ -84,7 +84,7 @@ const Contact: React.FC<ContactProps> = ({
             <a
               href={socials.github}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               className={styles.channelItem}
             >
               <span className={styles.channelIcon} aria-hidden="true">

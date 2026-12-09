@@ -64,9 +64,9 @@ const About: React.FC<AboutProps> = ({
           </div>
 
           <div className="fade-up">
-            <span className="section-kicker">About Me</span>
+            <span className="section-kicker">About Debajyoti Dutta</span>
             <h2 className="section-title">
-              Your Team&apos;s <br />
+              Debajyoti Dutta — <br />
               <span className="gradient-text">Full Stack Architect</span>
             </h2>
 
@@ -93,7 +93,7 @@ const About: React.FC<AboutProps> = ({
                   key={link.label}
                   href={link.href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={link.href.startsWith("http") ? "me noopener noreferrer" : "noopener noreferrer"}
                   className="pill-tag pill-tag-link"
                 >
                   {link.icon === "linkedin" && <FaLinkedinIn size={11} aria-hidden="true" />}
