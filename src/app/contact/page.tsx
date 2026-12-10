@@ -26,11 +26,10 @@ export default function ContactPage() {
         "@type": "ContactPage",
         "@id": "https://debajyotidutta.com/contact/#webpage",
         url: "https://debajyotidutta.com/contact/",
-        mainEntityOfPage: "https://debajyotidutta.com/contact/",
         name: "Hire & Contact Debajyoti Dutta",
         description:
           "Direct email, phone, LinkedIn, GitHub, and FAQ for Senior Full Stack Developer & Cloud Engineer roles.",
-        dateModified: "2026-12-02",
+        dateModified: "2026-12-10T00:00:00Z",
         inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         mainEntity: { "@id": "https://debajyotidutta.com/#person" },

@@ -28,11 +28,10 @@ export default function ProjectsPage() {
         "@type": "CollectionPage",
         "@id": "https://debajyotidutta.com/projects/#webpage",
         url: "https://debajyotidutta.com/projects/",
-        mainEntityOfPage: "https://debajyotidutta.com/projects/",
         name: "Full Stack Projects & Live Apps — Debajyoti Dutta",
         description:
           "Dockerized production web apps, Resume AI microservices, Rust CLI utilities, and Fastify/FastAPI/Actix benchmarks by Debajyoti Dutta.",
-        dateModified: "2026-12-02",
+        dateModified: "2026-12-10T00:00:00Z",
         inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         author: { "@id": "https://debajyotidutta.com/#person" },

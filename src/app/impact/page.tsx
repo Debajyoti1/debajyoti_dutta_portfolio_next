@@ -52,11 +52,10 @@ export default function ImpactPage() {
         "@type": "CollectionPage",
         "@id": "https://debajyotidutta.com/impact/#webpage",
         url: "https://debajyotidutta.com/impact/",
-        mainEntityOfPage: "https://debajyotidutta.com/impact/",
         name: "Enterprise Impact & Case Studies — Debajyoti Dutta",
         description:
           "Production backend optimization case studies achieving ~50% lower API latency, 20K–50K streaming concurrency, and ~5M routed orders.",
-        dateModified: "2026-12-02",
+        dateModified: "2026-12-10T00:00:00Z",
         inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         about: { "@id": "https://debajyotidutta.com/#person" },

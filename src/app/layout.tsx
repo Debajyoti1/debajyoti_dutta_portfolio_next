@@ -161,7 +161,6 @@ export default function RootLayout({
           { "@type": "PropertyValue", propertyID: "handle", value: "debajyotidutta" },
           { "@type": "PropertyValue", propertyID: "domain", value: "debajyotidutta.com" },
         ],
-        mainEntityOfPage: { "@id": "https://debajyotidutta.com/#profilepage" },
         image: {
           "@type": "ImageObject",
           url: "https://debajyotidutta.com/images/debajyoti-dutta.webp",

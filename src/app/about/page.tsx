@@ -31,11 +31,10 @@ export default function AboutPage() {
         "@type": "AboutPage",
         "@id": "https://debajyotidutta.com/about/#webpage",
         url: "https://debajyotidutta.com/about/",
-        mainEntityOfPage: "https://debajyotidutta.com/about/",
         name: "About Debajyoti Dutta — Full Stack Skills, Education & Verified Credentials",
         description:
           "Engineering background, 9 core expertise domains, B.Tech CSE foundation, and 3x Microsoft Azure certifications of Debajyoti Dutta.",
-        dateModified: "2026-12-02",
+        dateModified: "2026-12-10T00:00:00Z",
         inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         mainEntity: { "@id": "https://debajyotidutta.com/#person" },

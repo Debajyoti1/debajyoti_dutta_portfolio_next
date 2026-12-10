@@ -26,11 +26,10 @@ export default function LinksPage() {
         "@type": "CollectionPage",
         "@id": "https://debajyotidutta.com/links/#webpage",
         url: "https://debajyotidutta.com/links/",
-        mainEntityOfPage: "https://debajyotidutta.com/links/",
         name: "All Verified Links, Profiles & Azure Certifications — Debajyoti Dutta",
         description:
           "Directory of Debajyoti Dutta's verified Microsoft certifications, deployed apps, GitHub repositories, coding profiles, and official resume.",
-        dateModified: "2026-12-02",
+        dateModified: "2026-12-10T00:00:00Z",
         inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         mainEntity: { "@id": "https://debajyotidutta.com/#person" },

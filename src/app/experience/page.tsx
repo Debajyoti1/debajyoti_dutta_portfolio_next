@@ -37,11 +37,11 @@ export default function ExperiencePage() {
         "@type": "ProfilePage",
         "@id": "https://debajyotidutta.com/experience/#webpage",
         url: "https://debajyotidutta.com/experience/",
-        mainEntityOfPage: "https://debajyotidutta.com/experience/",
         name: "5+ Years Experience & B.Tech Education — Debajyoti Dutta",
         description:
           "Career timeline across Kibbcom India Pvt. Ltd., DJ Interactive Labs, and Cognizant plus B.Tech Computer Science & Engineering.",
-        dateModified: "2026-12-02",
+        dateCreated: "2024-01-01T00:00:00Z",
+        dateModified: "2026-12-10T00:00:00Z",
         inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         mainEntity: { "@id": "https://debajyotidutta.com/#person" },
