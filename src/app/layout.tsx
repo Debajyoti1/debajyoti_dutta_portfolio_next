@@ -29,11 +29,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Debajyoti Dutta (@debajyotidutta) — Full Stack Engineer",
+    default: "Debajyoti Dutta — Senior Full Stack & Cloud Engineer",
     template: "%s | Debajyoti Dutta",
   },
   description:
-    "Official website of Debajyoti Dutta (@debajyotidutta) — Senior Full Stack & Cloud Engineer (5+ yrs) in MERN, PERN, React Native, AWS & Azure.",
+    "Official website of Debajyoti Dutta (debajyotidutta.com) — Senior Full Stack & Cloud Engineer (5+ yrs) in MERN, PERN, React Native, AWS & Azure.",
   keywords: [
     "Debajyoti Dutta",
     "debajyotidutta",
@@ -141,7 +141,7 @@ export default function RootLayout({
         "@id": "https://debajyotidutta.com/#website",
         url: "https://debajyotidutta.com/",
         name: "Debajyoti Dutta",
-        alternateName: ["debajyotidutta", "@debajyotidutta", "Debajyoti Dutta Portfolio", "debajyotidutta.com"],
+        alternateName: ["debajyotidutta", "Debajyoti Dutta Portfolio", "debajyotidutta.com"],
         description:
           "Official website of Debajyoti Dutta (debajyotidutta), Senior Full Stack Developer & Cloud Engineer specializing in MERN/PERN, React Native, Microservices, AWS, GCP, and Azure DevOps.",
         publisher: { "@id": "https://debajyotidutta.com/#person" },
@@ -151,7 +151,7 @@ export default function RootLayout({
         "@type": "Person",
         "@id": "https://debajyotidutta.com/#person",
         name: "Debajyoti Dutta",
-        alternateName: ["debajyotidutta", "@debajyotidutta", "Debajyoti Dutta Software Engineer", "Debajyoti1"],
+        alternateName: ["debajyotidutta", "Debajyoti Dutta Software Engineer", "Debajyoti1"],
         givenName: "Debajyoti",
         familyName: "Dutta",
         url: "https://debajyotidutta.com/",

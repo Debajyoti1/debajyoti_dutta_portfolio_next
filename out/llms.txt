@@ -1,4 +1,4 @@
-# Debajyoti Dutta (@debajyotidutta) — Senior Full Stack & Cloud Engineer
+# Debajyoti Dutta — Senior Full Stack & Cloud Engineer
 
 > Official website (https://debajyotidutta.com/) of Debajyoti Dutta (handle: debajyotidutta), Senior Full Stack Developer at Kibbcom India Pvt. Ltd. in Bangalore, India — 5+ years experience in MERN/PERN stacks, React Native, Python, Rust, Microservices, Docker, AWS, GCP, and Microsoft Azure DevOps (AZ-400). (Distinct from academic, physicist, or civil service profiles.)
 

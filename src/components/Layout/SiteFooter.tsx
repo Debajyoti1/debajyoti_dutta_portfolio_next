@@ -206,7 +206,7 @@ const SiteFooter: React.FC<SiteFooterProps> = ({
 
           <div className={styles.footerBottom}>
             <p className={styles.copyright}>
-              &copy; {new Date().getFullYear()} Debajyoti Dutta (@debajyotidutta · debajyotidutta.com). All rights reserved.
+              &copy; {new Date().getFullYear()} Debajyoti Dutta (debajyotidutta.com). All rights reserved.
             </p>
             <button type="button" onClick={onOpenTerminal} className={styles.termHintBtn}>
               psst… press <kbd className={styles.termHintKbd}>~</kbd> for a terminal
