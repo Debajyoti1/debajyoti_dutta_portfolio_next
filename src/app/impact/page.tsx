@@ -156,9 +156,9 @@ export default function ImpactPage() {
       <RelatedGuides
         heading="Deep Dives Behind These Metrics"
         slugs={[
+          "10-proven-strategies-cut-nodejs-api-latency-50-percent-production",
           "nodejs-api-latency-caching-event-loop",
           "express-nodejs-single-process-event-loop-choking",
-          "nginx-reverse-proxy-production-setup",
         ]}
       />
 

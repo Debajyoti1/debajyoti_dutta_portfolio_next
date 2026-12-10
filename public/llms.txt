@@ -14,6 +14,7 @@
 - [Contact & FAQ](https://debajyotidutta.com/contact/): Direct email, phone, LinkedIn, message form, and engineering FAQ.
 
 ## Featured Engineering Articles
+- [10 Proven Strategies to Cut Node.js API Latency by 50% in Production](https://debajyotidutta.com/blog/10-proven-strategies-cut-nodejs-api-latency-50-percent-production/): 10-part production playbook covering event loop lag profiling, Promise.all, SQL/Mongo pooling, L1+Redis singleflight, undici keep-alive, worker_threads/BullMQ, fast-json-stringify, Nginx TLS offload, core alignment, and pino logging.
 - [React Rendering Optimization](https://debajyotidutta.com/blog/react-performance-rendering-optimization/): Eliminating wasted re-renders and cutting INP lag in production dashboards.
 - [Next.js App Router SEO & Static Export](https://debajyotidutta.com/blog/nextjs-app-router-seo-static-export-architecture/): Configuring canonical hygiene, JSON-LD @graph, inlineCss, and Server/Client splits.
 - [Cutting Node.js API Latency by ~50%](https://debajyotidutta.com/blog/nodejs-api-latency-caching-event-loop/): Event loop safety, compound indexing, lean queries, and cache-aside patterns.
