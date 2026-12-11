@@ -3,4 +3,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"10-proven-strategies-cut-nodejs-api-latency-50-percent-production","s":["page","search-index.json"]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":64,"c":"$Q2"}]]
-0:{"b":"G7XUr65mqPDpca_7ahHiT","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"3RptttWMMNQKz9_fymcNY","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

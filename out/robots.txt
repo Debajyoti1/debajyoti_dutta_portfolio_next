@@ -1,6 +1,4 @@
 User-Agent: *
 Allow: /
-Allow: /docs/DebajyotiDuttaResume.pdf
 
-Host: https://debajyotidutta.com
 Sitemap: https://debajyotidutta.com/sitemap.xml
