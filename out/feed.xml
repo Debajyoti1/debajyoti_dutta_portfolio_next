@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Debajyoti Dutta — Full Stack &amp; Systems Engineering Blog</title>
     <link>https://debajyotidutta.com/blog/</link>
     <description>Production engineering guides on React, Next.js, Node.js, Express, Nginx, Python, Rust, API latency, and cloud architecture.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://debajyotidutta.com/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://debajyotidutta.com/images/debajyoti-dutta.webp</url>
@@ -13,12 +13,43 @@
       <link>https://debajyotidutta.com/blog/</link>
     </image>
     <item>
+      <title>Exploring the Benefits of Containerization with Docker for Full Stack Developers</title>
+      <link>https://debajyotidutta.com/blog/exploring-benefits-containerization-docker-full-stack-developers/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/exploring-benefits-containerization-docker-full-stack-developers/</guid>
+      <description>Explore how Docker containerization benefits full stack developers: consistent environments, multi-stage builds, Compose microservices, Nginx routing &amp; CI/CD.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/exploring-benefits-containerization-docker-full-stack-developers.webp" medium="image" width="1200" height="630" />
+      <category>Docker</category>
+      <category>benefits of containerization with Docker</category>
+      <category>Docker for full stack developers</category>
+      <category>Docker multi-stage builds Node Next.js</category>
+      <category>Docker Compose full stack development</category>
+      <category>Docker vs VM microservices deployment</category>
+    </item>
+    <item>
+      <title>Mastering Microservices with Node.js, Express, and Docker: Best Practices</title>
+      <link>https://debajyotidutta.com/blog/mastering-microservices-nodejs-express-docker-best-practices/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/mastering-microservices-nodejs-express-docker-best-practices/</guid>
+      <description>Master microservices with Node.js, Express &amp; Docker: service boundaries, DB isolation, API gateway, async queues, circuit breakers &amp; graceful shutdown.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/mastering-microservices-nodejs-express-docker-best-practices.webp" medium="image" width="1200" height="630" />
+      <category>Express</category>
+      <category>microservices Node.js Express Docker</category>
+      <category>Node.js Express microservices best practices</category>
+      <category>Docker Compose microservices architecture</category>
+      <category>transactional outbox pattern Node.js</category>
+      <category>microservice circuit breaker correlation ID</category>
+    </item>
+    <item>
       <title>10 Proven Strategies to Cut Node.js API Latency by 50% in Production</title>
       <link>https://debajyotidutta.com/blog/10-proven-strategies-cut-nodejs-api-latency-50-percent-production/</link>
       <guid isPermaLink="true">https://debajyotidutta.com/blog/10-proven-strategies-cut-nodejs-api-latency-50-percent-production/</guid>
       <description>Cut Node.js API p95/p99 latency by 50% in production: event loop profiling, connection pooling, L1+Redis caching, HTTP keep-alive, fast serialization &amp; queues.</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
       <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/10-proven-strategies-cut-nodejs-api-latency-50-percent-production.webp" medium="image" width="1200" height="630" />
       <category>Node.js</category>
       <category>10 strategies cut Node.js API latency</category>
       <category>reduce Node.js p95 p99 latency production</category>
@@ -33,6 +64,7 @@
       <description>Compare Chrome (Chromium Blink + V8) vs the new Ladybird browser: LibWeb &amp; LibJS engines, sandboxing tradeoffs, and why independent browsers matter.</description>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
       <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/chrome-vs-ladybird-browser-architecture-comparison.webp" medium="image" width="1200" height="630" />
       <category>Browsers</category>
       <category>Chrome vs Ladybird browser</category>
       <category>Ladybird browser architecture</category>
@@ -47,6 +79,7 @@
       <description>Master Redux &amp; Redux Toolkit (RTK) in React: typed configureStore, createSlice with Immer, RTK Query caching tags, and scalable selectors.</description>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
       <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/redux-toolkit-state-management-production-guide.webp" medium="image" width="1200" height="630" />
       <category>Redux</category>
       <category>Redux Toolkit tutorial</category>
       <category>Redux vs Redux Toolkit</category>
@@ -61,6 +94,7 @@
       <description>Understand how synchronous CPU work, ReDoS, sync crypto, and large JSON stall a single unclustered Express/Node.js process — and how to scale cleanly.</description>
       <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
       <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/express-nodejs-single-process-event-loop-choking.webp" medium="image" width="1200" height="630" />
       <category>Express</category>
       <category>Node.js single thread blocking</category>
       <category>Express event loop blocked</category>
@@ -75,6 +109,7 @@
       <description>Configure Nginx as a production reverse proxy: upstream keepalive pools, SSL/TLS termination, WebSockets, X-Forwarded-For headers, and caching.</description>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/nginx-reverse-proxy-production-setup.webp" medium="image" width="1200" height="630" />
       <category>Nginx</category>
       <category>Nginx reverse proxy</category>
       <category>Nginx Node.js production config</category>
@@ -89,6 +124,7 @@
       <description>Compare Python vs Node.js speed honestly: V8 JIT vs CPython GIL, Fastify vs FastAPI/Flask concurrency, JSON serialization throughput, and when to pick each.</description>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/python-vs-nodejs-performance-benchmark-comparison.webp" medium="image" width="1200" height="630" />
       <category>Node.js</category>
       <category>Python vs Node.js performance</category>
       <category>which is faster Python or Node.js</category>
@@ -103,6 +139,7 @@
       <description>Why Nginx beats Apache under high concurrency: non-blocking epoll event loops vs process/thread MPM, memory efficiency, and sendfile static I/O.</description>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/why-nginx-is-faster-than-apache.webp" medium="image" width="1200" height="630" />
       <category>Nginx</category>
       <category>why Nginx is faster than Apache</category>
       <category>Nginx vs Apache architecture</category>
@@ -117,6 +154,7 @@
       <description>Discover why Rust rivals C and C++ without a garbage collector, eliminates ~70% of memory-safety bugs at compile time, and entered the Linux kernel.</description>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/why-rust-competes-with-cpp-linux-kernel.webp" medium="image" width="1200" height="630" />
       <category>Rust</category>
       <category>why Rust competes with C++</category>
       <category>Rust in the Linux kernel</category>
@@ -131,6 +169,7 @@
       <description>Build production-ready Express.js REST APIs with modular layering, Zod schema validation, JWT RBAC middleware, rate limiting, and graceful SIGTERM handling.</description>
       <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
       <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/express-production-architecture-rbac-security.webp" medium="image" width="1200" height="630" />
       <category>Express</category>
       <category>Express.js architecture</category>
       <category>Express RBAC middleware</category>
@@ -145,6 +184,7 @@
       <description>Cut Node.js API p95 latency by ~50%: event loop safety, DB indexing and lean projections, cache-aside patterns, and resilient async retry queues.</description>
       <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
       <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/nodejs-api-latency-caching-event-loop.webp" medium="image" width="1200" height="630" />
       <category>Node.js</category>
       <category>Node.js API latency</category>
       <category>Node.js performance tuning</category>
@@ -159,6 +199,7 @@
       <description>Master Next.js App Router SEO and static export: canonical links, JSON-LD @graph, inlineCss, Server Component splits, sitemap.ts, and Core Web Vitals.</description>
       <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
       <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/nextjs-app-router-seo-static-export-architecture.webp" medium="image" width="1200" height="630" />
       <category>Next.js</category>
       <category>Next.js App Router SEO</category>
       <category>Next.js static export</category>
@@ -173,6 +214,7 @@
       <description>Learn practical React performance optimization: state colocation, Context splitting, transitions, memoization discipline, and reducing INP in production apps.</description>
       <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
       <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/react-performance-rendering-optimization.webp" medium="image" width="1200" height="630" />
       <category>React</category>
       <category>React performance optimization</category>
       <category>React rendering patterns</category>

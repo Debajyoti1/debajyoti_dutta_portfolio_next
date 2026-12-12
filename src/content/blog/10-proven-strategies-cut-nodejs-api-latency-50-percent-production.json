@@ -219,5 +219,7 @@
   "relatedPage": {
     "label": "Test the Live Architecture Sandbox",
     "href": "/impact/#sandbox"
-  }
+  },
+  "image": "/images/blog/10-proven-strategies-cut-nodejs-api-latency-50-percent-production.webp",
+  "imageAlt": "Node.js, Redis, PostgreSQL, Fastify, and Nginx architecture diagram representing 10 strategies to cut API latency by 50% — credit debajyotidutta.com"
 }

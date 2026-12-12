@@ -85,5 +85,10 @@
       "answer": "Yes. Use React Context for narrow dependency injection or static layout state (like modal controllers or lightweight navigation UI), and use Redux Toolkit + RTK Query where normalized shared domain state, optimistic API updates, and DevTools tracing matter."
     }
   ],
-  "relatedPage": { "label": "Read React Rendering Optimization Guide", "href": "/blog/react-performance-rendering-optimization/" }
+  "relatedPage": {
+    "label": "Read React Rendering Optimization Guide",
+    "href": "/blog/react-performance-rendering-optimization/"
+  },
+  "image": "/images/blog/redux-toolkit-state-management-production-guide.webp",
+  "imageAlt": "Official Redux Toolkit logo connected with React, Next.js, TypeScript, and API synchronization nodes — credit debajyotidutta.com"
 }

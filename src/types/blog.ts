@@ -30,6 +30,8 @@ export interface BlogSummary {
   readingTimeMinutes: number;
   keywords: string[];
   featured?: boolean;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface BlogPost extends BlogSummary {
@@ -42,4 +44,23 @@ export interface BlogPost extends BlogSummary {
 export interface BlogCategoryCount {
   category: string;
   count: number;
+}
+
+export function getBlogHeroImage(
+  post: Pick<BlogSummary, "slug" | "title" | "image" | "imageAlt">
+) {
+  const url = post.image ?? `/images/blog/${post.slug}.webp`;
+  const absoluteUrl = url.startsWith("http")
+    ? url
+    : `https://debajyotidutta.com${url}`;
+  const alt =
+    post.imageAlt ??
+    `${post.title} — Technical architecture illustration by Debajyoti Dutta`;
+  return {
+    url,
+    absoluteUrl,
+    alt,
+    width: 1200,
+    height: 630,
+  };
 }

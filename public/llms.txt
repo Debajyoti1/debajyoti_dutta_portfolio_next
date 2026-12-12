@@ -14,6 +14,8 @@
 - [Contact & FAQ](https://debajyotidutta.com/contact/): Direct email, phone, LinkedIn, message form, and engineering FAQ.
 
 ## Featured Engineering Articles
+- [Mastering Microservices with Node.js, Express, and Docker: Best Practices](https://debajyotidutta.com/blog/mastering-microservices-nodejs-express-docker-best-practices/): Bounded service contexts, DB-per-service ownership, API gateway routing, transactional outbox queues, circuit breakers, correlation IDs, and graceful container shutdown.
+- [Exploring the Benefits of Containerization with Docker for Full Stack Developers](https://debajyotidutta.com/blog/exploring-benefits-containerization-docker-full-stack-developers/): Environment parity, Docker Compose stacks, multi-stage slim builds, non-root hygiene, Nginx routing, CI/CD rollbacks, and resource budgeting.
 - [10 Proven Strategies to Cut Node.js API Latency by 50% in Production](https://debajyotidutta.com/blog/10-proven-strategies-cut-nodejs-api-latency-50-percent-production/): 10-part production playbook covering event loop lag profiling, Promise.all, SQL/Mongo pooling, L1+Redis singleflight, undici keep-alive, worker_threads/BullMQ, fast-json-stringify, Nginx TLS offload, core alignment, and pino logging.
 - [React Rendering Optimization](https://debajyotidutta.com/blog/react-performance-rendering-optimization/): Eliminating wasted re-renders and cutting INP lag in production dashboards.
 - [Next.js App Router SEO & Static Export](https://debajyotidutta.com/blog/nextjs-app-router-seo-static-export-architecture/): Configuring canonical hygiene, JSON-LD @graph, inlineCss, and Server/Client splits.

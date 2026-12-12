@@ -88,5 +88,7 @@
   "relatedPage": {
     "label": "Test Failover in Architecture Sandbox",
     "href": "/impact/#sandbox"
-  }
+  },
+  "image": "/images/blog/nginx-reverse-proxy-production-setup.webp",
+  "imageAlt": "Official Nginx logo routing traffic across Node.js, Express, Docker, and Linux upstream services — credit debajyotidutta.com"
 }

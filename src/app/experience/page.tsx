@@ -181,9 +181,9 @@ export default function ExperiencePage() {
       <RelatedGuides
         heading="Backend Lessons From Experience"
         slugs={[
+          "mastering-microservices-nodejs-express-docker-best-practices",
           "express-production-architecture-rbac-security",
           "express-nodejs-single-process-event-loop-choking",
-          "redux-toolkit-state-management-production-guide",
         ]}
       />
 

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { BLOG_PAGE_SIZE, getAllBlogSummaries } from "@/lib/blogs";
+import { BLOG_PAGE_SIZE, getAllBlogSummaries, getBlogHeroImage } from "@/lib/blogs";
 
 export const dynamic = "force-static";
 
@@ -65,6 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(post.updatedAt),
       changeFrequency: "monthly" as const,
       priority: 0.85,
+      images: [getBlogHeroImage(post).absoluteUrl],
     })),
     {
       url: `${baseUrl}/contact/`,

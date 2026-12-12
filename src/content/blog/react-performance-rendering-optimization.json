@@ -89,5 +89,7 @@
   "relatedPage": {
     "label": "Explore Production Case Studies",
     "href": "/impact/"
-  }
+  },
+  "image": "/images/blog/react-performance-rendering-optimization.webp",
+  "imageAlt": "Official React atom logo paired with Next.js, TypeScript, Redux, and Chrome profiling visuals for rendering optimization — credit debajyotidutta.com"
 }

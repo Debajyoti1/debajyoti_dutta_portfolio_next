@@ -21,8 +21,12 @@ function toSummary(post: BlogPost): BlogSummary {
     readingTimeMinutes: post.readingTimeMinutes,
     keywords: post.keywords,
     featured: post.featured,
+    image: post.image,
+    imageAlt: post.imageAlt,
   };
 }
+
+export { getBlogHeroImage } from "@/types/blog";
 
 export const getBlogSlugs = cache((): string[] => {
   if (!fs.existsSync(BLOG_CONTENT_DIR)) return [];
@@ -111,11 +115,12 @@ const CLUSTER_AFFINITY: Record<string, string[]> = {
   React: ["Redux", "Next.js", "Node.js"],
   Redux: ["React", "Next.js", "Node.js"],
   "Next.js": ["React", "Redux", "Nginx", "Browsers"],
-  "Node.js": ["Express", "Nginx", "Python", "Rust"],
-  Express: ["Node.js", "Nginx"],
-  Nginx: ["Express", "Node.js", "Next.js", "Browsers"],
-  Python: ["Node.js", "Rust"],
-  Rust: ["Node.js", "Nginx", "Browsers"],
+  "Node.js": ["Express", "Docker", "Nginx", "Python", "Rust"],
+  Express: ["Node.js", "Docker", "Nginx"],
+  Nginx: ["Docker", "Express", "Node.js", "Next.js", "Browsers"],
+  Docker: ["Nginx", "Node.js", "Express", "Python", "Rust"],
+  Python: ["Node.js", "Docker", "Rust"],
+  Rust: ["Node.js", "Docker", "Nginx", "Browsers"],
   Browsers: ["Next.js", "React", "Rust"],
 };
 

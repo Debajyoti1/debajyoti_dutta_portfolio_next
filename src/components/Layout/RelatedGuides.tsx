@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { getAllBlogSummaries } from "@/lib/blogs";
+import { getAllBlogSummaries, getBlogHeroImage } from "@/lib/blogs";
 
 interface RelatedGuidesProps {
   slugs: string[];
@@ -35,10 +35,35 @@ const RelatedGuides: React.FC<RelatedGuidesProps> = ({
             gap: "1.25rem",
           }}
         >
-          {items.map((post) => (
+          {items.map((post) => {
+            const hero = getBlogHeroImage(post);
+            return (
             <article key={post.slug} className="ref-card" style={{ justifyContent: "space-between", gap: "0.85rem" }}>
               <div className="ref-card-accent-bar" aria-hidden="true" />
               <div>
+                <Link
+                  href={`/blog/${post.slug}/`}
+                  style={{
+                    display: "block",
+                    aspectRatio: "1200 / 630",
+                    overflow: "hidden",
+                    borderRadius: "0.7rem",
+                    border: "1px solid rgba(255, 255, 255, 0.06)",
+                    marginBottom: "0.95rem",
+                    background: "var(--bg-dark)",
+                  }}
+                  aria-label={post.title}
+                >
+                  <img
+                    src={hero.url}
+                    alt={hero.alt}
+                    width={hero.width}
+                    height={hero.height}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                  />
+                </Link>
                 <span
                   className="pill-tag"
                   style={{ borderColor: `${post.accentColor}55`, color: "var(--accent)" }}
@@ -71,7 +96,8 @@ const RelatedGuides: React.FC<RelatedGuidesProps> = ({
                 </Link>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

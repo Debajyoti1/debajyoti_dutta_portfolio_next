@@ -3,6 +3,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { BlogCategoryCount, BlogSummary } from "@/types/blog";
+import { getBlogHeroImage } from "@/types/blog";
 import styles from "./BlogSection.module.css";
 
 interface BlogSectionProps {
@@ -185,10 +186,27 @@ const BlogSection: React.FC<BlogSectionProps> = ({
         )}
 
         <div className={`${styles.grid} fade-up`}>
-          {renderedPosts.map((post) => (
+          {renderedPosts.map((post) => {
+            const hero = getBlogHeroImage(post);
+            return (
             <article key={post.slug} className={`ref-card ${styles.card}`}>
               <div className="ref-card-accent-bar" aria-hidden="true" />
               <div>
+                <Link
+                  href={`/blog/${post.slug}/`}
+                  className={styles.cardThumbWrap}
+                  aria-label={post.title}
+                >
+                  <img
+                    src={hero.url}
+                    alt={hero.alt}
+                    width={hero.width}
+                    height={hero.height}
+                    loading="lazy"
+                    decoding="async"
+                    className={styles.cardThumb}
+                  />
+                </Link>
                 <div className={styles.cardMetaTop}>
                   <span
                     className={styles.catBadge}
@@ -226,7 +244,8 @@ const BlogSection: React.FC<BlogSectionProps> = ({
                 </Link>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {showFilters && isFilteredMode && filteredPosts.length === 0 && !loadingIndex && (

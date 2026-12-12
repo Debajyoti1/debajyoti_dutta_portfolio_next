@@ -88,5 +88,7 @@
   "relatedPage": {
     "label": "See Career & Backend Experience",
     "href": "/experience/"
-  }
+  },
+  "image": "/images/blog/express-production-architecture-rbac-security.webp",
+  "imageAlt": "Express.js logo paired with Node.js, TypeScript, PostgreSQL, and Docker for production RBAC backend security — credit debajyotidutta.com"
 }

@@ -13,6 +13,8 @@ export function GET() {
     publishedAt: post.publishedAt,
     readingTimeMinutes: post.readingTimeMinutes,
     keywords: post.keywords,
+    image: post.image,
+    imageAlt: post.imageAlt,
   }));
 
   return Response.json(

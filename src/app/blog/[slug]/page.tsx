@@ -5,6 +5,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import {
   getAdjacentBlogSummaries,
   getBlogPostBySlug,
+  getBlogHeroImage,
   getBlogSlugs,
   getRelatedBlogSummaries,
 } from "@/lib/blogs";
@@ -30,6 +31,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     });
   }
 
+  const heroImage = getBlogHeroImage(post);
+
   return buildPageMetadata({
     title: post.seoTitle,
     description: post.seoDescription,
@@ -39,6 +42,10 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     modifiedTime: post.updatedAt,
     tags: post.keywords,
     keywords: post.keywords,
+    imageUrl: heroImage.url,
+    imageAlt: heroImage.alt,
+    imageWidth: heroImage.width,
+    imageHeight: heroImage.height,
   });
 }
 
@@ -70,6 +77,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { prev: prevPost, next: nextPost } = getAdjacentBlogSummaries(slug);
   const relatedPosts = getRelatedBlogSummaries(post, 2);
   const wordCount = countWords(post);
+  const heroImage = getBlogHeroImage(post);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -103,9 +111,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         copyrightHolder: { "@id": "https://debajyotidutta.com/#person" },
         image: {
           "@type": "ImageObject",
-          url: "https://debajyotidutta.com/images/debajyoti-dutta.webp",
-          width: 960,
-          height: 1050,
+          url: heroImage.absoluteUrl,
+          width: heroImage.width,
+          height: heroImage.height,
+          caption: heroImage.alt,
         },
       },
       {
@@ -192,6 +201,19 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <article className="section-dark" style={{ paddingTop: "2.5rem" }}>
         <div className="site-container">
           <div className={styles.articleShell}>
+            <figure className={styles.heroFigure}>
+              <img
+                src={heroImage.url}
+                alt={heroImage.alt}
+                width={heroImage.width}
+                height={heroImage.height}
+                decoding="async"
+                fetchPriority="high"
+                className={styles.heroImage}
+              />
+              <figcaption className={styles.heroCaption}>{heroImage.alt}</figcaption>
+            </figure>
+
             <div className={`${styles.articleHeaderCard} takeaways-speakable`}>
               <h2 className={styles.takeawaysHeading}>Key Engineering Takeaways</h2>
               <ul className={styles.takeawaysList}>

@@ -83,5 +83,7 @@
   "relatedPage": {
     "label": "Explore Enterprise Impact Metrics",
     "href": "/impact/"
-  }
+  },
+  "image": "/images/blog/why-nginx-is-faster-than-apache.webp",
+  "imageAlt": "Official Nginx hexagon logo compared against Apache feather logo illustrating event-driven vs MPM architecture — credit debajyotidutta.com"
 }

@@ -86,5 +86,10 @@
       "answer": "Ladybird focuses primarily on Linux and macOS desktop environments first as an open-source independent browser project."
     }
   ],
-  "relatedPage": { "label": "Read Next.js Core Web Vitals Guide", "href": "/blog/nextjs-app-router-seo-static-export-architecture/" }
+  "relatedPage": {
+    "label": "Read Next.js Core Web Vitals Guide",
+    "href": "/blog/nextjs-app-router-seo-static-export-architecture/"
+  },
+  "image": "/images/blog/chrome-vs-ladybird-browser-architecture-comparison.webp",
+  "imageAlt": "Google Chrome logo compared side by side with Ladybird browser emblem showing Blink/V8 vs LibWeb/LibJS — credit debajyotidutta.com"
 }

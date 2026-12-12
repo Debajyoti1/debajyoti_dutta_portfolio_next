@@ -89,5 +89,7 @@
   "relatedPage": {
     "label": "View Deployed Apps & Repos",
     "href": "/projects/"
-  }
+  },
+  "image": "/images/blog/nextjs-app-router-seo-static-export-architecture.webp",
+  "imageAlt": "Next.js logo connected with React, TypeScript, Nginx, and Chrome Web Vitals showing App Router SEO architecture — credit debajyotidutta.com"
 }

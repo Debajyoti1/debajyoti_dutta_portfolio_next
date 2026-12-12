@@ -89,5 +89,7 @@
   "relatedPage": {
     "label": "Test the Live Architecture Sandbox",
     "href": "/impact/#sandbox"
-  }
+  },
+  "image": "/images/blog/nodejs-api-latency-caching-event-loop.webp",
+  "imageAlt": "Node.js official logo surrounded by Redis, MongoDB, PostgreSQL, and Express showing database indexing and caching patterns — credit debajyotidutta.com"
 }

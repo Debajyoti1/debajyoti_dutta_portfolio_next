@@ -91,5 +91,7 @@
   "relatedPage": {
     "label": "Simulate Worker Crashes in Sandbox",
     "href": "/impact/#sandbox"
-  }
+  },
+  "image": "/images/blog/express-nodejs-single-process-event-loop-choking.webp",
+  "imageAlt": "Express.js and Node.js official logos illustrating scaling past single-process event loop bottlenecks — credit debajyotidutta.com"
 }

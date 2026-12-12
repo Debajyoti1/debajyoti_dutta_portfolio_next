@@ -90,5 +90,7 @@
   "relatedPage": {
     "label": "Inspect Rust Projects on Portfolio",
     "href": "/projects/"
-  }
+  },
+  "image": "/images/blog/why-rust-competes-with-cpp-linux-kernel.webp",
+  "imageAlt": "Official Rust gear logo, C++ logo, and Linux mascot logo illustrating Rust systems adoption in the Linux kernel — credit debajyotidutta.com"
 }

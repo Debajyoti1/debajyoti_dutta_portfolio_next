@@ -84,5 +84,7 @@
   "relatedPage": {
     "label": "See Multi-Runtime API Benchmark Repos",
     "href": "/projects/"
-  }
+  },
+  "image": "/images/blog/python-vs-nodejs-performance-benchmark-comparison.webp",
+  "imageAlt": "Official Python logo compared side by side against official Node.js logo for backend performance benchmarks — credit debajyotidutta.com"
 }

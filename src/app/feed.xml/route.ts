@@ -1,4 +1,4 @@
-import { getAllBlogSummaries } from "@/lib/blogs";
+import { getAllBlogSummaries, getBlogHeroImage } from "@/lib/blogs";
 
 export const dynamic = "force-static";
 
@@ -20,6 +20,7 @@ export function GET() {
   const itemsXml = sorted
     .map((post) => {
       const link = `${SITE_URL}/blog/${post.slug}/`;
+      const hero = getBlogHeroImage(post);
       const pubDate = new Date(`${post.publishedAt}T00:00:00Z`).toUTCString();
       const categories = [post.category, ...post.keywords]
         .map((c) => `      <category>${escapeXml(c)}</category>`)
@@ -32,13 +33,14 @@ export function GET() {
       <description>${escapeXml(post.seoDescription)}</description>
       <pubDate>${pubDate}</pubDate>
       <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="${escapeXml(hero.absoluteUrl)}" medium="image" width="${hero.width}" height="${hero.height}" />
 ${categories}
     </item>`;
     })
     .join("\n");
 
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Debajyoti Dutta — Full Stack &amp; Systems Engineering Blog</title>
     <link>${SITE_URL}/blog/</link>

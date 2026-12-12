@@ -12,6 +12,10 @@ interface PageSeoOptions {
   publishedTime?: string;
   modifiedTime?: string;
   tags?: string[];
+  imageUrl?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
 }
 
 export function buildPageMetadata({
@@ -23,9 +27,20 @@ export function buildPageMetadata({
   publishedTime,
   modifiedTime,
   tags,
+  imageUrl,
+  imageAlt,
+  imageWidth = 960,
+  imageHeight = 1050,
 }: PageSeoOptions): Metadata {
   const canonicalUrl = `${SITE_URL}${path}`;
   const fullTitle = `${title} | Debajyoti Dutta`;
+  const resolvedImage = imageUrl
+    ? imageUrl.startsWith("http")
+      ? imageUrl
+      : `${SITE_URL}${imageUrl}`
+    : OG_IMAGE;
+  const resolvedAlt =
+    imageAlt ?? "Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer";
 
   return {
     title,
@@ -54,10 +69,10 @@ export function buildPageMetadata({
         : {}),
       images: [
         {
-          url: OG_IMAGE,
-          alt: "Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer",
-          width: 960,
-          height: 1050,
+          url: resolvedImage,
+          alt: resolvedAlt,
+          width: imageWidth,
+          height: imageHeight,
           type: "image/webp",
         },
       ],
@@ -66,7 +81,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [OG_IMAGE],
+      images: [resolvedImage],
     },
   };
 }
