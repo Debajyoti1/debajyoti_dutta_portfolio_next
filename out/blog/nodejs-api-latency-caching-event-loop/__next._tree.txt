@@ -3,4 +3,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"nodejs-api-latency-caching-event-loop","s":["page","search-index.json"]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":64,"c":"$Q2"}]]
-0:{"b":"3RptttWMMNQKz9_fymcNY","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"wm6F2Pih2kGS7W4IklzSR","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import Navbar from "@/components/NavBar/Navbar";
+import RouteProgress from "@/components/Layout/RouteProgress";
 import SiteFooter from "@/components/Layout/SiteFooter";
 import SvgSprite from "@/components/Layout/SvgSprite";
 import { siteContact, siteLinks } from "@/data/siteLinks";
@@ -61,6 +62,7 @@ const SiteShell: React.FC<SiteShellProps> = ({ children }) => {
 
   return (
     <>
+      <RouteProgress />
       <SvgSprite />
       <a href="#main-content" className="skip-link">
         Skip to main content
