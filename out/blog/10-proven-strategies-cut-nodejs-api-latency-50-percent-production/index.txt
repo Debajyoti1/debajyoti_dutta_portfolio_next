@@ -14,7 +14,7 @@ b:X
 e:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lf","p":false,"v":null}}]]
 c:[["children",{"s":{"n":"slug","t":"d","k":"10-proven-strategies-cut-nodejs-api-latency-50-percent-production","s":["page","search-index.json"]},"h":512,"d":{"r":"$Ld","p":false,"v":"$b"},"c":"$Qe"}]]
 9:[["children",{"s":"blog","h":512,"d":{"r":"$La","p":false,"v":"$b"},"c":"$Qc"}]]
-0:{"P":null,"c":["","blog","10-proven-strategies-cut-nodejs-api-latency-50-percent-production",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","style","0",{"nonce":"$undefined","precedence":"next","href":"/_next/static/chunks/177i2pbfenyp5.css","children":"$2"}],"$L3","$L4","$L5","$L6","$L7"],"$L8"]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":"$L10","p":false,"v":null}},"m":"$undefined","G":["$15",["$L16","$L17"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"E7E7pkVyHAc_SfDeH0JTR"}
+0:{"P":null,"c":["","blog","10-proven-strategies-cut-nodejs-api-latency-50-percent-production",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","style","0",{"nonce":"$undefined","precedence":"next","href":"/_next/static/chunks/177i2pbfenyp5.css","children":"$2"}],"$L3","$L4","$L5","$L6","$L7"],"$L8"]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":"$L10","p":false,"v":null}},"m":"$undefined","G":["$15",["$L16","$L17"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"0SNPCz-aG6H1tG6zg3jYe"}
 1b:I[39756,["$11","$12","$13","$14"],"default"]
 1c:I[37457,["$11","$12","$13","$14"],"default"]
 20:"ViewportBoundary"
