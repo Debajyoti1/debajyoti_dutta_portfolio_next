@@ -4,7 +4,7 @@
   "accentColor": "#3A86FF",
   "featured": true,
   "title": "Exploring the Benefits of Containerization with Docker for Full Stack Developers",
-  "seoTitle": "Benefits of Containerization with Docker for Full Stack Devs",
+  "seoTitle": "Docker Containerization for Full Stack",
   "excerpt": "How Docker containerization transforms full stack workflows: environment parity across Node.js, Next.js, Python & PostgreSQL, single-command Compose stacks, lean multi-stage images, Nginx multi-app routing, and predictable CI/CD rollbacks.",
   "seoDescription": "Explore how Docker containerization benefits full stack developers: consistent environments, multi-stage builds, Compose microservices, Nginx routing & CI/CD.",
   "publishedAt": "2026-12-12",

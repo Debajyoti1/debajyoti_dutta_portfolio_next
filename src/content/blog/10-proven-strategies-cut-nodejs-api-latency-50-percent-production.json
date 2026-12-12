@@ -4,7 +4,7 @@
   "accentColor": "#FB5607",
   "featured": true,
   "title": "10 Proven Strategies to Cut Node.js API Latency by 50% in Production",
-  "seoTitle": "10 Proven Strategies to Cut Node.js API Latency by 50%",
+  "seoTitle": "Cut Node.js API Latency 50%: 10 Fixes",
   "excerpt": "A complete 10-part production playbook for halving Node.js p95/p99 API latency: event loop delay profiling, Promise.all concurrency, SQL/Mongo connection pooling, L1+Redis caching, HTTP keep-alive, worker_threads, fast-json-stringify, edge TLS offload, container-aware scaling, and async pino logging.",
   "seoDescription": "Cut Node.js API p95/p99 latency by 50% in production: event loop profiling, connection pooling, L1+Redis caching, HTTP keep-alive, fast serialization & queues.",
   "publishedAt": "2026-12-11",

@@ -4,7 +4,7 @@
   "accentColor": "#8338EC",
   "featured": true,
   "title": "Mastering Microservices with Node.js, Express, and Docker: Best Practices",
-  "seoTitle": "Mastering Microservices: Node.js, Express & Docker Guide",
+  "seoTitle": "Node.js, Express & Docker Microservices",
   "excerpt": "Architectural blueprint for production Node.js, Express, and Docker microservices: bounded contexts, database-per-service isolation, API gateway routing, transactional outbox queues, circuit breakers, correlation-ID tracing, and graceful container shutdown.",
   "seoDescription": "Master microservices with Node.js, Express & Docker: service boundaries, DB isolation, API gateway, async queues, circuit breakers & graceful shutdown.",
   "publishedAt": "2026-12-12",

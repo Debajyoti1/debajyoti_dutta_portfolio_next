@@ -1,21 +1,39 @@
-# Blog Authoring, Hero Image & SEO Playbook (`debajyotidutta.com`)
+# Blog Authoring, Hero Image & Top-1 SEO Playbook (`debajyotidutta.com`)
 
-Follow this checklist whenever creating a new engineering article for **Debajyoti Dutta** (`debajyotidutta.com`) so every post launches with maximum technical depth, logo-branded artwork, internal link equity, structured JSON-LD, and zero SEO regressions.
+Follow this checklist whenever creating or updating an engineering article for **Debajyoti Dutta** (`debajyotidutta.com`) so every post hits maximum technical depth, passes strict SERP pixel budgets (`< 580px` title), carries technology-branded `1200×630` artwork, and maximizes Google Search + Discover ranking signals.
 
 ---
 
-## 1. Pre-Flight Keyword & Cannibalization Check
-Before choosing a slug or title:
-1. List all existing posts in `src/content/blog/*.json` and check their `slug`, `title`, `seoTitle`, and `keywords`.
-2. Ensure the new post targets a **distinct search intent** rather than duplicating an existing post's primary keyword cluster.
-3. Choose a clean, lowercase, hyphenated slug (`src/content/blog/<slug>.json`) matching the core keyword phrase without dates or stop-word bloat.
-4. Keep identity consistent everywhere:
+## 1. Search Intent, Keyword Selection & Non-Cannibalization
+1. **Audit existing posts first**: Inspect `src/content/blog/*.json` (`slug`, `title`, `seoTitle`, `keywords`) so no two articles compete for the exact same primary search intent.
+2. **Pick one primary query + 4 supporting long-tail terms**:
+   - Target specific developer pain points, architecture trade-offs, benchmarks, or comparisons (e.g., *Node.js API tail latency*, *Nginx vs Apache*, *Docker multi-stage builds*).
+   - Keep the URL slug short, clean, lowercase, hyphenated, and front-loaded with the main topic (`src/content/blog/<slug>.json`). Remove unnecessary filler words when possible while matching search intent.
+3. **Strict Brand & Identity Hygiene**:
    - Use **`Debajyoti Dutta`** and **`https://debajyotidutta.com/`**.
-   - **Never** include `@debajyotidutta` or reference deprecated `DebajyotiDuttaResume.pdf` (only use `/docs/DebajyotiDutta_MERN_React_Node.pdf` if linking a resume).
+   - **Never** include `@debajyotidutta` or deprecated `DebajyotiDuttaResume.pdf` anywhere in article text, alt tags, code snippets, or links (only use `/docs/DebajyotiDutta_MERN_React_Node.pdf` for resume references).
 
 ---
 
-## 2. Author the Blog JSON (`src/content/blog/<slug>.json`)
+## 2. Hard SERP Metadata & Pixel-Budget Rules (CRITICAL)
+
+### Page Title MUST Stay Shorter Than `580px`
+In `src/app/layout.tsx`, `metadata.title.template` automatically appends `" | Debajyoti Dutta"` (`+18 chars`, ~`155–165px` in Google's 20px Arial desktop SERP font) onto every article's `seoTitle`.
+
+- **Fail rule**: Never let the **rendered `<title>`** (`seoTitle + " | Debajyoti Dutta"`) reach or exceed **`580px`** (~60–62+ total characters—688px overflows and gets truncated by Google!).
+- **Target budget**:
+  - Keep **`seoTitle` <= 38–42 characters** (target **30–40 characters**).
+  - Final `<title>` should stay **<= 56–59 total characters** and **< 550px** (`~460px–545px` target buffer).
+  - Remember proportional characters matter: wide letters (`W`, `M`, `m`, `w`, `&`) cost ~`13–16px`, while `i`, `l`, `t`, `.`, `:` cost ~`4.5–6.5px`.
+- **Front-load the keyword**: Put the primary topic/tech + benefit or number at the very start of `seoTitle` (e.g., `Docker Containerization for Full Stack`, `Cut Node.js API Latency 50%: 10 Fixes`), while keeping the full descriptive headline in the on-page **`title`** (`<h1>`).
+
+### Meta Description & Slug Rules
+- **`seoDescription`**: **135–158 characters** (`<= ~920px`). Include primary keyword + concrete metrics/outcomes + CTA curiosity hook without duplicating `title` verbatim.
+- **No duplicate H1s**: Only `post.title` renders `<h1>`; every section inside `post.sections` renders `<h2>`.
+
+---
+
+## 3. Author High-E-E-A-T Content (`src/content/blog/<slug>.json`)
 Conform strictly to `BlogPost` in `src/types/blog.ts`:
 
 ```json
@@ -24,110 +42,111 @@ Conform strictly to `BlogPost` in `src/types/blog.ts`:
   "category": "Node.js",
   "accentColor": "#3A86FF",
   "featured": true,
-  "title": "Full Article H1 Title",
-  "seoTitle": "Concise SERP Title Under ~60 Chars",
-  "excerpt": "Compelling 1–2 sentence card summary (140–220 chars).",
-  "seoDescription": "Crisp meta description under ~158 chars with primary & secondary keywords.",
+  "title": "Full Comprehensive Article H1 Title",
+  "seoTitle": "Short SERP Title (<= 40 Chars!)",
+  "excerpt": "Compelling 1–2 sentence card summary (140–210 chars).",
+  "seoDescription": "Crisp 135–158 char meta description with main keyword and measurable value.",
   "publishedAt": "YYYY-MM-DD",
   "updatedAt": "YYYY-MM-DD",
   "readingTimeMinutes": 15,
   "keywords": [
-    "primary target keyword",
-    "secondary architectural keyword",
-    "stack or comparison keyword",
+    "primary exact-match keyword",
+    "secondary architecture keyword",
+    "framework or comparison keyword",
     "long-tail production phrase",
-    "benchmark or best-practices keyword"
+    "benchmark or best-practices term"
   ],
   "image": "/images/blog/your-keyword-focused-slug.webp",
-  "imageAlt": "Descriptive alt naming visible tech logos & topic — credit debajyotidutta.com",
+  "imageAlt": "Visible official tech logos + topic description — credit debajyotidutta.com",
   "takeaways": [
     "4 scannable key engineering takeaways (feeds SpeakableSpecification JSON-LD)"
   ],
   "sections": [
     {
       "id": "kebab-case-anchor",
-      "heading": "Clear H2 Section Heading",
+      "heading": "Clear Question/Problem or Numbered H2 Heading",
       "paragraphs": [
-        "Deep technical explanation grounded in production architecture, root causes, and trade-offs."
+        "Deep production-grounded explanation covering root causes, benchmarks, edge cases, and architectural trade-offs."
       ],
-      "bullets": ["Concrete actionable practices or checklist points"],
+      "bullets": ["Actionable engineering rules, thresholds, or pitfalls to avoid"],
       "code": {
         "language": "ts",
-        "caption": "Short descriptive caption for the snippet",
-        "snippet": "Production-quality code example or architectural table"
+        "caption": "Descriptive caption explaining the production pattern",
+        "snippet": "Copy-ready code, SQL query, Dockerfile, Nginx config, or comparison table"
       }
     }
   ],
   "faqs": [
     {
-      "question": "Real developer question matching search queries?",
-      "answer": "Direct, accurate, authoritative answer (rendered as FAQPage JSON-LD)."
+      "question": "Exact Google People-Also-Ask style question?",
+      "answer": "Concise, self-contained 2–4 sentence expert answer (emits FAQPage JSON-LD)."
     }
   ],
   "relatedPage": {
-    "label": "Relevant Portfolio CTA",
+    "label": "Relevant Portfolio Case Study / Projects CTA",
     "href": "/projects/"
   }
 }
 ```
 
-### Content & SEO Quality Targets
-- **Accent colors** (Coolors Obsidian Spectrum): `#FFBE0B` (amber), `#FB5607` (orange), `#FF006E` (magenta), `#8338EC` (violet), `#B689FA` (light violet), `#3A86FF` (azure).
-- **Word depth**: Aim for **1,200–2,200+ prose words** across **6–12 sections** plus copy-ready production code blocks (`ts`, `nginx`, `dockerfile`, `yaml`, `bash`, `rust`, `python`, `text`) and comparison tables.
-- **FAQs**: Include **4–6 specific Q&As** — these automatically populate `FAQPage` JSON-LD on `/blog/<slug>/`.
-- **Category clusters**: If introducing a **new** `category`, register its related categories inside `CLUSTER_AFFINITY` in `src/lib/blogs.ts`.
+### Content Quality Signals to Rank #1
+- **Depth & Structure**: Aim for **1,300–2,200+ prose words** across **6–12 sections** (`<h2>`), with scannable paragraphs, bullet lists, production code snippets (`ts`, `nginx`, `dockerfile`, `yaml`, `bash`, `rust`, `python`, `text`), and ASCII/text comparison matrices.
+- **First-Hand Experience (E-E-A-T)**: Connect technical trade-offs to real production scenarios (e.g., handling `20K–50K` concurrent users, `~50%` latency wins, container CPU/cgroup limits, `SIGTERM` draining, stampede protection, exact tool versions) rather than generic textbook summaries.
+- **Zero fluff**: Every section must teach concrete production mechanics; end with **4–6 targeted FAQs** matching real "People Also Ask" developer queries (`FAQPage` schema).
+- **Accent palette** (Coolors Obsidian Spectrum): `#FFBE0B`, `#FB5607`, `#FF006E`, `#8338EC`, `#B689FA`, `#3A86FF`.
 
 ---
 
-## 3. Generate the Technology-Branded `1200×630` WebP Hero Image
-Every blog post must have a dedicated `1200×630` raster WebP saved at:
-`public/images/blog/<slug>.webp` (size target `< 100 KB`, matching `BlogPost.image` & `TechArticle.image` `1200×630` OpenGraph / Google Discover specs).
+## 4. Generate Technology-Branded `1200×630` WebP Hero Images
+Every article must have a unique, fast-loading **`1200×630` WebP** hero image saved at `public/images/blog/<slug>.webp` (`< 100 KB` target) so the page qualifies for Google Discover (`>= 1200px` wide + `max-image-preview:large`), visual SERP thumbnails, and branded social sharing cards.
 
-1. **Optional 3D Dark Backdrop**: Generate a 16:9 dark obsidian (`#0D0C12`) architectural background illustration with **zero baked-in text/letters/watermarks** via the `image-generator` subagent (saved as `.jpg`/`.png` in scratch/artifacts). If image generation hits quota, `scripts/generate-blog-hero.mjs` automatically renders a matching dark gradient grid backdrop.
-2. **Composite Official Brand Logos + `debajyotidutta.com` Credit**:
-   Create a temporary config JSON in conversation `scratch/` (not committed to the repo) selecting one of three layouts supported by `scripts/generate-blog-hero.mjs`:
-   - **`hub`**: One main tech logo center + up to 4 satellite stack logos (`Node.js` + `Redis`, `PostgreSQL`, `Fastify`, `Nginx`).
-   - **`compare`**: Side-by-side `VS` / `->` comparison (`Python` vs `Node.js`, `Nginx` vs `Apache`, `Chrome` vs `Ladybird`).
-   - **`trio`**: Three connected pipeline medallions (`Node.js` → `Express` → `Docker`, or `Rust` → `C++` → `Linux Kernel`).
-   Use exact icon export names from `react-icons/si` (`SiNodedotjs`, `SiExpress`, `SiDocker`, `SiNginx`, `SiApache`, `SiPython`, `SiRust`, `SiLinux`, `SiCplusplus`, `SiReact`, `SiNextdotjs`, `SiRedux`, `SiTypescript`, `SiPostgresql`, `SiMongodb`, `SiRedis`, `SiFastify`, `SiGooglechrome`, etc.).
-3. **Run the generator**:
+1. **Optional 3D Dark Backdrop**: Generate a 16:9 dark obsidian (`#0D0C12`) technical editorial backdrop with **no embedded text, letters, or watermarks** via the `image-generator` subagent. (If quota-limited, `scripts/generate-blog-hero.mjs` automatically renders a matching dark obsidian grid backdrop.)
+2. **Composite Official Tech Brand Logos + `debajyotidutta.com` Credit**:
+   Create a temporary config JSON in conversation `scratch/` (not committed to git) selecting one of 3 layouts in `scripts/generate-blog-hero.mjs`:
+   - **`hub`**: Central primary stack logo (`SiNodedotjs`, `SiDocker`, `SiReact`, `SiNginx`, `SiNextdotjs`, `SiRedux`, `SiExpress`) flanked by 4 satellite ecosystem icons (`SiRedis`, `SiPostgresql`, `SiMongodb`, `SiTypescript`, `SiFastify`, `SiLinux`).
+   - **`compare`**: Side-by-side `VS` / `->` architectural comparison (`SiPython` vs `SiNodedotjs`, `SiNginx` vs `SiApache`, `SiGooglechrome` vs Ladybird custom emblem).
+   - **`trio`**: Connected 3-node pipeline (`SiNodedotjs` → `SiExpress` → `SiDocker`, or `SiRust` → `SiCplusplus` → `SiLinux`).
+   Every generated WebP automatically embeds:
+   - Official brand vector logos from `react-icons/si`
+   - Top category pill + short centerpiece headline banner
+   - Bottom-left **`Written by Debajyoti Dutta`** author pill
+   - Bottom-right **`debajyotidutta.com`** credit badge
+3. **Run generator**:
    ```bash
    node scripts/generate-blog-hero.mjs --config /path/to/scratch/hero-config.json
    ```
-   This outputs `public/images/blog/<slug>.webp` at exact `1200×630` with the top accent spectrum, category pill, official tech logos, clean headline banner, **`Written by Debajyoti Dutta`**, and **`debajyotidutta.com`** credit badge.
-4. **Visually inspect** the generated `.webp` file before building to confirm crisp alignment, zero text collisions, and readable `debajyotidutta.com` branding.
+4. **Visual QA**: Open `public/images/blog/<slug>.webp` with `read_file` to verify crisp alignment, zero text overlaps, authentic tech logos, and readable `debajyotidutta.com` branding.
+5. **Descriptive `alt` & `<figcaption>`**: Write a keyword-rich `imageAlt` naming the visible tech logos, the architectural subject, and `credit debajyotidutta.com`.
 
 ---
 
-## 4. Update Internal Links, `llms.txt` & GitHub Profile
-What updates **automatically** on build vs what must be synced manually:
+## 5. Topic Clusters, Internal Link Equity & Off-Page Amplification
+What updates **automatically** on build vs what you update manually:
 
-### Automatically Updated on `npm run build`
-- `out/blog/<slug>/index.html` (`<title>`, `<meta description>`, `rel="canonical"`, OpenGraph/Twitter `1200×630` WebP, `TechArticle` + `FAQPage` + `BreadcrumbList` JSON-LD, rendered `<figure>` hero image with `fetchPriority="high"`)
-- `out/sitemap.xml` (includes `/blog/<slug>/`, `<image:image>`, and any new `/blog/page/<N>/` page when total posts cross multiples of `BLOG_PAGE_SIZE = 12`)
-- `out/feed.xml` (RSS 2.0 + `<media:content>` hero image)
-- `out/blog/search-index.json` (client-side blog filter/search index)
-- `out/blog/` archive & pagination pages (`/blog/page/1/`, `/blog/page/2/`, etc.)
+### Auto-Generated on `npm run build`
+- `out/blog/<slug>/index.html`: `<title>`, `<meta description>`, `rel="canonical"`, `1200×630` OpenGraph/Twitter meta, `TechArticle` + `SpeakableSpecification` + `FAQPage` + `BreadcrumbList` JSON-LD, and semantic `<figure>` (`fetchPriority="high"`, explicit `width={1200} height={630}`).
+- `out/sitemap.xml`: Article URL, `<lastmod>`, and `<image:image><image:loc>` entry (plus `/blog/page/<N>/` pagination URLs every 12 posts).
+- `out/feed.xml`: RSS 2.0 entry with `<media:content>` hero image.
+- `out/blog/search-index.json` & `/blog/` archive/pagination views.
 
-### Manual Sync Checklist
-1. **`public/llms.txt`**: Add the new article under `## Featured Engineering Articles`.
-2. **Relevant Subpage `RelatedGuides`**: Add the new slug to the most topically aligned page (`src/app/about/page.tsx`, `src/app/impact/page.tsx`, `src/app/projects/page.tsx`, `src/app/experience/page.tsx`, `src/app/links/page.tsx`, or `src/app/contact/page.tsx`) and optionally `src/components/Layout/SiteFooter.tsx` for sitewide internal link equity.
-3. **GitHub Profile Repository (`Debajyoti1/Debajyoti1`)**:
-   - Update `README.md` (`Engineering_Blog-<total>_Deep_Dives` Shields.io badge + article link in the appropriate topic row).
-   - Verify the updated Shields.io badge URL returns `HTTP 200`, then commit and push to `origin main`.
+### Manual Internal & External Link Checklist
+1. **Cluster Affinity (`src/lib/blogs.ts`)**: If adding a new `category`, register bidirectional links in `CLUSTER_AFFINITY`.
+2. **`public/llms.txt`**: Add the new article under `## Featured Engineering Articles`.
+3. **Contextual Hub Links**: Link the new slug inside `RelatedGuides` on the most relevant portfolio pages (`/about/`, `/impact/`, `/projects/`, `/experience/`, `/links/`, `/contact/`) and optionally feature top pillar posts in `src/components/Layout/SiteFooter.tsx`.
+4. **GitHub Profile Authority (`Debajyoti1/Debajyoti1`)**: Add the post link in `README.md`, bump the `Engineering_Blog-<N>_Deep_Dives` Shields.io badge (verify `HTTP 200`), and push to `main`.
+5. **External Authority Syndication (After Deploy)**: Cross-post condensed summaries on **Dev.to**, **Hashnode**, and **Medium** with **`rel="canonical"`** strictly pointing to `https://debajyotidutta.com/blog/<slug>/`.
 
 ---
 
-## 5. Build & Verification Before Deploy
-Run from `/Users/debajyotidutta/Github/personal/debajyoti_dutta_portfolio_next`:
+## 6. Mandatory Pre-Deploy Verification
+Always run all three checks before deploying `out/`:
 
 ```bash
-npx tsc --noEmit && npm run build
+npx tsc --noEmit && npm run build && node scripts/verify-blog-seo.mjs
 ```
 
-Verify in `out/`:
-1. `out/images/blog/<slug>.webp` exists and is `< 100 KB`.
-2. `out/sitemap.xml` contains both `/blog/<slug>/` and `/images/blog/<slug>.webp`.
-3. `out/feed.xml`, `out/blog/search-index.json`, and `out/llms.txt` contain the new slug.
-4. Rendered `out/blog/<slug>/index.html` contains `<title>`, `rel="canonical"`, `og:image` (`width="1200"`), `TechArticle`, `FAQPage`, `<figure>` hero image, and zero `@debajyotidutta` or deprecated `DebajyotiDuttaResume.pdf` references.
-5. After deploying `out/` to `https://debajyotidutta.com/`, request indexing for the new URL in Google Search Console (and optionally cross-post an excerpt on Dev.to / Hashnode / Medium with `rel="canonical"` pointing to `https://debajyotidutta.com/blog/<slug>/`).
+Confirm:
+1. **Zero pages exceed `580px` `<title>` width** (`verify-blog-seo.mjs` fails automatically if any rendered `<title>` is `>= 580px`).
+2. `meta description <= 165 chars`, `rel="canonical"` present with trailing slash, `TechArticle` + `FAQPage` JSON-LD present, and hero WebP `< 140 KB` exists for every blog post.
+3. Zero `@debajyotidutta` or `DebajyotiDuttaResume` strings anywhere in `out/`.
+4. Deploy `out/` to `https://debajyotidutta.com/`, then submit the new article URL (and updated `sitemap.xml` if needed) in Google Search Console.
