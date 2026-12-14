@@ -80,10 +80,10 @@ export const metadata: Metadata = {
     alternateLocale: "en_IN",
     images: [
       {
-        url: "https://debajyotidutta.com/images/debajyoti-dutta.webp",
-        alt: "Debajyoti Dutta — Senior Full Stack Developer",
-        width: 960,
-        height: 1050,
+        url: "https://debajyotidutta.com/images/og-debajyoti-dutta.webp",
+        alt: "Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer (debajyotidutta.com)",
+        width: 1200,
+        height: 630,
         type: "image/webp",
       },
     ],
@@ -93,7 +93,7 @@ export const metadata: Metadata = {
     title: "Debajyoti Dutta (debajyotidutta) — Senior Full Stack Engineer",
     description:
       "5+ years building full-stack MERN/PERN systems, React Native apps & cloud infrastructure. ~50% API latency reduction. 3x Azure Certified.",
-    images: ["https://debajyotidutta.com/images/debajyoti-dutta.webp"],
+    images: ["https://debajyotidutta.com/images/og-debajyoti-dutta.webp"],
   },
   alternates: {
     canonical: "https://debajyotidutta.com/",

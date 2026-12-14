@@ -40,9 +40,9 @@ export default function AboutPage() {
         mainEntity: { "@id": "https://debajyotidutta.com/#person" },
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: "https://debajyotidutta.com/images/debajyoti-dutta.webp",
-          width: 960,
-          height: 1050,
+          url: "https://debajyotidutta.com/images/og-debajyoti-dutta.webp",
+          width: 1200,
+          height: 630,
         },
         speakable: {
           "@type": "SpeakableSpecification",

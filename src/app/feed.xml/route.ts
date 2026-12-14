@@ -49,7 +49,7 @@ ${categories}
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     <image>
-      <url>${SITE_URL}/images/debajyoti-dutta.webp</url>
+      <url>${SITE_URL}/images/og-debajyoti-dutta.webp</url>
       <title>Debajyoti Dutta — Engineering Blog</title>
       <link>${SITE_URL}/blog/</link>
     </image>

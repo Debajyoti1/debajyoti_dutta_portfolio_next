@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 const SITE_URL = "https://debajyotidutta.com";
-const OG_IMAGE = `${SITE_URL}/images/debajyoti-dutta.webp`;
+const OG_IMAGE = `${SITE_URL}/images/og-debajyoti-dutta.webp`;
 
 interface PageSeoOptions {
   title: string;
@@ -29,8 +29,8 @@ export function buildPageMetadata({
   tags,
   imageUrl,
   imageAlt,
-  imageWidth = 960,
-  imageHeight = 1050,
+  imageWidth = 1200,
+  imageHeight = 630,
 }: PageSeoOptions): Metadata {
   const canonicalUrl = `${SITE_URL}${path}`;
   const fullTitle = `${title} | Debajyoti Dutta`;

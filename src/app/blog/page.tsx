@@ -5,6 +5,7 @@ import BlogSection from "@/components/Blog/BlogSection";
 import {
   BLOG_PAGE_SIZE,
   getBlogCategoryCounts,
+  getBlogHeroImage,
   getBlogPostsPage,
 } from "@/lib/blogs";
 
@@ -46,26 +47,29 @@ export default function BlogIndexPage() {
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         inLanguage: "en-US",
         dateModified: `${latestModified}T00:00:00Z`,
-        blogPost: pageData.items.map((post) => ({
-          "@type": "TechArticle",
-          headline: post.title,
-          description: post.seoDescription,
-          url: `https://debajyotidutta.com/blog/${post.slug}/`,
-          mainEntityOfPage: `https://debajyotidutta.com/blog/${post.slug}/`,
-          datePublished: `${post.publishedAt}T00:00:00Z`,
-          dateModified: `${post.updatedAt}T00:00:00Z`,
-          timeRequired: `PT${post.readingTimeMinutes}M`,
-          articleSection: post.category,
-          keywords: post.keywords.join(", "),
-          author: { "@id": "https://debajyotidutta.com/#person" },
-          publisher: { "@id": "https://debajyotidutta.com/#person" },
-          image: {
-            "@type": "ImageObject",
-            url: "https://debajyotidutta.com/images/debajyoti-dutta.webp",
-            width: 960,
-            height: 1050,
-          },
-        })),
+        blogPost: pageData.items.map((post) => {
+          const hero = getBlogHeroImage(post);
+          return {
+            "@type": "TechArticle",
+            headline: post.title,
+            description: post.seoDescription,
+            url: `https://debajyotidutta.com/blog/${post.slug}/`,
+            mainEntityOfPage: `https://debajyotidutta.com/blog/${post.slug}/`,
+            datePublished: `${post.publishedAt}T00:00:00Z`,
+            dateModified: `${post.updatedAt}T00:00:00Z`,
+            timeRequired: `PT${post.readingTimeMinutes}M`,
+            articleSection: post.category,
+            keywords: post.keywords.join(", "),
+            author: { "@id": "https://debajyotidutta.com/#person" },
+            publisher: { "@id": "https://debajyotidutta.com/#person" },
+            image: {
+              "@type": "ImageObject",
+              url: hero.absoluteUrl,
+              width: hero.width,
+              height: hero.height,
+            },
+          };
+        }),
       },
       {
         "@type": "BreadcrumbList",
