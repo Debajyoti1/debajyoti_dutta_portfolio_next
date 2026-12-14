@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     username: "debajyoti1",
     gender: "male",
     url: "https://debajyotidutta.com/",
-    title: "Debajyoti Dutta (debajyotidutta) — Senior Full Stack Engineer",
+    title: "Debajyoti Dutta — Senior Full Stack & Cloud Engineer",
     description:
       "5+ years building scalable full-stack web, mobile, and cloud systems serving 50K+ users. Reduced API latency by ~50%. 3x Microsoft Azure Certified.",
     siteName: "Debajyoti Dutta",
@@ -90,7 +90,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Debajyoti Dutta (debajyotidutta) — Senior Full Stack Engineer",
+    title: "Debajyoti Dutta — Senior Full Stack & Cloud Engineer",
     description:
       "5+ years building full-stack MERN/PERN systems, React Native apps & cloud infrastructure. ~50% API latency reduction. 3x Azure Certified.",
     images: ["https://debajyotidutta.com/images/og-debajyoti-dutta.webp"],
