@@ -1,0 +1,169 @@
+{
+  "slug": "docker-compose-health-checks-explained",
+  "category": "Docker",
+  "accentColor": "#FF006E",
+  "featured": true,
+  "title": "Docker Compose Health Checks Explained: Reliable Startup, Probes & Patterns",
+  "seoTitle": "Docker Compose Health Checks Explained",
+  "excerpt": "Stop race-condition API crashes on startup. Learn how Docker Compose healthcheck states work, wire condition: service_healthy cleanly, write curl-free Node/Python probes, tune start_period, and debug unhealthy containers.",
+  "seoDescription": "Master Docker Compose health checks: service_healthy ordering, Postgres/Redis/Node probes without curl, start_period tuning, and debugging.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "readingTimeMinutes": 16,
+  "keywords": [
+    "Docker Compose health check explained",
+    "depends_on condition service_healthy",
+    "Docker healthcheck without curl Node.js",
+    "PostgreSQL Redis Docker healthcheck",
+    "Docker Compose start_period start_interval"
+  ],
+  "image": "/images/blog/docker-compose-health-checks-explained.webp",
+  "imageAlt": "Official Docker logo linked with PostgreSQL, Redis, MongoDB, and Node.js service health check nodes — credit debajyotidutta.com",
+  "takeaways": [
+    "Plain depends_on in Docker Compose only waits for container PID startup, not database recovery or TCP readiness — causing ECONNREFUSED crash loops on cold boots.",
+    "Pairing healthcheck definitions with depends_on: condition: service_healthy guarantees PostgreSQL, Redis, and MongoDB accept authenticated connections before Node.js or Python APIs start.",
+    "Slim and distroless containers omit curl and wget; use native one-liners like node -e fetch(...) or built-in CLI tools (pg_isready, redis-cli ping) to keep images minimal.",
+    "Docker Compose monitors health status but does not automatically restart unhealthy containers; use explicit restart loops or Swarm/healthcheck-aware orchestrators alongside JSON log debugging."
+  ],
+  "sections": [
+    {
+      "id": "why-plain-depends-on-fails",
+      "heading": "Why Plain depends_on Still Crashes APIs With ECONNREFUSED",
+      "paragraphs": [
+        "Every full stack engineer has seen the classic cold-boot crash loop in Docker Compose: you list depends_on: [db, redis] under your Express or FastAPI service, run docker compose up, and two seconds later your API container exits with ECONNREFUSED 172.18.0.2:5432 or Redis connection closed.",
+        "That failure happens because bare depends_on only controls container creation and start order — it marks PostgreSQL or Redis as 'started' the millisecond PID 1 launches, long before PostgreSQL finishes crash recovery, initializes schemas on a fresh volume, or opens port 5432 for TCP connections. Docker Compose health checks solve this race condition by turning readiness into an explicit, polled contract."
+      ],
+      "code": {
+        "language": "text",
+        "caption": "Docker container health lifecycle transitions during startup and failures",
+        "snippet": "[ Container Starts ] ---> ( status: starting )  [ Failures inside start_period ignored ]\n                              |\n                Probe exits 0 |\n                              v\n                      ( status: healthy )   <---> [ depends_on: service_healthy UNBLOCKS ]\n                              |\n     Consecutive exits != 0   |  (hits `retries` count)\n                              v\n                     ( status: unhealthy )  [ Logged in `docker inspect`, stays running ]"
+      }
+    },
+    {
+      "id": "anatomy-of-compose-healthcheck",
+      "heading": "1. Anatomy of a Docker Compose healthcheck Block (and Every Timing Field)",
+      "paragraphs": [
+        "A Docker Compose healthcheck executes a small shell or exec command inside the target container on a repeating timer managed by dockerd. Exit code 0 signals healthy, exit code 1 signals unhealthy (any non-zero code counts as a failed check), and Docker records the latest stdout/stderr output inside container metadata.",
+        "Tuning the timing fields properly matters just as much as the test command itself: aggressive 1-second intervals against heavy JVM, Next.js build, or MongoDB replica-set initialization waste CPU and flap false-unhealthy errors, whereas omitting start_period fails containers prematurely before migrations finish."
+      ],
+      "code": {
+        "language": "yaml",
+        "caption": "All Docker Compose healthcheck parameters and safe production defaults",
+        "snippet": "healthcheck:\n  test: [\"CMD-SHELL\", \"pg_isready -U app_user -d app_db\"]\n  interval: 10s        # Run probe every 10 seconds while steady\n  timeout: 3s          # Kill & mark failed if probe hangs > 3 seconds\n  retries: 5           # 5 consecutive failures transition healthy -> unhealthy\n  start_period: 20s    # Grace period on boot where failures do NOT count toward retries\n  start_interval: 2s   # Compose v2.20+: poll faster (every 2s) during start_period!"
+      },
+      "bullets": [
+        "Use start_interval (supported in Compose v2.20+ / Engine 25+) inside start_period so Postgres or API containers flip healthy in 2–4 seconds instead of waiting a full 10–30s steady interval.",
+        "CMD vs CMD-SHELL: prefer CMD [\"redis-cli\", \"ping\"] when no shell interpolation or pipes are needed (avoids spawning /bin/sh per check), and use CMD-SHELL when expanding env vars like $$POSTGRES_USER or piping outputs.",
+        "Escape Compose variables cleanly: use single $VAR when Compose should inject host/env values, or double $$VAR when the container shell itself should read its runtime environment."
+      ]
+    },
+    {
+      "id": "database-and-broker-healthchecks",
+      "heading": "2. Battle-Tested Health Checks for PostgreSQL, Redis, MongoDB, and MySQL",
+      "paragraphs": [
+        "Avoid generic TCP port checks like nc -z localhost 5432 on databases whenever an official protocol-level CLI exists. PostgreSQL can temporarily accept connections on maintenance ports or fail database readiness while still running entrypoint init scripts inside /docker-entrypoint-initdb.d.",
+        "Each database image ships native tools calibrated for true query readiness: pg_isready with -U and -d for Postgres, redis-cli ping checking for PONG output, mongosh executing db.adminCommand('ping'), and mysqladmin ping authenticated cleanly."
+      ],
+      "code": {
+        "language": "yaml",
+        "caption": "Copy-ready Compose healthcheck probes for Postgres, Redis & MongoDB",
+        "snippet": "services:\n  postgres:\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_USER: app_user\n      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}\n      POSTGRES_DB: app_db\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB\"]\n      interval: 10s\n      timeout: 3s\n      retries: 5\n      start_period: 15s\n      start_interval: 2s\n\n  redis:\n    image: redis:7-alpine\n    healthcheck:\n      test: [\"CMD\", \"redis-cli\", \"ping\"]\n      interval: 5s\n      timeout: 2s\n      retries: 5\n\n  mongo:\n    image: mongo:7\n    healthcheck:\n      test: [\"CMD\", \"mongosh\", \"--quiet\", \"--eval\", \"db.adminCommand('ping').ok\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n      start_period: 20s"
+      }
+    },
+    {
+      "id": "healthchecks-without-curl-in-slim-images",
+      "heading": "3. Writing Health Checks Without curl or wget in Slim Node.js & Python Images",
+      "paragraphs": [
+        "Many developers follow Docker multi-stage best practices by deploying on node:22-bookworm-slim, Alpine, or distroless images — only to watch every container turn unhealthy because curl or wget does not exist inside those slim images.",
+        "Never install curl purely for health checks if your application runtime is already in the container. Node.js 18+ includes global fetch() natively, and Python's standard library includes urllib.request — both execute local HTTP /readyz checks cleanly in < 25ms with zero extra OS packages or attack surface."
+      ],
+      "code": {
+        "language": "yaml",
+        "caption": "Zero-dependency healthcheck commands for Node.js, Python, and Nginx containers",
+        "snippet": "  node_api:\n    image: myorg/express-api:latest\n    healthcheck:\n      test: [\"CMD\", \"node\", \"-e\", \"fetch('http://127.0.0.1:4000/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"]\n      interval: 15s\n      timeout: 3s\n      retries: 3\n      start_period: 10s\n\n  python_worker:\n    image: myorg/fastapi-svc:latest\n    healthcheck:\n      test: [\"CMD\", \"python3\", \"-c\", \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/readyz',timeout=2).status==200 else 1)\"]\n      interval: 15s\n      timeout: 3s\n      retries: 3\n\n  nginx:\n    image: nginx:1.27-alpine\n    healthcheck:\n      test: [\"CMD\", \"wget\", \"--no-verbose\", \"--tries=1\", \"--spider\", \"http://127.0.0.1/healthz\"]\n      interval: 10s\n      timeout: 2s\n      retries: 3"
+      }
+    },
+    {
+      "id": "wiring-depends-on-service-healthy",
+      "heading": "4. Orchestrating Clean Startup With depends_on: condition: service_healthy",
+      "paragraphs": [
+        "Once your stateful services define healthcheck blocks, switch application services from array-style depends_on to the long-form map syntax with condition: service_healthy (and use condition: service_completed_successfully for one-shot database migration containers!).",
+        "Wait cleanly for Prisma, Knex, or Alembic migration jobs to finish exit code 0 before starting HTTP servers: chaining api -> db_migrate (service_completed_successfully) -> postgres (service_healthy) guarantees your API never serves requests against half-migrated schemas."
+      ],
+      "code": {
+        "language": "yaml",
+        "caption": "Chaining DB health, one-shot migrations, API readiness, and Nginx edge gateway",
+        "snippet": "services:\n  db_migrate:\n    image: myorg/express-api:latest\n    command: [\"npx\", \"prisma\", \"migrate\", \"deploy\"]\n    depends_on:\n      postgres:\n        condition: service_healthy\n\n  api:\n    image: myorg/express-api:latest\n    depends_on:\n      postgres:\n        condition: service_healthy\n      redis:\n        condition: service_healthy\n      db_migrate:\n        condition: service_completed_successfully\n\n  nginx:\n    image: nginx:1.27-alpine\n    depends_on:\n      api:\n        condition: service_healthy"
+      }
+    },
+    {
+      "id": "healthz-vs-readyz-in-container-endpoints",
+      "heading": "5. Designing /healthz vs. /readyz Inside Containerized APIs",
+      "paragraphs": [
+        "A common production anti-pattern is wiring Docker's healthcheck to a shallow 200 OK route that ignores dead database pools, or conversely tying Kubernetes liveness to Redis so a 5-second cache reboot triggers cascading API restarts.",
+        "Inside Docker Compose stacks, expose a lightweight /readyz endpoint that runs fast bounded checks (SELECT 1 with a 1-second timeout + redis.ping()) and returns HTTP 503 during startup failures or SIGTERM draining. Keep Docker healthcheck intervals sensible (10–30s) and avoid opening a new database connection per probe — reuse your existing application pool!"
+      ],
+      "code": {
+        "language": "ts",
+        "caption": "Express /readyz endpoint using existing pool + fast timeout for Docker probes",
+        "snippet": "app.get(\"/readyz\", async (_req, res) => {\n  if (isShuttingDown) {\n    return res.status(503).json({ status: \"draining\" });\n  }\n\n  try {\n    await Promise.race([\n      Promise.all([dbPool.query(\"SELECT 1\"), redis.ping()]),\n      new Promise((_, reject) => setTimeout(() => reject(new Error(\"Health probe timeout\")), 1500)),\n    ]);\n    return res.status(200).json({ status: \"ok\" });\n  } catch (err) {\n    return res.status(503).json({ status: \"unhealthy\", reason: (err as Error).message });\n  }\n});"
+      }
+    },
+    {
+      "id": "important-catch-compose-does-not-restart-unhealthy",
+      "heading": "6. What Docker Compose Does NOT Do When a Container Goes Unhealthy",
+      "paragraphs": [
+        "Unlike Docker Swarm, ECS, or Kubernetes liveness probes, standalone docker compose up does NOT automatically kill or restart a container merely because its health status flips to unhealthy. Even restart: always or restart: unless-stopped only restarts containers whose PID 1 process exits.",
+        "If an Express API freezes in an infinite CPU loop or leaks file descriptors while PID 1 technically stays alive, Docker flips it to unhealthy — and leaves it sitting there! Solve this in standalone Compose VMs cleanly either by making unrecoverable internal watchdogs exit(1) (letting unless-stopped restart cleanly), pairing monitoring alerts on container health states, or running a lightweight sidecar monitor such as autoheal if self-healing restarts on label opt-in are needed."
+      ]
+    },
+    {
+      "id": "debugging-unhealthy-containers-fast",
+      "heading": "7. Debugging Failing Health Checks in Seconds With docker inspect",
+      "paragraphs": [
+        "When docker compose up fails with 'dependency failed to start: container postgres is unhealthy', do not guess blindly from memory. Docker stores the last five health check results — including exact timestamps, exit codes, and command stderr output — directly inside .State.Health.Log.",
+        "Inspecting that array shows immediately whether pg_isready lacked the right user flag, node failed inside a missing working path, localhost bound IPv6 [::1] instead of IPv4 127.0.0.1, or a migration hung past timeout."
+      ],
+      "code": {
+        "language": "bash",
+        "caption": "Inspect exact exit codes and stderr logs from Docker's last 5 health probes",
+        "snippet": "# View live container health status and last 5 probe logs\ndocker inspect --format '{{json .State.Health}}' my-postgres-container | jq\n\n# Common gotcha: localhost vs 127.0.0.1 in Alpine/Node\n# Always probe http://127.0.0.1:<port> rather than http://localhost:<port>\n# to avoid IPv6 ::1 vs IPv4 0.0.0.0 bind mismatches inside containers."
+      },
+      "bullets": [
+        "Prefer 127.0.0.1 over localhost in container HTTP checks so Alpine musl DNS lookup doesn't fail trying ::1 when Express listens on IPv4.",
+        "Confirm nginx/express probe paths aren't flooding your JSON logs — combine with Docker log rotation and skip /readyz access log noise.",
+        "Disable inherited base-image healthchecks explicitly with healthcheck: disable: true when overriding third-party images for short-lived CLI tasks."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does depends_on fail in Docker Compose without a healthcheck?",
+      "answer": "Default depends_on only waits until Docker starts the dependency container process, not until PostgreSQL, Redis, or MongoDB finishes initializing or opens listening sockets. Adding healthcheck plus condition: service_healthy forces Compose to wait until the probe returns exit code 0."
+    },
+    {
+      "question": "What is the difference between start_period and start_interval in Docker Compose?",
+      "answer": "start_period defines an initialization grace window where failed health probes do not count against retries, preventing premature unhealthy flags during slow startups. start_interval (Compose v2.20+) speeds up polling exclusively during start_period so containers become healthy right away instead of waiting for the longer steady-state interval."
+    },
+    {
+      "question": "How can I write a Docker healthcheck if my slim container has no curl or wget?",
+      "answer": "Use the runtime already inside your image: in Node.js 18+, run node -e \"fetch('http://127.0.0.1:4000/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"; in Python images, use python3 with urllib.request.urlopen. That keeps images lean without installing curl."
+    },
+    {
+      "question": "Does Docker Compose automatically restart a container when health becomes unhealthy?",
+      "answer": "No. Docker Compose marks the container unhealthy and emits health_status events, but restart: unless-stopped only triggers when PID 1 exits. For automatic recovery, pair container watchdogs/monitoring alerts with clean process exit or run a Swarm/Kubernetes orchestrator."
+    },
+    {
+      "question": "Why does my Node.js Docker healthcheck fail with localhost even when the app is running?",
+      "answer": "In newer Node.js and Alpine environments, localhost can resolve to IPv6 ::1 while servers or test flags listen on IPv4 127.0.0.1. Always probe http://127.0.0.1:<port>/readyz explicitly in container health checks to eliminate IPv6/IPv4 localhost resolution mismatches."
+    },
+    {
+      "question": "How do I see why a Docker container is marked unhealthy?",
+      "answer": "Run docker inspect --format '{{json .State.Health}}' <container-name> | jq to view the live Status, FailingStreak, and exact exit codes plus stdout/stderr from the last five probe executions."
+    }
+  ],
+  "relatedPage": {
+    "label": "Explore Containerized Projects & Subdomains",
+    "href": "/projects/"
+  }
+}

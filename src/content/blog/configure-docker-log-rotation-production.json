@@ -1,0 +1,169 @@
+{
+  "slug": "configure-docker-log-rotation-production",
+  "category": "Docker",
+  "accentColor": "#FFBE0B",
+  "featured": true,
+  "title": "How to Configure Docker Log Rotation in Production (Daemon, Compose & Monitoring)",
+  "seoTitle": "Docker Log Rotation in Production",
+  "excerpt": "Stop silent /var/lib/docker disk-full outages before they happen. Learn how to configure global daemon.json rotation, switch safely to the compressed local driver, tune Docker Compose limits, and monitor container log growth.",
+  "seoDescription": "Prevent Docker disk exhaustion in production: configure json-file and local log rotation via daemon.json, Compose, and Grafana alerts.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "readingTimeMinutes": 16,
+  "keywords": [
+    "Docker log rotation production",
+    "Docker daemon.json max-size max-file",
+    "Docker json-file vs local log driver",
+    "Docker Compose logging configuration",
+    "prevent Docker container disk full"
+  ],
+  "image": "/images/blog/configure-docker-log-rotation-production.webp",
+  "imageAlt": "Official Docker logo connected with Linux, Grafana, Nginx, and Node.js illustrating bounded production log rotation — credit debajyotidutta.com",
+  "takeaways": [
+    "Docker's default json-file logging driver writes unbounded logs forever (-1 max-size by default), silently filling /var/lib/docker until API containers crash or SSH hangs.",
+    "Configure /etc/docker/daemon.json with explicit max-size (10m–50m), max-file (3–5), and compress: true globally, or switch new stacks to Docker's native compressed local driver.",
+    "Remember that editing daemon.json or reloading dockerd only applies log rotation settings to newly created containers — existing containers must be recreated.",
+    "Override high-churn services cleanly inside compose.yaml using logging: options and isolate /var/lib/docker on its own partition with automated disk and stdout-rate alerts."
+  ],
+  "sections": [
+    {
+      "id": "why-docker-logs-fill-production-disks",
+      "heading": "Why Unbounded Docker Logs Take Down Production Servers at 3 AM",
+      "paragraphs": [
+        "Every full stack engineer running containerized Node.js, Express, Python FastAPI, or Nginx workloads eventually hits the same insidious production outage: application deployments stop succeeding, database writes fail with ENOSPC, or the Linux VM becomes unresponsive — even though docker system df claims images and volumes only occupy a few gigabytes.",
+        "The culprit sits inside /var/lib/docker/containers/<container-id>/<container-id>-json.log. By default, Docker Engine uses the json-file logging driver with zero file-size cap and zero automatic rotation. One chatty Pino/Winston debug logger, retry storm against Redis or Postgres, or verbose Nginx access log running inside a container for three months quietly accumulates tens of gigabytes of uncompressed JSON wrappers until root storage hits 100%."
+      ],
+      "code": {
+        "language": "bash",
+        "caption": "Inspect actual container JSON log footprint before pruning production hosts",
+        "snippet": "# Find the largest unrotated Docker container log files on Linux\nsudo find /var/lib/docker/containers/ -name '*-json.log' -exec ls -lh {} + | sort -k5 -hr | head -n 15\n\n# Inspect active logging driver and options for one running container\ndocker inspect --format '{{json .HostConfig.LogConfig}}' my-node-api | jq"
+      }
+    },
+    {
+      "id": "comparing-docker-logging-drivers",
+      "heading": "1. Choosing the Right Driver: json-file vs. local vs. External Log Shippers",
+      "paragraphs": [
+        "Docker supports several built-in logging drivers, and picking the right one depends on whether external log collectors (such as Promtail/Loki, Fluent Bit, Vector, or Filebeat) scrape container files directly from /var/lib/docker/containers or whether your server primarily uses docker logs for operational debugging.",
+        "The json-file driver remains universal across legacy log shippers because agents tail raw JSON lines directly on disk, while the local driver uses Docker's optimized protobuf binary storage with built-in gzip compression, automatic rotation enabled out of the box (defaulting to 100 MB across 5 rotated files per container), and minimal disk I/O blocking. Never disable stdout logging completely unless shipping telemetry over an explicit non-blocking agent pipeline."
+      ],
+      "code": {
+        "language": "text",
+        "caption": "Production comparison of Docker Engine container logging drivers",
+        "snippet": "Driver    | Default Rotation   | Compression | docker logs? | External Scraper Support\n----------+--------------------+-------------+--------------+-----------------------------\njson-file | None (Unbounded!)  | Optional    | Yes          | Best (Promtail, Vector, FluentBit)\nlocal     | Enabled (20m x 5)  | Built-in    | Yes (Fast)   | No (internal binary format)\njournald  | Managed by systemd | systemd     | Yes          | Good via systemd-journald\nawslogs   | Managed CloudWatch | N/A         | No (CLI)     | Ships directly to AWS CloudWatch\nnone      | Disabled           | N/A         | No           | None (risks blind debugging)"
+      }
+    },
+    {
+      "id": "configure-global-daemon-json",
+      "heading": "2. Configure Global Default Log Rotation in /etc/docker/daemon.json",
+      "paragraphs": [
+        "The safest foundation on every Ubuntu or Debian Docker host is setting cluster-wide defaults inside /etc/docker/daemon.json so no newly launched container — including forgotten Postgres sidecars, Redis caches, cron jobs, or one-off debug shells — can ever consume unlimited disk.",
+        "If you rely on external tailing agents like Fluent Bit, Promtail, or Datadog, keep \"log-driver\": \"json-file\" and cap max-size, max-file, and gzip compression via max-size + max-file + compress. If you inspect logs solely via docker logs CLI on standalone VMs or Docker Compose servers, switching the global default to \"local\" delivers automatic compression and non-blocking ring-buffer safety."
+      ],
+      "code": {
+        "language": "json",
+        "caption": "Hardened /etc/docker/daemon.json bounding json-file logs to max 150 MB per container",
+        "snippet": "{\n  \"log-driver\": \"json-file\",\n  \"log-opts\": {\n    \"max-size\": \"50m\",\n    \"max-file\": \"3\",\n    \"compress\": \"true\"\n  },\n  \"live-restore\": true\n}"
+      },
+      "bullets": [
+        "Total worst-case log usage per container equals max-size x max-file (for example 50m x 3 = 150 MB uncompressed, far less once rotated chunks compress).",
+        "Enable \"live-restore\": true in daemon.json when possible so restarting dockerd to reload logging defaults minimizes disruption for healthy running containers.",
+        "Always validate JSON syntax before restarting Docker using python3 -m json.tool /etc/docker/daemon.json to avoid breaking daemon startup."
+      ]
+    },
+    {
+      "id": "apply-changes-existing-containers-gotcha",
+      "heading": "3. Critical Production Gotcha: Existing Containers Keep Old Log Settings",
+      "paragraphs": [
+        "Editing /etc/docker/daemon.json and running systemctl reload docker (or systemctl restart docker) does NOT retro-apply log rotation limits to containers that were already created beforehand. Docker embeds HostConfig.LogConfig permanently into each container's metadata JSON at creation time.",
+        "That trap catches teams constantly during incident recovery: someone adds max-size: 10m to daemon.json, reloads Docker, assumes the problem is solved, and watches the existing API container fill the partition again two weeks later. Verify HostConfig.LogConfig after rollout and recreate running containers cleanly via Docker Compose."
+      ],
+      "code": {
+        "language": "bash",
+        "caption": "Safely validate daemon.json, reload Docker, and recreate Compose services cleanly",
+        "snippet": "# 1. Validate JSON syntax before touching the daemon\npython3 -m json.tool /etc/docker/daemon.json > /dev/null\n\n# 2. Reload or restart dockerd (prefers SIGHUP reload when only updating config)\nsudo systemctl reload docker || sudo systemctl restart docker\n\n# 3. Recreate Compose containers so they inherit new HostConfig.LogConfig\ndocker compose up -d --force-recreate\n\n# 4. Confirm active limits across every running container\ndocker ps -q | xargs -I {} docker inspect --format '{{.Name}} -> {{.HostConfig.LogConfig.Type}} {{json .HostConfig.LogConfig.Config}}' {}"
+      }
+    },
+    {
+      "id": "docker-compose-service-overrides",
+      "heading": "4. Per-Service Overrides and Non-Blocking Mode in Docker Compose",
+      "paragraphs": [
+        "Global defaults should protect the host, while high-throughput containers (such as an Nginx reverse proxy handling static assets and API traffic, or a Node.js microservice emitting structured pino telemetry) deserve explicit logging budgets version-controlled right inside compose.yaml using YAML anchors.",
+        "Under extreme logging bursts (for example an infinite uncaughtException loop printing thousands of stack traces per second), Docker's default blocking mode stalls container stdout writes while waiting for disk flush — indirectly freezing your Express event loop. Adding mode: \"non-blocking\" with a bounded max-buffer-size shields API responsiveness under pathological log spikes, trading excess debug lines instead of crashing live traffic."
+      ],
+      "code": {
+        "language": "yaml",
+        "caption": "Reusable Compose YAML anchor configuring bounded non-blocking log rotation per service",
+        "snippet": "x-default-logging: &default-logging\n  driver: \"json-file\"\n  options:\n    max-size: \"25m\"\n    max-file: \"4\"\n    compress: \"true\"\n    mode: \"non-blocking\"\n    max-buffer-size: \"4m\"\n\nservices:\n  nginx:\n    image: nginx:1.27-alpine\n    logging: *default-logging\n\n  api:\n    image: myorg/node-api:sha-latest\n    logging:\n      driver: \"json-file\"\n      options:\n        max-size: \"50m\"\n        max-file: \"5\"\n        compress: \"true\"\n        mode: \"non-blocking\"\n        max-buffer-size: \"8m\"\n\n  worker:\n    image: myorg/queue-worker:sha-latest\n    logging: *default-logging"
+      }
+    },
+    {
+      "id": "app-level-hygiene-and-log-shipping",
+      "heading": "5. Reduce Log Volume at the Application Layer (Pino, Nginx & Log Levels)",
+      "paragraphs": [
+        "Log rotation prevents disk exhaustion, but rotating 50 MB every two minutes destroys your retention window and makes incident forensics impossible. Pairing Docker rotation with smart application logging stretches five 50 MB files from two hours of retention to two weeks.",
+        "Configure Nginx access logs to ignore high-frequency /healthz or /readyz Kubernetes/load-balancer probes, use structured single-line JSON loggers such as pino in Node.js instead of multi-line pretty printing in production, strip verbose base64 blobs or massive request payloads from error serializers, and keep LOG_LEVEL=info in production while reserving debug traces for temporary targeted troubleshooting."
+      ],
+      "code": {
+        "language": "nginx",
+        "caption": "Skip noisy /healthz probes in Nginx container stdout to extend log retention",
+        "snippet": "map $request_uri $loggable {\n    ~^/(healthz|readyz|favicon\\.ico) 0;\n    default 1;\n}\n\nserver {\n    listen 80;\n    access_log /dev/stdout combined if=$loggable;\n    error_log  /dev/stderr warn;\n}"
+      }
+    },
+    {
+      "id": "emergency-recovery-without-killing-containers",
+      "heading": "6. Emergency Disk Recovery: Truncate Runaway Logs Without Killing Live Traffic",
+      "paragraphs": [
+        "If you inherit an unconfigured server that is already at 99% disk capacity, never run rm on *-json.log while the container is still running. Deleting the directory entry leaves dockerd holding an open file descriptor to the unlinked inode, meaning Linux will not release a single byte of disk space until the container terminates.",
+        "Instead, truncate the file in place using shell redirection or truncate -s 0 so the open inode immediately shrinks to zero bytes and reclaims host storage while you schedule a maintenance window to recreate containers cleanly with proper daemon.json and compose.yaml rotation limits."
+      ],
+      "code": {
+        "language": "bash",
+        "caption": "Safe zero-downtime emergency log truncation (never use rm on open container logs)",
+        "snippet": "# Safe: shrinks active log inode in place without breaking file descriptors\nsudo truncate -s 0 /var/lib/docker/containers/<CONTAINER_ID>/<CONTAINER_ID>-json.log\n\n# Never run rm on an active container log file — disk space remains held until container restart!"
+      }
+    },
+    {
+      "id": "host-partitioning-and-observability",
+      "heading": "7. Harden Production Hosts With Dedicated Storage, Compression & Grafana Alerts",
+      "paragraphs": [
+        "Finally, treat Docker storage isolation and log observability as first-class infrastructure hygiene alongside Nginx and CI/CD. On dedicated cloud VMs, mount /var/lib/docker onto its own volume or partition so runaway images, build caches, or container logs cannot starve root OS logs, SSH authentication, or systemd services.",
+        "Add Prometheus node_filesystem_avail_bytes alerts triggering Slack or PagerDuty warnings at 75% and critical alerts at 85% disk usage, schedule safe weekly docker image prune --filter 'until=168h' maintenance, and verify live container HostConfig.LogConfig settings inside CI/CD smoke tests before deploying new nodes."
+      ],
+      "bullets": [
+        "Alert on both disk usage percentage (> 80%) and inode exhaustion (df -i) across /var/lib/docker mounts.",
+        "Pair Docker log rotation with centralized aggregation (Loki + Grafana, CloudWatch, or OpenTelemetry collectors) so container restarts or rotation rollovers never erase audit trails.",
+        "Set explicit tag/compression hygiene: with \"compress\": \"true\", Docker compresses older rotated chunks automatically after rotation except the single newest active log file."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does Docker enable log rotation automatically by default?",
+      "answer": "No with the default json-file driver. Unless you configure max-size and max-file in /etc/docker/daemon.json or Compose logging options, Docker writes unbounded JSON logs until the host disk fills up. By contrast, Docker's local driver enables rotation by default (five 20 MB files per container)."
+    },
+    {
+      "question": "Why did my existing Docker containers ignore updated daemon.json log rotation settings?",
+      "answer": "Docker reads global daemon.json logging defaults only at container creation time and persists them into each container's HostConfig.LogConfig. Reloading dockerd affects newly launched containers; running containers must be recreated (for example via docker compose up -d --force-recreate) to apply the new limits."
+    },
+    {
+      "question": "What are safe max-size and max-file values for Docker log rotation in production?",
+      "answer": "Most production web APIs and reverse proxies work cleanly with max-size between 25m and 50m and max-file between 3 and 5 (capping worst-case logs at 75 MB–250 MB per container), paired with compress: true and mode: non-blocking."
+    },
+    {
+      "question": "Should I use Docker's json-file driver or the local logging driver?",
+      "answer": "Use json-file with max-size, max-file, and compress: true if external agents (Promtail, Fluent Bit, Vector, Filebeat) scrape container files directly from disk. Choose the local driver when you rely on docker logs or external push agents without disk tailers and want lower I/O overhead and built-in gzip compression."
+    },
+    {
+      "question": "Can I delete a huge Docker container *-json.log file with rm while the container runs?",
+      "answer": "No. Deleting an active container log with rm unlinks the filename while dockerd still holds the file descriptor open, keeping the disk blocks allocated until the container restarts. Always use truncate -s 0 <path>-json.log in emergencies, then recreate the container with rotation configured."
+    },
+    {
+      "question": "How does mode: non-blocking improve Node.js or Express stability in Docker?",
+      "answer": "Under heavy logging bursts, Docker's default blocking driver pauses container stdout writes until logs flush to disk, stalling the Node.js event loop. Setting mode: non-blocking with a bounded max-buffer-size (such as 4m or 8m) drops overflow log lines in RAM instead of freezing HTTP traffic."
+    }
+  ],
+  "relatedPage": {
+    "label": "Explore Containerized Projects & Stacks",
+    "href": "/projects/"
+  }
+}

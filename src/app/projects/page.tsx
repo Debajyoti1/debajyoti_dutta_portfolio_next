@@ -139,9 +139,9 @@ export default function ProjectsPage() {
       <RelatedGuides
         heading="Guides Behind These Builds"
         slugs={[
+          "configure-docker-log-rotation-production",
           "exploring-benefits-containerization-docker-full-stack-developers",
           "python-vs-nodejs-performance-benchmark-comparison",
-          "nginx-reverse-proxy-production-setup",
         ]}
       />
 

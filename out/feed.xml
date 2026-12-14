@@ -5,13 +5,58 @@
     <link>https://debajyotidutta.com/blog/</link>
     <description>Production engineering guides on React, Next.js, Node.js, Express, Nginx, Python, Rust, API latency, and cloud architecture.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://debajyotidutta.com/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://debajyotidutta.com/images/debajyoti-dutta.webp</url>
       <title>Debajyoti Dutta — Engineering Blog</title>
       <link>https://debajyotidutta.com/blog/</link>
     </image>
+    <item>
+      <title>Docker Compose Health Checks Explained: Reliable Startup, Probes &amp; Patterns</title>
+      <link>https://debajyotidutta.com/blog/docker-compose-health-checks-explained/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/docker-compose-health-checks-explained/</guid>
+      <description>Master Docker Compose health checks: service_healthy ordering, Postgres/Redis/Node probes without curl, start_period tuning, and debugging.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/docker-compose-health-checks-explained.webp" medium="image" width="1200" height="630" />
+      <category>Docker</category>
+      <category>Docker Compose health check explained</category>
+      <category>depends_on condition service_healthy</category>
+      <category>Docker healthcheck without curl Node.js</category>
+      <category>PostgreSQL Redis Docker healthcheck</category>
+      <category>Docker Compose start_period start_interval</category>
+    </item>
+    <item>
+      <title>How to Configure Docker Log Rotation in Production (Daemon, Compose &amp; Monitoring)</title>
+      <link>https://debajyotidutta.com/blog/configure-docker-log-rotation-production/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/configure-docker-log-rotation-production/</guid>
+      <description>Prevent Docker disk exhaustion in production: configure json-file and local log rotation via daemon.json, Compose, and Grafana alerts.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/configure-docker-log-rotation-production.webp" medium="image" width="1200" height="630" />
+      <category>Docker</category>
+      <category>Docker log rotation production</category>
+      <category>Docker daemon.json max-size max-file</category>
+      <category>Docker json-file vs local log driver</category>
+      <category>Docker Compose logging configuration</category>
+      <category>prevent Docker container disk full</category>
+    </item>
+    <item>
+      <title>How to Monitor Docker Container Resource Usage (Stats, cgroups &amp; Grafana)</title>
+      <link>https://debajyotidutta.com/blog/monitor-docker-container-resource-usage/</link>
+      <guid isPermaLink="true">https://debajyotidutta.com/blog/monitor-docker-container-resource-usage/</guid>
+      <description>Monitor Docker CPU, memory, disk &amp; network usage in production: docker stats, cgroup v2 throttling, exit 137 OOM debugging, and cAdvisor + Grafana.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <author>debajyotidutta.50@gmail.com (Debajyoti Dutta)</author>
+      <media:content url="https://debajyotidutta.com/images/blog/monitor-docker-container-resource-usage.webp" medium="image" width="1200" height="630" />
+      <category>Docker</category>
+      <category>monitor Docker container resource usage</category>
+      <category>docker stats CPU memory usage</category>
+      <category>Docker cAdvisor Prometheus Grafana</category>
+      <category>Docker OOMKilled exit 137 debugging</category>
+      <category>cgroup v2 CPU throttling Docker</category>
+    </item>
     <item>
       <title>Exploring the Benefits of Containerization with Docker for Full Stack Developers</title>
       <link>https://debajyotidutta.com/blog/exploring-benefits-containerization-docker-full-stack-developers/</link>

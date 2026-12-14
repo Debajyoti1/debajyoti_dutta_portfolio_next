@@ -114,10 +114,12 @@ const SiteFooter: React.FC<SiteFooterProps> = ({
                 <li><Link href="/projects/" className={styles.footerLink}>Projects &amp; Live Apps</Link></li>
                 <li><Link href="/experience/" className={styles.footerLink}>Experience &amp; Education</Link></li>
                 <li><Link href="/blog/" className={styles.footerLink}>Engineering Blog</Link></li>
+                <li><Link href="/blog/monitor-docker-container-resource-usage/" className={styles.footerLink}>Docker Resource Monitoring</Link></li>
+                <li><Link href="/blog/docker-compose-health-checks-explained/" className={styles.footerLink}>Docker Compose Health Checks</Link></li>
+                <li><Link href="/blog/configure-docker-log-rotation-production/" className={styles.footerLink}>Docker Log Rotation Guide</Link></li>
                 <li><Link href="/blog/mastering-microservices-nodejs-express-docker-best-practices/" className={styles.footerLink}>Node &amp; Docker Microservices</Link></li>
                 <li><Link href="/blog/exploring-benefits-containerization-docker-full-stack-developers/" className={styles.footerLink}>Docker Containerization Guide</Link></li>
                 <li><Link href="/blog/10-proven-strategies-cut-nodejs-api-latency-50-percent-production/" className={styles.footerLink}>Cut Node.js Latency 50%</Link></li>
-                <li><Link href="/blog/chrome-vs-ladybird-browser-architecture-comparison/" className={styles.footerLink}>Chrome vs Ladybird Guide</Link></li>
                 <li><Link href="/blog/redux-toolkit-state-management-production-guide/" className={styles.footerLink}>Redux &amp; RTK Guide</Link></li>
                 <li><Link href="/contact/" className={styles.footerLink}>Contact &amp; FAQ</Link></li>
                 <li><Link href="/links/" className={styles.footerLink}>Complete Links Hub</Link></li>

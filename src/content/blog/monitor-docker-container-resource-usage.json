@@ -1,0 +1,179 @@
+{
+  "slug": "monitor-docker-container-resource-usage",
+  "category": "Docker",
+  "accentColor": "#8338EC",
+  "featured": true,
+  "title": "How to Monitor Docker Container Resource Usage (Stats, cgroups & Grafana)",
+  "seoTitle": "Monitor Docker Container Resource Usage",
+  "excerpt": "Practical guide to monitoring Docker container CPU, memory, disk I/O, and network traffic in production: docker stats formatting, cgroup v2 throttling metrics, OOM exit 137 root-cause analysis, and cAdvisor + Prometheus + Grafana.",
+  "seoDescription": "Monitor Docker CPU, memory, disk & network usage in production: docker stats, cgroup v2 throttling, exit 137 OOM debugging, and cAdvisor + Grafana.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "readingTimeMinutes": 16,
+  "keywords": [
+    "monitor Docker container resource usage",
+    "docker stats CPU memory usage",
+    "Docker cAdvisor Prometheus Grafana",
+    "Docker OOMKilled exit 137 debugging",
+    "cgroup v2 CPU throttling Docker"
+  ],
+  "image": "/images/blog/monitor-docker-container-resource-usage.webp",
+  "imageAlt": "Official Docker logo wired with Prometheus, Grafana, Linux, and Node.js observability telemetry nodes — credit debajyotidutta.com",
+  "takeaways": [
+    "docker stats provides instant live snapshots of CPU%, MEM USAGE, NET I/O, and BLOCK I/O — run it with --no-stream and --format JSON/table inside cron checks and SSH triage.",
+    "Container memory metrics combine active RSS/working-set bytes with Linux page cache; track memory.current minus inactive_file (not naive total cache) to spot real OOM risks before exit 137 strikes.",
+    "Docker CPU% can look comfortably under 70% even while requests stall for hundreds of milliseconds due to Linux CFS cgroup CPU throttling inside nr_throttled.",
+    "For historical trends and alerting, deploy Google cAdvisor paired with Prometheus and Grafana dashboards rather than relying solely on ephemeral terminal snapshots."
+  ],
+  "sections": [
+    {
+      "id": "why-host-top-lies-about-containers",
+      "heading": "Why Host Tools Like htop Mislead You Inside Containerized Production",
+      "paragraphs": [
+        "When an Express API, Python FastAPI worker, or PostgreSQL container stalls under load, running plain top or free -m on the Linux host mixes container cgroup limits with host-wide memory cache and masks per-container bottlenecks. Conversely, Node.js os.freemem() or naive container runtime checks inside older setups often misread host RAM instead of container memory quotas.",
+        "Monitoring Docker container resource usage properly requires tracking five distinct dimensions across both live triage and historical time-series telemetry: CPU utilization & cgroup CFS throttling, memory working set vs. Linux page cache (plus OOM kills), storage layers (container writable diffs, volumes, logs, BuildKit cache), network I/O & dropped packets, and PID limits."
+      ],
+      "code": {
+        "language": "text",
+        "caption": "Five resource dimensions to monitor across every production Docker host",
+        "snippet": "Dimension   | Built-in CLI Check              | Historical Metric (Prometheus / cAdvisor)        | Danger Signal\n------------+---------------------------------+--------------------------------------------------+----------------------------------\nCPU & CFS   | docker stats                    | container_cpu_cfs_throttled_periods_total        | High throttling despite <70% CPU\nMemory      | docker stats / docker inspect   | container_memory_working_set_bytes               | Working set > 85% limit / Exit 137\nDisk & Diff | docker system df -v / df -h     | container_fs_usage_bytes / node_filesystem_avail | Unbounded logs or RW layer writes\nNetwork     | docker stats / nsenter netstat  | container_network_receive_packets_dropped_total  | Packet drops or socket exhaustion\nProcesses   | docker top <name>               | container_processes / pids_current               | Fork leaks hitting pids-limit"
+      }
+    },
+    {
+      "id": "mastering-docker-stats-cli",
+      "heading": "1. Live Container Triage With docker stats (--no-stream & Custom Formatting)",
+      "paragraphs": [
+        "Docker Engine includes zero-dependency live monitoring right out of the box via docker stats. Bare docker stats refreshes continuously in an interactive terminal; passing --no-stream captures one crisp snapshot suitable for incident notes, CI benchmark logs, or shell alerts.",
+        "Be careful how you interpret two columns in docker stats: CPU % is normalized per single vCPU core (so a container using 2 full cores reads 200.00%, not 25% of an 8-core box), and MEM USAGE / LIMIT excludes reclaimable Linux page cache on modern cgroup v2 hosts differently than raw container_memory_usage_bytes."
+      ],
+      "code": {
+        "language": "bash",
+        "caption": "Production docker stats formatting, JSON export & disk usage triage commands",
+        "snippet": "# One-shot clean table sorted cleanly by custom columns\ndocker stats --no-stream --format \"table {{.Name}}\\t{{.CPUPerc}}\\t{{.MemUsage}}\\t{{.MemPerc}}\\t{{.NetIO}}\\t{{.BlockIO}}\\t{{.PIDs}}\"\n\n# Machine-parseable JSON snapshot for quick alerts or jq filtering\ndocker stats --no-stream --format '{{json .}}' | jq -c '{name:.Name, cpu:.CPUPerc, mem:.MemPerc, net:.NetIO}'\n\n# Inspect writable container layer sizes (finds apps accidentally writing files inside containers)\ndocker ps --size --format \"table {{.Names}}\\t{{.Size}}\"\n\n# Inspect complete Docker disk consumption across images, containers, volumes, and build cache\ndocker system df -v"
+      }
+    },
+    {
+      "id": "reading-cgroup-v2-throttling-memory",
+      "heading": "2. Spot Silent Latency Killer: cgroup v2 CPU Throttling & Working-Set Memory",
+      "paragraphs": [
+        "One of the most misunderstood phenomena in Node.js and Go containers is CFS CPU throttling. If you limit a container with --cpus=\"1.0\", Linux allocates 100ms of CPU time per 100ms CFS period. If Node's V8 garbage collector or burst HTTP parsing consumes all 100ms within the first 25ms, the Linux scheduler freezes every thread in that container for the remaining 75ms — adding 75ms of invisible tail latency even while 10-second average CPU sits around 50%.",
+        "Reading /sys/fs/cgroup directly inside modern Ubuntu 22.04+/24.04 (cgroup v2 unified hierarchy) exposes exact throttled_usec counts alongside true active anonymous memory versus reclaimable file cache."
+      ],
+      "code": {
+        "language": "bash",
+        "caption": "Inspect exact cgroup v2 CPU throttling and OOM memory pressure inside a container",
+        "snippet": "# Check CPU throttling inside a running container (cgroup v2)\ndocker exec my-node-api cat /sys/fs/cgroup/cpu.stat\n# Watch `nr_throttled` and `throttled_usec` — rising numbers explain unexplained p99 latency!\n\n# Inspect memory breakdown (anon RSS vs. kernel slab vs. reclaimable file cache)\ndocker exec my-node-api grep -E '^(anon|file|kernel_stack|slab) ' /sys/fs/cgroup/memory.stat\n\n# Stream real-time Docker lifecycle & OOM kill events across host\ndocker events --filter 'event=oom' --filter 'event=die' --format '{{json .}}'"
+      },
+      "bullets": [
+        "Set Node.js max heap explicitly (--max-old-space-size=384 inside a 512 MB container) so V8 triggers GC cleanly before hitting the Linux cgroup hard OOM ceiling.",
+        "Prefer 1 Node.js process per 1-vCPU container over spawning 4 PM2 workers inside a CPU-capped container — fewer competing processes cut nr_throttled drastically.",
+        "Monitor docker ps --size regularly: a growing writable layer means something inside the container is leaking temp files or logs outside mounted volumes."
+      ]
+    },
+    {
+      "id": "diagnosing-oomkilled-exit-137",
+      "heading": "3. Diagnosing Container Crashes and Exit Code 137 (OOMKilled)",
+      "paragraphs": [
+        "When a containerized API suddenly restarts under heavy payloads or traffic spikes with exit code 137 (128 + SIGKILL 9), Linux's kernel Out-Of-Memory killer almost always terminated PID 1 because the container breached its cgroup memory hard limit (or the entire host ran out of RAM).",
+        "Confirm kernel OOM termination immediately using docker inspect looking at .State.OOMKilled paired with host kernel logs via dmesg -T. Distinguishing an application memory leak (gradual working-set climb over hours) from an unbuffered spike (such as loading a 300 MB CSV into RAM instead of streaming) determines whether to fix code streams or raise container memory limits."
+      ],
+      "code": {
+        "language": "bash",
+        "caption": "Verify kernel OOM kill state and inspect container memory limits",
+        "snippet": "# Confirm whether Docker's cgroup killer terminated the container\ndocker inspect my-node-api --format 'Exit={{.State.ExitCode}} OOMKilled={{.State.OOMKilled}} Error={{.State.Error}}'\n\n# Cross-check host kernel OOM logs with timestamps\nsudo dmesg -T | grep -iE 'oom|killed process' | tail -n 15"
+      }
+    },
+    {
+      "id": "setting-safe-resource-limits-compose",
+      "heading": "4. Enforcing Safe CPU & Memory Quotas in Docker Compose",
+      "paragraphs": [
+        "Observability quickly exposes noisy-neighbor risks: without resource caps, one runaway worker parsing malformed uploads or running unindexed database exports can allocate all host RAM and bring down healthy sibling Nginx and database containers.",
+        "Configure explicit deploy.resources.limits and soft reservations inside compose.yaml so each container stays strictly budgeted cleanly on single-host Docker Compose VMs (note: docker compose up natively applies deploy.resources CPU/memory limits in Compose v2+ without requiring Swarm mode!)."
+      ],
+      "code": {
+        "language": "yaml",
+        "caption": "Container CPU & memory budgets protecting sibling services in compose.yaml",
+        "snippet": "services:\n  api:\n    image: myorg/node-api:latest\n    environment:\n      NODE_OPTIONS: \"--max-old-space-size=384\"\n    deploy:\n      resources:\n        limits:\n          cpus: \"1.0\"\n          memory: 512M\n          pids: 128\n        reservations:\n          cpus: \"0.25\"\n          memory: 192M\n\n  postgres:\n    image: postgres:16-alpine\n    deploy:\n      resources:\n        limits:\n          cpus: \"2.0\"\n          memory: 1536M"
+      }
+    },
+    {
+      "id": "cadvisor-prometheus-grafana-stack",
+      "heading": "5. Production Observability Stack: cAdvisor + Prometheus + Grafana",
+      "paragraphs": [
+        "Terminal commands cannot answer why a container crashed at 2:15 AM yesterday. For continuous historical container visibility on production Linux VMs, deploy Google's lightweight cAdvisor daemon alongside Prometheus and Grafana in an isolated monitoring Compose stack.",
+        "cAdvisor reads host Linux cgroups directly every 10–15 seconds, exposing per-container CPU seconds, CFS throttling counters, working-set memory bytes, filesystem usage, and network byte counters cleanly at /metrics for Prometheus scraping."
+      ],
+      "code": {
+        "language": "yaml",
+        "caption": "Self-hosted cAdvisor + Prometheus + Grafana monitoring stack for Docker hosts",
+        "snippet": "services:\n  cadvisor:\n    image: gcr.io/cadvisor/cadvisor:v0.49.1\n    container_name: cadvisor\n    restart: unless-stopped\n    command:\n      - \"--housekeeping_interval=15s\"\n      - \"--docker_only=true\"\n    volumes:\n      - /:/rootfs:ro\n      - /var/run:/var/run:ro\n      - /sys:/sys:ro\n      - /var/lib/docker/:/var/lib/docker:ro\n    ports:\n      - \"127.0.0.1:8080:8080\"\n\n  prometheus:\n    image: prom/prometheus:v2.55.1\n    container_name: prometheus\n    restart: unless-stopped\n    volumes:\n      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro\n      - prom_data:/prometheus\n    ports:\n      - \"127.0.0.1:9090:9090\"\n\n  grafana:\n    image: grafana/grafana:11.3.0\n    container_name: grafana\n    restart: unless-stopped\n    volumes:\n      - grafana_data:/var/lib/grafana\n    ports:\n      - \"127.0.0.1:3001:3000\"\n\nvolumes:\n  prom_data:\n  grafana_data:"
+      }
+    },
+    {
+      "id": "high-signal-promql-queries-and-alerts",
+      "heading": "6. Five High-Signal PromQL Queries & Alert Rules Worth Paging On",
+      "paragraphs": [
+        "Avoid alert fatigue from noisy instantaneous CPU spikes. Page engineers only on sustained container saturation that threatens latency or stability: rising memory working-set percentage (never raw cache usage), sustained CFS throttling ratio above 15–20%, repeated container restart loops, and host disk saturation.",
+        "Notice how filtering id!=\"/\" in cAdvisor PromQL queries isolates individual containers instead of aggregating the entire Linux root cgroup."
+      ],
+      "code": {
+        "language": "yaml",
+        "caption": "Key PromQL expressions for Docker CPU, throttling, and working-set memory alerts",
+        "snippet": "# 1. Per-container CPU cores consumed over 2-minute rate\nrate(container_cpu_usage_seconds_total{name!=\"\"}[2m])\n\n# 2. Container Memory Working Set % of cgroup limit (Alert if > 85% for 5m)\n(\n  container_memory_working_set_bytes{name!=\"\"}\n  /\n  container_spec_memory_limit_bytes{name!=\"\"} > 0\n) * 100\n\n# 3. CPU CFS Throttling Ratio % (Alert if > 20% over 5m)\n(\n  rate(container_cpu_cfs_throttled_periods_total{name!=\"\"}[5m])\n  /\n  rate(container_cpu_cfs_periods_total{name!=\"\"}[5m])\n) * 100"
+      },
+      "bullets": [
+        "Bind cAdvisor, Prometheus, and Grafana exclusively to 127.0.0.1 (or internal private VPC / authenticated Nginx proxy) so metrics endpoints never leak host container metadata publicly.",
+        "Always monitor container_memory_working_set_bytes rather than container_memory_usage_bytes so harmless Linux disk buffers don't trigger false high-memory alerts.",
+        "Combine Docker container resource metrics with application-level Node.js event loop delay (monitorEventLoopDelay) and Docker log rotation for complete root-cause visibility."
+      ]
+    },
+    {
+      "id": "monitoring-disk-network-and-pids",
+      "heading": "7. Tracking Disk Diffs, Network Packet Drops, and Socket/PID Exhaustion",
+      "paragraphs": [
+        "Most production outages blame CPU or memory first, yet runaway overlay2 writable layers, BuildKit cache bloat, and exhausted ephemeral TCP sockets crash full stack apps just as abruptly. Running docker system df -v alongside per-container df inspection reveals whether bloated temporary artifacts, stale BuildKit layers, or unrotated JSON logs are silently consuming root SSD space while no application logs look abnormal.",
+        "For containerized Node.js and Nginx microservices handling thousands of requests per second, monitor network receive/transmit drop counters (container_network_receive_packets_dropped_total) and process count growth via docker top or pids_current. Inspecting live TCP states right inside an application container's network namespace — without baking netstat or lsof bloat into slim production images — lets engineers catch TIME_WAIT port exhaustion or hung outbound database sockets immediately during live incident response."
+      ],
+      "code": {
+        "language": "bash",
+        "caption": "Zero-footprint host commands checking Docker BuildKit disk bloat and live container TCP sockets",
+        "snippet": "# Inspect container overlay2 RW diff usage, volumes, and dangling BuildKit cache\ndocker system df -v\n\n# Inspect live TCP socket states inside a slim container without installing curl/netstat\nPID=$(docker inspect --format '{{.State.Pid}}' my-node-api)\nsudo nsenter -t \"$PID\" -n ss -tan state all | awk '{print $1}' | sort | uniq -c"
+      },
+      "bullets": [
+        "Audit TIME_WAIT socket counts via nsenter + ss: spiking counts signal missing HTTP keepalive pools between Nginx upstreams or outbound undici/PostgreSQL clients.",
+        "Set explicit pids: limits in compose.yaml (for example 128–256) so runaway child-process spawns cannot exhaust host Linux PID tables.",
+        "Pair weekly BuildKit pruning (docker builder prune --filter 'until=168h') with /var/lib/docker volume isolation to eliminate surprise deploy-time storage exhaustion."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does docker stats show over 100% CPU usage for a container?",
+      "answer": "Docker reports CPU usage relative to a single virtual CPU core rather than total host cores. A container fully saturating 2 CPU cores on an 8-core machine displays 200% CPU usage."
+    },
+    {
+      "question": "What is the difference between memory usage and working set in Docker monitoring?",
+      "answer": "Total cgroup memory usage includes reclaimable Linux filesystem page cache that the kernel frees automatically under pressure. container_memory_working_set_bytes measures non-reclaimable active memory plus active cache, making it the accurate predictor of exit 137 OOM kills."
+    },
+    {
+      "question": "How do I check if a Docker container crashed from Out Of Memory (OOM)?",
+      "answer": "Run docker inspect <container> --format '{{.State.ExitCode}} {{.State.OOMKilled}}' and inspect dmesg -T for kernel oom-killer entries. Exit code 137 paired with OOMKilled=true confirms the container exceeded its cgroup RAM limit or host memory."
+    },
+    {
+      "question": "Why does my Node.js API lag inside Docker even when CPU% looks below 60%?",
+      "answer": "The container may be experiencing Linux CFS CPU throttling. Check nr_throttled and throttled_usec inside /sys/fs/cgroup/cpu.stat or container_cpu_cfs_throttled_periods_total in Prometheus; hitting burst CPU caps freezes container threads until the next 100ms CFS window."
+    },
+    {
+      "question": "Is docker stats enough for production Docker monitoring?",
+      "answer": "docker stats is great for live SSH triage and one-shot checks (--no-stream), but it retains zero historical data across crashes or deployments. Pair it with cAdvisor + Prometheus + Grafana (or cloud monitoring agents) for trend charts, throttling ratios, and threshold alerts."
+    },
+    {
+      "question": "How do I stop one noisy Docker container from starving other containers on the same VM?",
+      "answer": "Define explicit deploy.resources.limits (cpus, memory, and pids) inside compose.yaml, pair them with Node.js --max-old-space-size heap caps inside memory limits, and enforce Docker log rotation so neither RAM, CPU, nor root disk can be exhausted by a single service."
+    }
+  ],
+  "relatedPage": {
+    "label": "Explore Production Engineering Case Studies",
+    "href": "/impact/"
+  }
+}
