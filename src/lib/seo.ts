@@ -18,6 +18,16 @@ interface PageSeoOptions {
   imageHeight?: number;
 }
 
+export function buildWebPageImageJsonLd(caption: string) {
+  return {
+    "@type": "ImageObject",
+    url: OG_IMAGE,
+    width: 1200,
+    height: 630,
+    caption,
+  };
+}
+
 export function buildPageMetadata({
   title,
   description,
@@ -40,7 +50,7 @@ export function buildPageMetadata({
       : `${SITE_URL}${imageUrl}`
     : OG_IMAGE;
   const resolvedAlt =
-    imageAlt ?? "Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer";
+    imageAlt ?? "Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer (debajyotidutta.com)";
 
   return {
     title,
@@ -81,7 +91,12 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [resolvedImage],
+      images: [
+        {
+          url: resolvedImage,
+          alt: resolvedAlt,
+        },
+      ],
     },
   };
 }

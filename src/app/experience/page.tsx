@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildWebPageImageJsonLd } from "@/lib/seo";
 import PageHero from "@/components/Layout/PageHero";
 import Experience from "@/components/Experience/Experience";
 import Education from "@/components/Education/Education";
@@ -14,12 +14,16 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/experience/",
   type: "profile",
   keywords: [
+    "Debajyoti Dutta",
     "Debajyoti Dutta experience",
-    "Senior Full Stack Developer Kibbcom",
+    "Senior Full Stack Developer Kibbcom Bangalore",
     "DJ Interactive Labs software engineer",
     "Cognizant programmer analyst trainee",
+    "AWS GCP Azure DevOps engineer",
     "B.Tech CSE engineering resume",
   ],
+  imageAlt:
+    "Debajyoti Dutta — 5+ Years Software Engineering Experience at Kibbcom India, DJ Interactive Labs & Cognizant",
 });
 
 const LEADERSHIP_MILESTONES = [
@@ -41,10 +45,17 @@ export default function ExperiencePage() {
         description:
           "Career timeline across Kibbcom India Pvt. Ltd., DJ Interactive Labs, and Cognizant plus B.Tech Computer Science & Engineering.",
         dateCreated: "2024-01-01T00:00:00Z",
-        dateModified: "2026-12-10T00:00:00Z",
+        dateModified: "2026-12-15T00:00:00Z",
         inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         mainEntity: { "@id": "https://debajyotidutta.com/#person" },
+        primaryImageOfPage: buildWebPageImageJsonLd(
+          "Debajyoti Dutta — 5+ Years Software Engineering Career Timeline & Education"
+        ),
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".page-hero-desc"],
+        },
       },
       {
         "@type": "ItemList",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildWebPageImageJsonLd } from "@/lib/seo";
 import PageHero from "@/components/Layout/PageHero";
 import Contact from "@/components/Contact/Contact";
 import RelatedGuides from "@/components/Layout/RelatedGuides";
@@ -11,11 +11,15 @@ export const metadata: Metadata = buildPageMetadata({
     "Reach Debajyoti Dutta via LinkedIn, GitHub, email or phone in Bangalore. Open to Senior Full Stack, Tech Lead & Cloud/DevOps roles worldwide.",
   path: "/contact/",
   keywords: [
-    "Hire Senior Full Stack Developer Bangalore",
+    "Debajyoti Dutta",
     "Contact Debajyoti Dutta",
+    "Hire Senior Full Stack Developer Bangalore",
+    "Debajyoti Dutta email LinkedIn",
     "MERN Stack Tech Lead Bangalore",
     "Remote Full Stack Engineer India",
   ],
+  imageAlt:
+    "Contact Debajyoti Dutta — Senior Full Stack Engineer & Cloud/DevOps Lead in Bangalore, India",
 });
 
 export default function ContactPage() {
@@ -29,10 +33,17 @@ export default function ContactPage() {
         name: "Hire & Contact Debajyoti Dutta",
         description:
           "Direct email, phone, LinkedIn, GitHub, and FAQ for Senior Full Stack Developer & Cloud Engineer roles.",
-        dateModified: "2026-12-10T00:00:00Z",
+        dateModified: "2026-12-15T00:00:00Z",
         inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         mainEntity: { "@id": "https://debajyotidutta.com/#person" },
+        primaryImageOfPage: buildWebPageImageJsonLd(
+          "Contact Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer in Bangalore"
+        ),
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".page-hero-desc"],
+        },
       },
       {
         "@type": "FAQPage",

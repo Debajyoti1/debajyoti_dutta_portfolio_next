@@ -83,6 +83,22 @@ for (const file of htmlFiles) {
     failures.push(`${rel}: contains deprecated @debajyotidutta or DebajyotiDuttaResume reference`);
   }
 
+  const ogTitleMatch = html.match(/<meta\s+property="og:title"\s+content="([^"]*)"/i);
+  const ogTitle = ogTitleMatch ? decodeEntities(ogTitleMatch[1].trim()) : "";
+  const ogTitlePx = estimateArialPx(ogTitle, 20);
+  if (!ogTitle) failures.push(`${rel}: missing og:title`);
+  else if (ogTitlePx >= MAX_TITLE_PX) {
+    failures.push(`${rel}: og:title too wide (${ogTitlePx}px >= ${MAX_TITLE_PX}px): "${ogTitle}"`);
+  }
+
+  const ogImgMatch = html.match(/<meta\s+property="og:image"\s+content="([^"]*)"/i);
+  const ogWMatch = html.match(/<meta\s+property="og:image:width"\s+content="([^"]*)"/i);
+  const ogAltMatch = html.match(/<meta\s+property="og:image:alt"\s+content="([^"]*)"/i);
+  const twImgMatch = html.match(/<meta\s+name="twitter:image"\s+content="([^"]*)"/i);
+  if (!ogImgMatch || !ogWMatch || ogWMatch[1] !== "1200" || !ogAltMatch || !twImgMatch) {
+    failures.push(`${rel}: missing complete 1200px og:image / og:image:alt / twitter:image metadata`);
+  }
+
   if (rel.startsWith("/blog/") && !rel.startsWith("/blog/page/") && rel !== "/blog/index.html") {
     const slug = rel.replace(/^\/blog\//, "").replace(/\/index\.html$/, "");
     const heroWebp = path.join(OUT_DIR, "images", "blog", `${slug}.webp`);

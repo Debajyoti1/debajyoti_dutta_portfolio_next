@@ -29,8 +29,10 @@ export async function generateMetadata({ params }: BlogArchivePageProps): Promis
     ...buildPageMetadata({
       title: pageNum === 1 ? "Engineering Blog: React, Node & Nginx" : `Engineering Blog — Page ${pageNum}`,
       description:
-        "Engineering articles by Debajyoti Dutta on React, Next.js SEO, Node.js vs Python speed, Express architecture, Nginx, and Rust.",
+        "Engineering articles by Debajyoti Dutta on React, Next.js SEO, Node.js vs Python speed, Express, Docker, Nginx, and Rust.",
       path: canonicalPath,
+      imageAlt:
+        "Debajyoti Dutta Engineering Blog Archive — Full Stack, Docker, Node.js & Cloud Architecture Guides",
     }),
     ...(pageNum === 1 ? { robots: { index: false, follow: true } } : {}),
   };

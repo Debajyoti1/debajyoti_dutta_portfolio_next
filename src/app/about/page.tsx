@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildWebPageImageJsonLd } from "@/lib/seo";
 import PageHero from "@/components/Layout/PageHero";
 import About from "@/components/About/About";
 import Skills from "@/components/Skills/Skills";
@@ -15,12 +15,17 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/about/",
   type: "profile",
   keywords: [
+    "Debajyoti Dutta",
+    "debajyotidutta.com",
     "Debajyoti Dutta biography",
     "Senior Full Stack Developer Bangalore",
     "MERN Stack Developer skills",
     "Azure AZ-400 certified engineer",
     "React Native Node.js expert",
+    "Docker DevOps engineer",
   ],
+  imageAlt:
+    "Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer Biography, Skills & 3x Azure Certifications",
 });
 
 export default function AboutPage() {
@@ -34,16 +39,13 @@ export default function AboutPage() {
         name: "About Debajyoti Dutta — Full Stack Skills, Education & Verified Credentials",
         description:
           "Engineering background, 9 core expertise domains, B.Tech CSE foundation, and 3x Microsoft Azure certifications of Debajyoti Dutta.",
-        dateModified: "2026-12-10T00:00:00Z",
+        dateModified: "2026-12-15T00:00:00Z",
         inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         mainEntity: { "@id": "https://debajyotidutta.com/#person" },
-        primaryImageOfPage: {
-          "@type": "ImageObject",
-          url: "https://debajyotidutta.com/images/og-debajyoti-dutta.webp",
-          width: 1200,
-          height: 630,
-        },
+        primaryImageOfPage: buildWebPageImageJsonLd(
+          "Debajyoti Dutta — Senior Full Stack Developer & Cloud Engineer Biography, Skills & Azure Certifications"
+        ),
         speakable: {
           "@type": "SpeakableSpecification",
           cssSelector: ["h1", ".page-hero-desc"],

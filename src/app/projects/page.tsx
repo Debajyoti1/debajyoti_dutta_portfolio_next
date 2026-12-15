@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildWebPageImageJsonLd } from "@/lib/seo";
 import PageHero from "@/components/Layout/PageHero";
 import Projects from "@/components/Projects/Projects";
 import Certifications from "@/components/Certifications/Certifications";
@@ -12,12 +12,16 @@ export const metadata: Metadata = buildPageMetadata({
     "Live Dockerized MERN & Python web apps, Resume AI microservices, Rust PortScanner, and multi-runtime API benchmarks built by Debajyoti Dutta.",
   path: "/projects/",
   keywords: [
+    "Debajyoti Dutta",
     "Debajyoti Dutta projects",
     "Docker MERN projects",
+    "Docker Compose health checks Nginx",
     "Rust PortScanner GitHub",
     "Fastify vs FastAPI Actix benchmark",
     "Resume AI microservices",
   ],
+  imageAlt:
+    "Debajyoti Dutta — Live Dockerized MERN & Python Apps, Rust PortScanner, Resume AI & Benchmarks",
 });
 
 export default function ProjectsPage() {
@@ -31,10 +35,17 @@ export default function ProjectsPage() {
         name: "Full Stack Projects & Live Apps — Debajyoti Dutta",
         description:
           "Dockerized production web apps, Resume AI microservices, Rust CLI utilities, and Fastify/FastAPI/Actix benchmarks by Debajyoti Dutta.",
-        dateModified: "2026-12-10T00:00:00Z",
+        dateModified: "2026-12-15T00:00:00Z",
         inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         author: { "@id": "https://debajyotidutta.com/#person" },
+        primaryImageOfPage: buildWebPageImageJsonLd(
+          "Debajyoti Dutta — Live Dockerized MERN & Python Apps, Rust Tools & Microservices"
+        ),
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".page-hero-desc"],
+        },
       },
       {
         "@type": "ItemList",

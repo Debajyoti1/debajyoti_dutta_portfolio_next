@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildWebPageImageJsonLd } from "@/lib/seo";
 import PageHero from "@/components/Layout/PageHero";
 import Impact from "@/components/Impact/Impact";
 import ArchitectureSandbox from "@/components/Sandbox/ArchitectureSandbox";
@@ -13,12 +13,16 @@ export const metadata: Metadata = buildPageMetadata({
     "Production engineering results: ~50% lower API latency, 20K–50K user OTT streaming with MUX & BigQuery, ~5M order routing & 99.9% AWS SES/SNS delivery.",
   path: "/impact/",
   keywords: [
+    "Debajyoti Dutta",
+    "Debajyoti Dutta case studies",
     "reduce API latency Node.js",
     "OTT streaming architecture BigQuery MUX",
     "enterprise MERN PERN case study",
     "AWS SES SNS notification reliability",
     "high concurrency backend scaling",
   ],
+  imageAlt:
+    "Debajyoti Dutta — Enterprise Case Studies: ~50% Lower API Latency, 50K+ OTT Users & ~5M Order Routing",
 });
 
 const PLAYBOOKS = [
@@ -55,10 +59,13 @@ export default function ImpactPage() {
         name: "Enterprise Impact & Case Studies — Debajyoti Dutta",
         description:
           "Production backend optimization case studies achieving ~50% lower API latency, 20K–50K streaming concurrency, and ~5M routed orders.",
-        dateModified: "2026-12-10T00:00:00Z",
+        dateModified: "2026-12-15T00:00:00Z",
         inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         about: { "@id": "https://debajyotidutta.com/#person" },
+        primaryImageOfPage: buildWebPageImageJsonLd(
+          "Debajyoti Dutta — Enterprise Case Studies: ~50% Lower API Latency & 50K+ Live Streaming Scale"
+        ),
         speakable: {
           "@type": "SpeakableSpecification",
           cssSelector: ["h1", ".page-hero-desc"],

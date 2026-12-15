@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildWebPageImageJsonLd } from "@/lib/seo";
 import PageHero from "@/components/Layout/PageHero";
 import BlogSection from "@/components/Blog/BlogSection";
 import {
@@ -15,16 +15,19 @@ export const metadata: Metadata = buildPageMetadata({
     "Engineering articles by Debajyoti Dutta on React, Redux Toolkit, Next.js SEO, Node.js vs Python, Express, Nginx vs Apache, Rust & Chrome vs Ladybird.",
   path: "/blog/",
   keywords: [
+    "Debajyoti Dutta blog",
     "React blog",
     "Redux Toolkit RTK Query",
     "Next.js SEO guide",
     "Node.js performance",
     "Express.js architecture",
+    "Docker log rotation health checks monitoring",
     "Nginx reverse proxy",
     "Chrome vs Ladybird browser",
     "Rust Linux kernel vs C++",
-    "Debajyoti Dutta blog",
   ],
+  imageAlt:
+    "Debajyoti Dutta Engineering Blog — React, Next.js, Node.js, Express, Docker, Nginx, Python & Rust",
 });
 
 export default function BlogIndexPage() {
@@ -45,6 +48,9 @@ export default function BlogIndexPage() {
         author: { "@id": "https://debajyotidutta.com/#person" },
         publisher: { "@id": "https://debajyotidutta.com/#person" },
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
+        primaryImageOfPage: buildWebPageImageJsonLd(
+          "Debajyoti Dutta Engineering Blog — Production Guides & Systems Benchmarks"
+        ),
         inLanguage: "en-US",
         dateModified: `${latestModified}T00:00:00Z`,
         blogPost: pageData.items.map((post) => {

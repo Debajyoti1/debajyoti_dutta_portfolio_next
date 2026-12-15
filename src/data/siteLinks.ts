@@ -28,6 +28,8 @@ export const siteLinks: LinkItem[] = [
   // Social & Direct Contact
   { label: "LinkedIn Profile", url: "https://www.linkedin.com/in/debajyoti-dutta/", sub: "linkedin.com/in/debajyoti-dutta", category: "social", external: true },
   { label: "GitHub Profile", url: "https://github.com/Debajyoti1", sub: "github.com/Debajyoti1", category: "social", external: true },
+  { label: "Stack Overflow Profile", url: "https://stackoverflow.com/users/13708034/debajyoti-dutta", sub: "stackoverflow.com/users/13708034", category: "social", external: true },
+  { label: "Gravatar Profile", url: "https://gravatar.com/debajyotidon", sub: "gravatar.com/debajyotidon", category: "social", external: true },
   { label: "Facebook Profile", url: "https://www.facebook.com/debajyoti.dutta.1/", sub: "facebook.com/debajyoti.dutta.1", category: "social", external: true },
   { label: "Email Me", url: "mailto:debajyotidutta.50@gmail.com", sub: "debajyotidutta.50@gmail.com", category: "social", external: false },
   { label: "Call / WhatsApp", url: "tel:+918617603395", sub: "+91 8617603395", category: "social", external: false },
@@ -39,7 +41,7 @@ export const siteLinks: LinkItem[] = [
   { label: "LeetCode (500+ Problems)", url: "https://leetcode.com/u/debajyoti1/", sub: "leetcode.com/u/debajyoti1", category: "coding", external: true },
   { label: "HackerRank (5★ Python & Java)", url: "https://www.hackerrank.com/profile/debajyotidutta_2", sub: "hackerrank.com/debajyotidutta_2", category: "coding", external: true },
   { label: "CodeChef (3★ · 1630 Rating)", url: "https://www.codechef.com/users/debajyotidutta", sub: "codechef.com/users/debajyotidutta", category: "coding", external: true },
-  { label: "GeeksforGeeks Profile", url: "https://auth.geeksforgeeks.org/user/debajyotidutta", sub: "geeksforgeeks.org/user/debajyotidutta", category: "coding", external: true },
+  { label: "GeeksforGeeks Profile", url: "https://www.geeksforgeeks.org/profile/debajyotidutta", sub: "geeksforgeeks.org/profile/debajyotidutta", category: "coding", external: true },
 
   // Certifications
   { label: "Microsoft AZ-400 (DevOps Expert)", url: "https://learn.microsoft.com/api/credentials/share/en-us/DebajyotiDutta-0691/11BF394A62E6AF17?sharingId=D15F131B26E97A56", sub: "Official MS Learn Credential", category: "cert", external: true },
@@ -88,6 +90,6 @@ export const siteContact = {
     leetcode: "https://leetcode.com/u/debajyoti1/",
     hackerrank: "https://www.hackerrank.com/profile/debajyotidutta_2",
     codechef: "https://www.codechef.com/users/debajyotidutta",
-    geeksforgeeks: "https://auth.geeksforgeeks.org/user/debajyotidutta",
+    geeksforgeeks: "https://www.geeksforgeeks.org/profile/debajyotidutta",
   },
 };

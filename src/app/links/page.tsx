@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildWebPageImageJsonLd } from "@/lib/seo";
 import PageHero from "@/components/Layout/PageHero";
 import Certifications from "@/components/Certifications/Certifications";
 import RelatedGuides from "@/components/Layout/RelatedGuides";
@@ -11,11 +11,15 @@ export const metadata: Metadata = buildPageMetadata({
     "All verified links for Debajyoti Dutta: live apps, Microsoft Azure certs (AZ-400/204/900), LeetCode, HackerRank 5★, CodeChef 3★, GitHub & resume.",
   path: "/links/",
   keywords: [
+    "Debajyoti Dutta",
     "Debajyoti Dutta links",
     "Azure AZ-400 certificate verify",
     "Debajyoti Dutta GitHub LeetCode",
+    "Debajyoti Dutta Stack Overflow Gravatar",
     "Debajyoti Dutta MERN resume PDF",
   ],
+  imageAlt:
+    "Debajyoti Dutta — Verified Links, Microsoft Azure AZ-400/204/900 Credentials, GitHub & Resume PDF",
 });
 
 export default function LinksPage() {
@@ -29,10 +33,17 @@ export default function LinksPage() {
         name: "All Verified Links, Profiles & Azure Certifications — Debajyoti Dutta",
         description:
           "Directory of Debajyoti Dutta's verified Microsoft certifications, deployed apps, GitHub repositories, coding profiles, and official resume.",
-        dateModified: "2026-12-10T00:00:00Z",
+        dateModified: "2026-12-15T00:00:00Z",
         inLanguage: "en-US",
         isPartOf: { "@id": "https://debajyotidutta.com/#website" },
         mainEntity: { "@id": "https://debajyotidutta.com/#person" },
+        primaryImageOfPage: buildWebPageImageJsonLd(
+          "Debajyoti Dutta — Verified Engineering Links, GitHub, Azure Certs & Official Resume"
+        ),
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".page-hero-desc"],
+        },
       },
       {
         "@type": "ItemList",
